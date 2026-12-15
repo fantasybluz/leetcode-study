@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ / Java 語法練習本</title>
+<style>
+:root{
+  --bg:#fafaf7; --panel:#ffffff; --text:#1f2328; --muted:#5f6670; --line:#e3e3dc;
+  --accent:#2d6cdf; --code-bg:#f3f4f1; --kw:#a3289a; --ty:#1f6f8b; --str:#2e7d32; --num:#b35c00; --com:#8a8f98; --pp:#c0392b;
+  --tip-bg:#eef5ff; --tip-line:#2d6cdf; --warn-bg:#fff4e8; --warn-line:#d9822b; --ok:#2e7d32;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181c; --panel:#1d2026; --text:#e6e6e3; --muted:#9aa1ab; --line:#30343b;
+    --accent:#7aa7ff; --code-bg:#23272e; --kw:#e38ce0; --ty:#6cc4e0; --str:#8fd48f; --num:#f0a35e; --com:#7d848e; --pp:#ff8a7a;
+    --tip-bg:#1d2a40; --tip-line:#7aa7ff; --warn-bg:#3a2a18; --warn-line:#f0a35e; --ok:#8fd48f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 14px}
+nav h1{font-size:18px;margin:0 0 4px}
+nav .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+nav .progress{font-size:13px;color:var(--muted);margin-bottom:6px}
+nav .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+nav .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+nav ol{list-style:none;padding:0;margin:0}
+nav li a{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px}
+nav li a:hover{background:var(--code-bg)}
+nav li a.active{background:var(--tip-bg);color:var(--accent)}
+nav li a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+nav li a.done .dot{background:var(--ok);border-color:var(--ok)}
+main{padding:32px 40px 80px;max-width:920px}
+section{padding-top:12px;margin-bottom:44px}
+h2{font-size:24px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:8px 0}
+.lead{color:var(--muted)}
+code{font-family:"Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font:14px/1.6 "Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace}
+.codebox pre code{background:none;padding:0;font-size:inherit}
+.codebox button{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--muted);cursor:pointer;opacity:.7}
+.codebox button:hover{opacity:1}
+.kw{color:var(--kw)} .ty{color:var(--ty)} .str{color:var(--str)} .num{color:var(--num)} .com{color:var(--com);font-style:italic} .pp{color:var(--pp)}
+.tip,.warn{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:14px 0}
+.tip{background:var(--tip-bg);border-color:var(--tip-line)}
+.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.tip b:first-child,.warn b:first-child{margin-right:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg)}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--panel)}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.done-row{margin-top:18px}
+.done-row label{cursor:pointer;color:var(--muted);font-size:14px;user-select:none}
+.done-row input{transform:scale(1.15);margin-right:6px;vertical-align:-1px}
+ul.compact{margin:6px 0;padding-left:22px}
+ul.compact li{margin:3px 0}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  main{padding:20px 16px 60px}
+}
+.L.java{display:none}
+body.lang-java .L.cpp{display:none}
+body.lang-java .L.java{display:block}
+.switch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.switch button{flex:1;padding:7px 0;border:0;background:var(--panel);color:var(--muted);font:600 14px/1 inherit;cursor:pointer}
+.switch button.on{background:var(--accent);color:#fff}
+code,pre,.codebox pre{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+@media (prefers-color-scheme: dark){.switch button.on{color:#111}}
+:root{
+  --bg:#fafaf7; --panel:#ffffff; --text:#1f2328; --muted:#5f6670; --line:#e3e3dc;
+  --accent:#2d6cdf; --code-bg:#f3f4f1; --kw:#a3289a; --ty:#1f6f8b; --str:#2e7d32; --num:#b35c00; --com:#8a8f98; --pp:#c0392b;
+  --tip-bg:#eef5ff; --tip-line:#2d6cdf; --warn-bg:#fff4e8; --warn-line:#d9822b; --ok:#2e7d32;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181c; --panel:#1d2026; --text:#e6e6e3; --muted:#9aa1ab; --line:#30343b;
+    --accent:#7aa7ff; --code-bg:#23272e; --kw:#e38ce0; --ty:#6cc4e0; --str:#8fd48f; --num:#f0a35e; --com:#7d848e; --pp:#ff8a7a;
+    --tip-bg:#1d2a40; --tip-line:#7aa7ff; --warn-bg:#3a2a18; --warn-line:#f0a35e; --ok:#8fd48f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 14px}
+nav h1{font-size:18px;margin:0 0 4px}
+nav .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+nav .progress{font-size:13px;color:var(--muted);margin-bottom:6px}
+nav .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+nav .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+nav ol{list-style:none;padding:0;margin:0}
+nav li a{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px}
+nav li a:hover{background:var(--code-bg)}
+nav li a.active{background:var(--tip-bg);color:var(--accent)}
+nav li a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+nav li a.done .dot{background:var(--ok);border-color:var(--ok)}
+main{padding:32px 40px 80px;max-width:920px}
+section{padding-top:12px;margin-bottom:44px}
+h2{font-size:24px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:8px 0}
+.lead{color:var(--muted)}
+code{font-family:"Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font:14px/1.6 "Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace}
+.codebox pre code{background:none;padding:0;font-size:inherit}
+.codebox button{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--muted);cursor:pointer;opacity:.7}
+.codebox button:hover{opacity:1}
+.kw{color:var(--kw)} .ty{color:var(--ty)} .str{color:var(--str)} .num{color:var(--num)} .com{color:var(--com);font-style:italic} .pp{color:var(--pp)}
+.tip,.warn{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:14px 0}
+.tip{background:var(--tip-bg);border-color:var(--tip-line)}
+.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.tip b:first-child,.warn b:first-child{margin-right:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg)}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--panel)}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.done-row{margin-top:18px}
+.done-row label{cursor:pointer;color:var(--muted);font-size:14px;user-select:none}
+.done-row input{transform:scale(1.15);margin-right:6px;vertical-align:-1px}
+ul.compact{margin:6px 0;padding-left:22px}
+ul.compact li{margin:3px 0}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  main{padding:20px 16px 60px}
+}
+.L.java{display:none}
+body.lang-java .L.cpp{display:none}
+body.lang-java .L.java{display:block}
+.switch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.switch button{flex:1;padding:7px 0;border:0;background:var(--panel);color:var(--muted);font:600 14px/1 inherit;cursor:pointer}
+.switch button.on{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.switch button.on{color:#111}}
+
+.prob{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.prob.is-solved{border-left:4px solid var(--ok)}
+.prob header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prob h3{margin:0;font-size:17px;flex:1;min-width:220px}
+.prob h3 small{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+.prob .num{font:600 13px/1 Consolas,monospace;color:var(--muted);min-width:34px}
+.solved input{transform:scale(1.25);cursor:pointer}
+.badge{font-size:12px;padding:2px 9px;border-radius:10px;font-weight:600}
+.badge.easy{background:#e3f4e6;color:#1e7b34}.badge.mid{background:#fff1dc;color:#a35a00}.badge.hard{background:#fde4e4;color:#b3261e}
+@media (prefers-color-scheme: dark){.badge.easy{background:#1d3a24;color:#8fd48f}.badge.mid{background:#3d2e16;color:#f0b35e}.badge.hard{background:#401e1e;color:#ff8a80}}
+.meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 2px 44px;font-size:13px}
+.meta a{color:var(--accent);text-decoration:none}.meta a:hover{text-decoration:underline}
+.tag{background:var(--code-bg);border:1px solid var(--line);border-radius:5px;padding:1px 8px;color:var(--muted)}
+.summary{margin:8px 0 6px 44px}.summary b{margin-right:8px;color:var(--muted);font-size:13px}
+.prob details{margin:8px 0 0 44px}
+.prob details ol,.prob details ul{margin:6px 0;padding-left:22px}
+.cx{margin:8px 0}
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.filters input[type=search]{padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);cursor:pointer}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cat h2 .cnt{font-size:14px;color:var(--muted);font-weight:400}
+nav li a .c{margin-left:auto;font-size:12px;color:var(--muted)}
+.hide{display:none!important}
+@media (max-width:860px){.meta,.summary,.prob details{margin-left:0}}
+.tags{margin:6px 0 0 44px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tags .tl{font-size:12px;color:var(--muted);margin-right:2px}
+.tg{font-size:12px;padding:2px 8px;border-radius:12px;background:var(--tip-bg);color:var(--accent);border:1px solid transparent;cursor:pointer;user-select:none}
+.tg:hover{border-color:var(--accent)}
+.tg .hb{font-size:11px;color:var(--muted);margin-left:4px;text-decoration:none;border-left:1px solid var(--line);padding-left:5px}
+.tg .hb:hover{color:var(--accent)}
+body.no-tags .tags{display:none!important}
+code,pre,.codebox pre{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.tg:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#empty{padding:30px 0;text-align:center}
+.tagfilter{font-size:13px;color:var(--text);background:var(--tip-bg);border-radius:6px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center}
+.tagfilter button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px}
+.opt{font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.opt input{margin-right:5px;vertical-align:-1px}
+table.guide td code{white-space:nowrap}
+body:not(.lang-java) .guide .colj, body.lang-java .guide .colc{opacity:.45}
+@media (max-width:860px){.tags{margin-left:0}}
+
+.exp{margin:8px 0 0 44px;display:flex;gap:10px;align-items:flex-start}
+.exp span{font-size:13px;color:var(--muted);white-space:nowrap;padding-top:6px}
+.exp pre{margin:0;flex:1;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:13px/1.5 Consolas,Menlo,monospace;overflow:auto}
+.lv{color:#d9a400;font-size:13px;letter-spacing:1px}
+.note{font-size:13px;color:var(--muted)}
+table.cheat td code{white-space:pre-wrap}
+table.cheat tr.grp th{background:var(--tip-bg);color:var(--accent)}
+.cq{width:100%;max-width:360px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:14px;margin:6px 0}
+@media (max-width:860px){.exp{margin-left:0}}
+</style></head>
+<body><div class="layout">
+<nav>
+  <h1>語法練習本</h1>
+  <div class="sub">先自己寫，再看答案 · <a href="leetcode-handbook.html" style="color:var(--accent)">語法手冊</a> · <a href="leetcode-top100.html" style="color:var(--accent)">熱題 100</a></div>
+  <div class="switch" role="group" aria-label="切換語言"><button data-lang="cpp">C++</button><button data-lang="java">Java</button></div>
+  <div class="progress" id="progText"></div><div class="bar"><i id="progBar"></i></div>
+  <ol id="toc"></ol>
+</nav>
+<main>
+<section id="intro" data-title="怎麼練">
+<h2>怎麼練</h2>
+<ul class="compact">
+<li>每題是一個小小的語法任務，附有預期輸出。先在自己的編輯器(或 LeetCode Playground)寫出來，跑出一模一樣的輸出再看答案。</li>
+<li>★ 越多越難。每個主題的順序對應<a href="leetcode-handbook.html" style="color:var(--accent)">語法手冊</a>的章節編號。</li>
+<li>左上切換 C++ / Java 時，答案會跟著換；建議兩種語言各練一輪，對照速查表看差異。</li>
+<li>所有答案都實際編譯、執行過，輸出與「預期輸出」完全一致。</li>
+</ul></section>
+<section id="cheat" data-title="C++ ⇄ Java 對照速查"><h2>C++ ⇄ Java 對照速查</h2><p class="lead">同一個操作，兩種語言並排。練習卡住時先來這裡找。</p><input type="search" id="cq" placeholder="篩選速查表…" class="cq"><table class="cheat"><thead><tr><th>操作</th><th>C++</th><th>Java</th><th>備註</th></tr></thead><tbody><tr class="grp"><th colspan="4">型別與溢位</th></tr>
+<tr><td>64 位元整數</td><td><code>long long x;</code></td><td><code>long x;</code></td><td>C++ 的 <code>long</code> 在 Windows 只有 32 位元，刷題一律用 <code>long long</code></td></tr>
+<tr><td>整數極值</td><td><code>INT_MAX / LLONG_MAX</code></td><td><code>Integer.MAX_VALUE / Long.MAX_VALUE</code></td><td></td></tr>
+<tr><td>乘法防溢位</td><td><code>1LL * a * b</code></td><td><code>1L * a * b</code></td><td>要在乘之前升型別;<code>(long long)(a * b)</code> 已經溢位</td></tr>
+<tr><td>非負餘數</td><td><code>((x % m) + m) % m</code></td><td><code>Math.floorMod(x, m)</code></td><td>兩種語言 <code>%</code> 對負數都回傳負值</td></tr>
+<tr class="grp"><th colspan="4">輸入輸出</th></tr>
+<tr><td>加速輸入輸出</td><td><code>ios::sync_with_stdio(false); cin.tie(nullptr);</code></td><td><code>BufferedReader br = new BufferedReader(new InputStreamReader(System.in));</code></td><td>C++ 加速後不要混用 <code>scanf</code>/<code>printf</code> 與 <code>cin</code>/<code>cout</code></td></tr>
+<tr><td>讀一個整數</td><td><code>cin &gt;&gt; n;</code></td><td><code>int n = Integer.parseInt(st.nextToken());</code></td><td>或 <code>Scanner</code> 的 <code>nextInt()</code>(較慢)</td></tr>
+<tr><td>讀整行</td><td><code>getline(cin, s);</code></td><td><code>String s = br.readLine();</code></td><td>讀完數字後該行換行還在，要先吃掉(<code>cin.ignore()</code> / <code>sc.nextLine()</code>)</td></tr>
+<tr><td>讀到檔案結尾</td><td><code>while (cin &gt;&gt; x) { ... }</code></td><td><code>while ((line = br.readLine()) != null) { ... }</code></td><td></td></tr>
+<tr><td>快速輸出</td><td><code>cout &lt;&lt; x &lt;&lt; &#x27;\n&#x27;;</code></td><td><code>PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.out)));</code></td><td>C++ 少用 <code>endl</code>(每次都 flush);Java 結束前一定要 <code>out.flush()</code></td></tr>
+<tr><td>格式化小數</td><td><code>printf(&quot;%.3f\n&quot;, x); 或 cout &lt;&lt; fixed &lt;&lt; setprecision(3) &lt;&lt; x;</code></td><td><code>System.out.printf(&quot;%.3f%n&quot;, x);</code></td><td></td></tr>
+<tr class="grp"><th colspan="4">字串</th></tr>
+<tr><td>長度</td><td><code>s.size()</code></td><td><code>s.length()</code></td><td>Java 陣列是 <code>a.length</code>(沒有括號)、List 是 <code>size()</code></td></tr>
+<tr><td>取第 i 個字元</td><td><code>s[i]</code></td><td><code>s.charAt(i)</code></td><td>Java 字串不可變，不能 <code>s.charAt(i) = c</code></td></tr>
+<tr><td>取子字串</td><td><code>s.substr(pos, len)</code></td><td><code>s.substring(begin, end)</code></td><td>Java 第二個參數是結束位置(不含)</td></tr>
+<tr><td>比較內容</td><td><code>a == b / a &lt; b</code></td><td><code>a.equals(b) / a.compareTo(b) &lt; 0</code></td><td>Java 的 <code>==</code> 比參照，不比內容</td></tr>
+<tr><td>尋找子字串</td><td><code>s.find(t) != string::npos</code></td><td><code>s.indexOf(t) != -1</code></td><td></td></tr>
+<tr><td>數字 ⇄ 字串</td><td><code>to_string(x) / stoi(s)、stoll(s)</code></td><td><code>String.valueOf(x) / Integer.parseInt(s)、Long.parseLong(s)</code></td><td></td></tr>
+<tr><td>逐字元接字串</td><td><code>s += c;</code></td><td><code>StringBuilder sb = new StringBuilder(); sb.append(c); sb.toString();</code></td><td>Java 在迴圈裡用 <code>+=</code> 接字串是 O(n²)</td></tr>
+<tr><td>依分隔字元切割</td><td><code>stringstream ss(s); while (getline(ss, tok, &#x27;,&#x27;)) { ... }</code></td><td><code>String[] parts = s.split(&quot;,&quot;);</code></td><td><code>split</code> 參數是正規表示式(切 <code>.</code> 要寫 <code>"\\."</code>),且結尾的空字串會被丟掉</td></tr>
+<tr><td>字元判斷與大小寫</td><td><code>isdigit(c) / isalpha(c) / toupper(c)</code></td><td><code>Character.isDigit(c) / Character.isLetter(c) / Character.toUpperCase(c)</code></td><td>整個字串轉大寫:C++ 逐字元 <code>toupper</code>,Java 用 <code>s.toUpperCase()</code></td></tr>
+<tr class="grp"><th colspan="4">陣列與動態陣列</th></tr>
+<tr><td>固定長度陣列</td><td><code>vector&lt;int&gt; a(n);</code></td><td><code>int[] a = new int[n];</code></td><td>兩者初值都是 0</td></tr>
+<tr><td>填入初值</td><td><code>vector&lt;int&gt; a(n, -1); 或 fill(a.begin(), a.end(), -1);</code></td><td><code>Arrays.fill(a, -1);</code></td><td></td></tr>
+<tr><td>二維陣列</td><td><code>vector&lt;vector&lt;int&gt;&gt; g(n, vector&lt;int&gt;(m, 0));</code></td><td><code>int[][] g = new int[n][m];</code></td><td><code>Arrays.fill</code> 只能填一維，二維要對每列各填一次</td></tr>
+<tr><td>動態陣列加入</td><td><code>vector&lt;int&gt; v; v.push_back(x);</code></td><td><code>List&lt;Integer&gt; v = new ArrayList&lt;&gt;(); v.add(x);</code></td><td></td></tr>
+<tr><td>刪除索引 i</td><td><code>v.erase(v.begin() + i);</code></td><td><code>v.remove(i);</code></td><td>Java 刪值要寫 <code>v.remove(Integer.valueOf(x))</code></td></tr>
+<tr><td>複製區間 [l, r)</td><td><code>vector&lt;int&gt; b(a.begin() + l, a.begin() + r);</code></td><td><code>int[] b = Arrays.copyOfRange(a, l, r);</code></td><td>Java <code>int[] b = a;</code> 只是指向同一個陣列，整份複製用 <code>a.clone()</code></td></tr>
+<tr class="grp"><th colspan="4">排序與自訂比較</th></tr>
+<tr><td>升冪排序</td><td><code>sort(a.begin(), a.end());</code></td><td><code>Arrays.sort(a); / Collections.sort(list);</code></td><td></td></tr>
+<tr><td>降冪排序</td><td><code>sort(a.begin(), a.end(), greater&lt;int&gt;()); 或 sort(a.rbegin(), a.rend());</code></td><td><code>Arrays.sort(boxed, Collections.reverseOrder());</code></td><td>Java <code>int[]</code> 不能傳比較器，要用 <code>Integer[]</code> 或 List</td></tr>
+<tr><td>自訂比較</td><td><code>sort(v.begin(), v.end(), [](const T&amp; x, const T&amp; y) { return x.k &lt; y.k; });</code></td><td><code>list.sort((x, y) -&gt; Integer.compare(x.k, y.k));</code></td><td>C++ 回傳 bool(x 是否排前面，相等要回傳 false);Java 回傳負數／0／正數，不要用相減</td></tr>
+<tr><td>多鍵排序</td><td><code>return tie(x.a, x.b) &lt; tie(y.a, y.b);</code></td><td><code>Comparator.comparingInt(P::a).thenComparingInt(P::b)</code></td><td></td></tr>
+<tr><td>穩定排序</td><td><code>stable_sort(...)</code></td><td><code>物件的 Arrays.sort / List.sort 本身就是穩定的</code></td><td>Java 基本型別陣列排序不保證穩定(本來也看不出差別)</td></tr>
+<tr class="grp"><th colspan="4">pair／tuple／record</th></tr>
+<tr><td>二元組</td><td><code>pair&lt;int, int&gt; p = {1, 2}; p.first</code></td><td><code>Map.entry(1, 2).getKey() 或 record P(int a, int b) {}</code></td><td>Java 沒有內建 pair</td></tr>
+<tr><td>多欄位組</td><td><code>tuple&lt;int, string, double&gt; t; get&lt;0&gt;(t)</code></td><td><code>record T(int a, String b, double c) {} → t.a()</code></td><td><code>record</code> 可宣告在方法內(區域 record)</td></tr>
+<tr><td>拆開欄位</td><td><code>auto [a, b] = p;</code></td><td><code>if (o instanceof P(int a, int b)) { ... }</code></td><td>Java 21 起的 record pattern;一般直接呼叫 <code>p.a()</code></td></tr>
+<tr><td>當雜湊表的 key</td><td><code>map&lt;pair&lt;int,int&gt;, int&gt;(unordered_map 需自訂雜湊)</code></td><td><code>Map&lt;P, Integer&gt;(P 是 record)</code></td><td>Java 不能拿 <code>int[]</code> 當 key(比的是參照);C++ 也可把兩數編成一個 long long</td></tr>
+<tr class="grp"><th colspan="4">雜湊表</th></tr>
+<tr><td>宣告</td><td><code>unordered_map&lt;string, int&gt; m;</code></td><td><code>Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();</code></td><td></td></tr>
+<tr><td>計數加一</td><td><code>m[k]++;</code></td><td><code>m.merge(k, 1, Integer::sum);</code></td><td>C++ 的 <code>m[k]</code> 不存在時會自動插入 0</td></tr>
+<tr><td>取值(預設值)</td><td><code>m.count(k) ? m[k] : 0</code></td><td><code>m.getOrDefault(k, 0)</code></td><td>Java <code>get</code> 找不到回傳 null,直接拆箱成 int 會丟 NullPointerException</td></tr>
+<tr><td>是否存在</td><td><code>m.count(k) 或 m.find(k) != m.end()</code></td><td><code>m.containsKey(k)</code></td><td>C++ 只是查詢就不要用 <code>m[k]</code>,會插入元素</td></tr>
+<tr><td>走訪</td><td><code>for (auto&amp; [k, v] : m)</code></td><td><code>for (var e : m.entrySet()) { e.getKey(); e.getValue(); }</code></td><td>雜湊表走訪順序不固定</td></tr>
+<tr><td>沒有就建立</td><td><code>m[k].push_back(x);</code></td><td><code>m.computeIfAbsent(k, z -&gt; new ArrayList&lt;&gt;()).add(x);</code></td><td></td></tr>
+<tr><td>雜湊集合</td><td><code>unordered_set&lt;int&gt; s; s.insert(x); s.count(x)</code></td><td><code>Set&lt;Integer&gt; s = new HashSet&lt;&gt;(); s.add(x); s.contains(x)</code></td><td>C++ <code>insert(x).second</code>、Java <code>add(x)</code> 回傳是否為新加入</td></tr>
+<tr><td>包裝型別比較</td><td><code>a == b</code></td><td><code>a.equals(b)</code></td><td>Java <code>Integer</code> 用 <code>==</code> 只在 -128～127 碰巧正確</td></tr>
+<tr class="grp"><th colspan="4">有序容器</th></tr>
+<tr><td>有序對照表／集合</td><td><code>map&lt;int, int&gt; / set&lt;int&gt;</code></td><td><code>TreeMap&lt;Integer, Integer&gt; / TreeSet&lt;Integer&gt;</code></td><td></td></tr>
+<tr><td>最小／最大</td><td><code>*s.begin() / *s.rbegin()</code></td><td><code>s.first() / s.last()(TreeMap 用 firstKey() / lastKey())</code></td><td>容器為空時 C++ 是未定義行為、Java 丟例外</td></tr>
+<tr><td>≥ x 的最小值</td><td><code>s.lower_bound(x)</code></td><td><code>s.ceiling(x)</code></td><td>TreeMap 用 <code>ceilingKey</code> / <code>ceilingEntry</code>;找不到 C++ 回傳 end()、Java 回傳 null。C++ 要用成員函式，<code>std::lower_bound</code> 對 set 是 O(n)</td></tr>
+<tr><td>&gt; x 的最小值</td><td><code>s.upper_bound(x)</code></td><td><code>s.higher(x)</code></td><td></td></tr>
+<tr><td>≤ x 的最大值</td><td><code>prev(s.upper_bound(x))</code></td><td><code>s.floor(x)</code></td><td>C++ 要先確認 <code>upper_bound</code> 不是 <code>begin()</code></td></tr>
+<tr><td>&lt; x 的最大值</td><td><code>prev(s.lower_bound(x))</code></td><td><code>s.lower(x)</code></td><td></td></tr>
+<tr><td>可重複集合</td><td><code>multiset&lt;int&gt; ms;</code></td><td><code>TreeMap&lt;Integer, Integer&gt; cnt;(值 → 次數)</code></td><td>Java 沒有 multiset</td></tr>
+<tr><td>只刪一個 x</td><td><code>ms.erase(ms.find(x));</code></td><td><code>if (cnt.merge(x, -1, Integer::sum) == 0) cnt.remove(x);</code></td><td>C++ <code>ms.erase(x)</code> 會刪掉全部的 x</td></tr>
+<tr class="grp"><th colspan="4">堆疊／佇列／雙端佇列</th></tr>
+<tr><td>堆疊</td><td><code>stack&lt;int&gt; st; st.push(x); st.top(); st.pop();</code></td><td><code>Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;(); st.push(x); st.peek(); st.pop();</code></td><td>C++ <code>pop()</code> 不回傳值;Java 不建議用舊的 <code>Stack</code> 類別</td></tr>
+<tr><td>佇列</td><td><code>queue&lt;int&gt; q; q.push(x); q.front(); q.pop();</code></td><td><code>Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;(); q.offer(x); q.peek(); q.poll();</code></td><td>Java <code>poll</code>/<code>peek</code> 空時回傳 null;<code>remove</code>/<code>element</code> 空時丟例外</td></tr>
+<tr><td>雙端佇列</td><td><code>deque&lt;int&gt; d; push_front / push_back / pop_front / pop_back / front / back</code></td><td><code>ArrayDeque&lt;Integer&gt; d; offerFirst / offerLast / pollFirst / pollLast / peekFirst / peekLast</code></td><td></td></tr>
+<tr><td>是否為空／大小</td><td><code>empty() / size()</code></td><td><code>isEmpty() / size()</code></td><td><code>ArrayDeque</code> 不能放 null</td></tr>
+<tr class="grp"><th colspan="4">堆積</th></tr>
+<tr><td>最大堆積</td><td><code>priority_queue&lt;int&gt; pq;</code></td><td><code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(Collections.reverseOrder());</code></td><td>預設方向相反:C++ 預設最大、Java 預設最小</td></tr>
+<tr><td>最小堆積</td><td><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; pq;</code></td><td><code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();</code></td><td></td></tr>
+<tr><td>放入／看頂端／取出</td><td><code>pq.push(x); pq.top(); pq.pop();</code></td><td><code>pq.offer(x); pq.peek(); pq.poll();</code></td><td>Java 用 for-each 走訪 PriorityQueue 的順序不是排序好的</td></tr>
+<tr><td>(距離, 節點) 最小堆積</td><td><code>priority_queue&lt;pair&lt;int,int&gt;, vector&lt;pair&lt;int,int&gt;&gt;, greater&lt;pair&lt;int,int&gt;&gt;&gt;</code></td><td><code>new PriorityQueue&lt;int[]&gt;((a, b) -&gt; Integer.compare(a[0], b[0]))</code></td><td></td></tr>
+<tr><td>自訂比較</td><td><code>auto cmp = [](const T&amp; a, const T&amp; b) { ... }; priority_queue&lt;T, vector&lt;T&gt;, decltype(cmp)&gt; pq(cmp);</code></td><td><code>new PriorityQueue&lt;T&gt;((a, b) -&gt; ...)</code></td><td>C++ 比較器 true 代表 a 優先度較低(和 sort 相反);Java 和 sort 同義</td></tr>
+<tr class="grp"><th colspan="4">常用演算法函式</th></tr>
+<tr><td>最大／最小</td><td><code>max(a, b) / min(a, b)</code></td><td><code>Math.max(a, b) / Math.min(a, b)</code></td><td>C++ 兩個參數型別要相同，例如 <code>max(0LL, x)</code></td></tr>
+<tr><td>陣列最大值</td><td><code>*max_element(a.begin(), a.end())</code></td><td><code>Arrays.stream(a).max().getAsInt() / Collections.max(list)</code></td><td></td></tr>
+<tr><td>總和</td><td><code>accumulate(a.begin(), a.end(), 0LL)</code></td><td><code>Arrays.stream(a).asLongStream().sum()</code></td><td>C++ 初值寫 <code>0</code> 會用 int 累加而溢位</td></tr>
+<tr><td>二分搜尋索引</td><td><code>lower_bound(a.begin(), a.end(), x) - a.begin()</code></td><td><code>自己寫 lowerBound</code></td><td><code>Arrays.binarySearch</code> 找不到回傳 -(插入點)-1,有重複值時不保證是第一個</td></tr>
+<tr><td>反轉</td><td><code>reverse(a.begin(), a.end());</code></td><td><code>Collections.reverse(list);</code></td><td>Java 基本型別陣列沒有內建反轉，要自己交換</td></tr>
+<tr><td>排序後去重</td><td><code>sort(...); v.erase(unique(v.begin(), v.end()), v.end());</code></td><td><code>Arrays.stream(a).distinct().sorted().toArray()</code></td><td></td></tr>
+<tr><td>最大公因數</td><td><code>gcd(a, b)(C++17,&lt;numeric&gt;)</code></td><td><code>自己寫遞迴，或 BigInteger.valueOf(a).gcd(BigInteger.valueOf(b))</code></td><td></td></tr>
+<tr class="grp"><th colspan="4">lambda 與遞迴</th></tr>
+<tr><td>宣告 lambda</td><td><code>auto f = [](int x) { return x * 2; };</code></td><td><code>IntUnaryOperator f = x -&gt; x * 2;</code></td><td>Java 必須指定函式介面型別</td></tr>
+<tr><td>呼叫</td><td><code>f(3)</code></td><td><code>f.applyAsInt(3)</code></td><td><code>Function</code> 用 <code>apply</code>、<code>Consumer</code> 用 <code>accept</code>、<code>Predicate</code> 用 <code>test</code></td></tr>
+<tr><td>捕捉外部變數</td><td><code>[&amp;] 參照捕捉 / [=] 複製捕捉</code></td><td><code>只能讀取 effectively final 的區域變數</code></td><td>Java 要修改可用長度 1 的陣列 <code>int[] c = {0}</code></td></tr>
+<tr><td>遞迴 lambda</td><td><code>function&lt;int(int)&gt; f = [&amp;](int n) { return n &lt;= 1 ? 1 : n * f(n - 1); };</code></td><td><code>IntUnaryOperator[] f = new IntUnaryOperator[1]; f[0] = n -&gt; n &lt;= 1 ? 1 : n * f[0].applyAsInt(n - 1);</code></td><td>C++ 也可寫 <code>auto f = [&amp;](auto&amp;&amp; self, int n) -&gt; int { ... };</code> 呼叫 <code>f(f, 5)</code>;Java 通常改寫成 static 方法</td></tr>
+<tr class="grp"><th colspan="4">鏈結串列與二元樹</th></tr>
+<tr><td>節點定義</td><td><code>struct Node { int val; Node* next; Node(int v) : val(v), next(nullptr) {} };</code></td><td><code>static class Node { int val; Node next; Node(int v) { val = v; } }</code></td><td>Java 放在 Main 裡要加 <code>static</code> 才能在 main 直接 new</td></tr>
+<tr><td>建立節點與存取</td><td><code>Node* p = new Node(1); p-&gt;val</code></td><td><code>Node p = new Node(1); p.val</code></td><td>C++ 指標用 <code>-&gt;</code>,物件／參照用 <code>.</code></td></tr>
+<tr><td>空指標</td><td><code>nullptr,判斷 if (!p)</code></td><td><code>null,判斷 if (p == null)</code></td><td>Java 不能把物件當條件寫 <code>if (p)</code></td></tr>
+<tr><td>遞迴修改子樹</td><td><code>root-&gt;left = insert(root-&gt;left, v); 或參數宣告 TreeNode*&amp;</code></td><td><code>root.left = insert(root.left, v);</code></td><td>Java 沒有參照傳遞，只能靠回傳值接回去</td></tr>
+<tr class="grp"><th colspan="4">位元運算</th></tr>
+<tr><td>1 的個數</td><td><code>__builtin_popcount(x) / __builtin_popcountll(x)</code></td><td><code>Integer.bitCount(x) / Long.bitCount(x)</code></td><td></td></tr>
+<tr><td>64 位元位移</td><td><code>1LL &lt;&lt; k</code></td><td><code>1L &lt;&lt; k</code></td><td>C++ <code>1 &lt;&lt; 40</code> 是未定義行為;Java <code>1 &lt;&lt; 40</code> 等於 <code>1 &lt;&lt; 8</code></td></tr>
+<tr><td>取第 k 位</td><td><code>(x &gt;&gt; k) &amp; 1</code></td><td><code>(x &gt;&gt; k) &amp; 1</code></td><td>Java 當條件要寫 <code>((x &gt;&gt; k) &amp; 1) != 0</code>;<code>&amp;</code> 優先順序比 <code>==</code> 低，記得加括號</td></tr>
+<tr><td>lowbit／去掉最低位 1</td><td><code>x &amp; -x / x &amp; (x - 1)</code></td><td><code>x &amp; -x / x &amp; (x - 1)</code></td><td></td></tr>
+<tr><td>邏輯右移</td><td><code>(unsigned)x &gt;&gt; k</code></td><td><code>x &gt;&gt;&gt; k</code></td><td><code>&gt;&gt;</code> 兩種語言對負數都是算術右移(補符號位)</td></tr>
+<tr><td>轉二進位字串</td><td><code>bitset&lt;32&gt;(x).to_string()</code></td><td><code>Integer.toBinaryString(x)</code></td><td>bitset 固定長度會補 0;Java 不補前導 0</td></tr></tbody></table></section>
+<section class="cat" id="t2" data-title="2. 型別與溢位"><h2>2. 型別與溢位 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="2-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="2-1" aria-label="標記 2-1 為練過"></label>
+<span class="num">2-1</span><h3>宣告 <code>int a = 100000</code>,計算 a*a 的正確結果並印出(不能溢位)。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>10000000000</pre></div>
+<details><summary>提示</summary><p>先把其中一個轉成 64 位元整數再乘。<code>long long r = a * a;</code> 是先用 int 乘完才轉型，已經溢位。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+int a = 100000;
+long long r = 1LL * a * a;   // 先升成 long long 再乘
+cout << r << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int a = 100000;
+long r = 1L * a * a;   // 先升成 long 再乘
+System.out.println(r);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="2-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="2-2" aria-label="標記 2-2 為練過"></label>
+<span class="num">2-2</span><h3>印出 <code>-7 / 2</code>、<code>-7 % 2</code>,再印出 -7 除以 2 的「非負餘數」(0 或 1),各佔一行。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>-3
+-1
+1</pre></div>
+<details><summary>提示</summary><p>兩種語言整數除法都向 0 取整，負數取餘數會是負的。非負餘數可用 <code>((x % m) + m) % m</code>;Java 另有 <code>Math.floorMod</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+int x = -7, m = 2;
+cout << x / m << "\n";
+cout << x % m << "\n";
+cout << ((x % m) + m) % m << "\n";   // 非負餘數
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int x = -7, m = 2;
+System.out.println(x / m);
+System.out.println(x % m);
+System.out.println(Math.floorMod(x, m));   // 非負餘數
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="2-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="2-3" aria-label="標記 2-3 為練過"></label>
+<span class="num">2-3</span><h3>印出 2 的 40 次方(用位移計算)、32 位元整數最大值、64 位元整數最大值，各佔一行。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1099511627776
+2147483647
+9223372036854775807</pre></div>
+<details><summary>提示</summary><p>C++ 要寫 <code>1LL &lt;&lt; 40</code>(<code>1 &lt;&lt; 40</code> 是未定義行為);Java 要寫 <code>1L &lt;&lt; 40</code>(<code>1 &lt;&lt; 40</code> 只會位移 40%32=8 位，得到 256)。最大值用 <code>INT_MAX</code>/<code>LLONG_MAX</code> 和 <code>Integer.MAX_VALUE</code>/<code>Long.MAX_VALUE</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+cout << (1LL << 40) << "\n";
+cout << INT_MAX << "\n";
+cout << LLONG_MAX << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+System.out.println(1L << 40);
+System.out.println(Integer.MAX_VALUE);
+System.out.println(Long.MAX_VALUE);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="2-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="2-4" aria-label="標記 2-4 為練過"></label>
+<span class="num">2-4</span><h3>設 <code>MOD = 1000000007</code>,<code>a = 123456789</code>、<code>b = 987654321</code>(都用 32 位元整數存)，印出 (a*b) % MOD;再印出字元 <code>'a' + 2</code> 對應的字元與它的整數值，以及 10/3 的整數結果和保留 3 位小數的浮點結果。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>259106859
+c 99
+3
+3.333</pre></div>
+<details><summary>提示</summary><p>乘法前先轉 64 位元。Java 的 <code>'a' + 2</code> 結果是 int,要 <code>(char)</code> 轉回來;C++ <code>char c = 'a' + 2</code> 可直接存，印整數值要轉 <code>int</code>。浮點除法至少一邊要是 double,格式化用 <code>printf("%.3f")</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+const int MOD = 1000000007;
+int a = 123456789, b = 987654321;
+cout << (long long)a * b % MOD << "\n";
+char c = 'a' + 2;
+cout << c << " " << (int)c << "\n";
+cout << 10 / 3 << "\n";
+printf("%.3f\n", 10.0 / 3);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+final int MOD = 1000000007;
+int a = 123456789, b = 987654321;
+System.out.println((long) a * b % MOD);
+char c = (char) ('a' + 2);   // int 要轉回 char
+System.out.println(c + " " + (int) c);
+System.out.println(10 / 3);
+System.out.printf("%.3f\n", 10.0 / 3);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t3" data-title="3. 輸入輸出"><h2>3. 輸入輸出 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="3-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="3-1" aria-label="標記 3-1 為練過"></label>
+<span class="num">3-1</span><h3>輸入字串是 <code>"3 5"</code>,讀進兩個整數，印出它們的和。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>8</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>istringstream in("3 5"); in &gt;&gt; a &gt;&gt; b;</code>;Java 用 <code>new Scanner("3 5")</code> 搭配 <code>nextInt()</code>。實際刷題時把 <code>in</code> 換成 <code>cin</code>、字串換成 <code>System.in</code> 即可。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+istringstream in("3 5");
+int a, b;
+in >> a >> b;
+cout << a + b << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Scanner sc = new Scanner("3 5");
+int a = sc.nextInt(), b = sc.nextInt();
+System.out.println(a + b);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="3-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="3-2" aria-label="標記 3-2 為練過"></label>
+<span class="num">3-2</span><h3>輸入是 <code>"4\n3 9 2 7"</code>:第一個數是 n,接著 n 個整數。印出總和與最大值，以空白分隔。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>21 9</pre></div>
+<details><summary>提示</summary><p>先讀 n,再用迴圈讀 n 次。總和用 64 位元整數比較保險。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+istringstream in("4\n3 9 2 7");
+int n;
+in >> n;
+long long sum = 0;
+int mx = INT_MIN;
+for (int i = 0; i < n; i++) {
+    int x;
+    in >> x;
+    sum += x;
+    mx = max(mx, x);
+}
+cout << sum << " " << mx << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Scanner sc = new Scanner("4\n3 9 2 7");
+int n = sc.nextInt();
+long sum = 0;
+int mx = Integer.MIN_VALUE;
+for (int i = 0; i < n; i++) {
+    int x = sc.nextInt();
+    sum += x;
+    mx = Math.max(mx, x);
+}
+System.out.println(sum + " " + mx);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="3-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="3-3" aria-label="標記 3-3 為練過"></label>
+<span class="num">3-3</span><h3>輸入是 <code>"2\nhello world\nfoo bar baz"</code>:先讀整數 n,再讀 n 行(每行含空白)，每行印出該行的單字數。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>2
+3</pre></div>
+<details><summary>提示</summary><p>讀完數字後，該行的換行還留在緩衝區。C++ 要先 <code>in.ignore()</code> 或多讀一次 <code>getline</code>;Java <code>nextInt()</code> 後要先 <code>nextLine()</code> 吃掉換行。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+istringstream in("2\nhello world\nfoo bar baz");
+int n;
+in >> n;
+in.ignore();   // 吃掉數字後面的換行
+for (int i = 0; i < n; i++) {
+    string line;
+    getline(in, line);
+    istringstream ls(line);
+    string w;
+    int cnt = 0;
+    while (ls >> w) cnt++;
+    cout << cnt << "\n";
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Scanner sc = new Scanner("2\nhello world\nfoo bar baz");
+int n = sc.nextInt();
+sc.nextLine();   // 吃掉數字後面的換行
+for (int i = 0; i < n; i++) {
+    String line = sc.nextLine();
+    String[] words = line.trim().split("\\s+");
+    System.out.println(words.length);
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="3-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="3-4" aria-label="標記 3-4 為練過"></label>
+<span class="num">3-4</span><h3>輸入是 <code>"1 2\n3 4\n5 6"</code>,行數未知、讀到結尾為止。每行兩個整數，印出乘積。Java 請用 <code>BufferedReader</code> + <code>StringTokenizer</code> 讀、<code>PrintWriter</code> 輸出。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>2
+12
+30</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>while (in &gt;&gt; a &gt;&gt; b)</code> 讀到 EOF。Java <code>readLine()</code> 讀到結尾回傳 <code>null</code>;<code>PrintWriter</code> 最後一定要 <code>flush()</code>(或 <code>close()</code>),否則可能什麼都沒印。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+istringstream in("1 2\n3 4\n5 6");
+long long a, b;
+while (in >> a >> b) {
+    cout << a * b << "\n";
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+BufferedReader br = new BufferedReader(new StringReader("1 2\n3 4\n5 6"));
+PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.out)));
+String line;
+while ((line = br.readLine()) != null) {
+    StringTokenizer st = new StringTokenizer(line);
+    long a = Long.parseLong(st.nextToken());
+    long b = Long.parseLong(st.nextToken());
+    out.println(a * b);
+}
+out.flush();   // 忘了 flush 就不會輸出
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t4" data-title="4. 字串"><h2>4. 字串 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="4-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="4-1" aria-label="標記 4-1 為練過"></label>
+<span class="num">4-1</span><h3><code>s = "hello world"</code>。印出從索引 6 開始到結尾的子字串，以及從索引 3 開始、長度 4 的子字串。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>world
+lo w</pre></div>
+<details><summary>提示</summary><p>C++ <code>substr(pos, len)</code> 第二個參數是長度;Java <code>substring(begin, end)</code> 第二個參數是結束位置(不含)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+string s = "hello world";
+cout << s.substr(6) << "\n";
+cout << s.substr(3, 4) << "\n";   // 從 3 開始取 4 個
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+String s = "hello world";
+System.out.println(s.substring(6));
+System.out.println(s.substring(3, 7));   // [3, 7)
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="4-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="4-2" aria-label="標記 4-2 為練過"></label>
+<span class="num">4-2</span><h3><code>a = "abc"</code>,<code>b</code> 在執行期由 <code>"ab"</code> 接上 <code>"c"</code> 組成。印出 a 和 b 內容是否相同，再印出 <code>"apple"</code> 的字典序是否小於 <code>"banana"</code>(印 true/false)。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>true
+true</pre></div>
+<details><summary>提示</summary><p>C++ <code>std::string</code> 可直接用 <code>==</code>、<code>&lt;</code> 比較內容(印 true/false 要 <code>boolalpha</code>)。Java 比內容一定要用 <code>equals</code>,<code>==</code> 比的是參照;大小用 <code>compareTo</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+string a = "abc";
+string b = string("ab") + "c";
+cout << boolalpha;
+cout << (a == b) << "\n";
+cout << (string("apple") < string("banana")) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+String a = "abc";
+String b = new StringBuilder("ab").append("c").toString();
+System.out.println(a.equals(b));   // 不要用 a == b
+System.out.println("apple".compareTo("banana") < 0);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="4-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="4-3" aria-label="標記 4-3 為練過"></label>
+<span class="num">4-3</span><h3><code>s = "Hello123"</code>。印出反轉後的字串、全部轉大寫的字串、以及其中數字字元的個數。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>321olleH
+HELLO123
+3</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>reverse</code>、<code>toupper</code>(逐字元)、<code>isdigit</code>;Java 字串不可變，反轉用 <code>new StringBuilder(s).reverse()</code>,大寫用 <code>toUpperCase()</code>,判斷數字用 <code>Character.isDigit</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+string s = "Hello123";
+string r = s;
+reverse(r.begin(), r.end());
+cout << r << "\n";
+string u = s;
+for (char &c : u) c = toupper(c);
+cout << u << "\n";
+int d = 0;
+for (char c : s) if (isdigit(c)) d++;
+cout << d << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+String s = "Hello123";
+System.out.println(new StringBuilder(s).reverse().toString());
+System.out.println(s.toUpperCase());
+int d = 0;
+for (char c : s.toCharArray()) if (Character.isDigit(c)) d++;
+System.out.println(d);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="4-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="4-4" aria-label="標記 4-4 為練過"></label>
+<span class="num">4-4</span><h3><code>s = "10,20,,30"</code>,以逗號切開(空欄位也要算一個欄位)，印出欄位數；再把非空欄位轉成整數加總後印出。最後用 <code>-</code> 把非空欄位接起來印出。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>4
+60
+10-20-30</pre></div>
+<details><summary>提示</summary><p>C++ 沒有 split,用 <code>getline(ss, tok, ',')</code> 逐段讀;Java <code>split(",")</code> 中間的空字串會保留(結尾的空字串才會被丟掉)。轉整數用 <code>stoi</code> / <code>Integer.parseInt</code>;Java 接字串用 <code>String.join</code> 或 <code>StringBuilder</code>,不要在迴圈裡 <code>+=</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+string s = "10,20,,30";
+stringstream ss(s);
+string tok;
+vector<string> parts;
+while (getline(ss, tok, ',')) parts.push_back(tok);
+cout << parts.size() << "\n";
+int sum = 0;
+string joined;
+for (auto &p : parts) {
+    if (p.empty()) continue;
+    sum += stoi(p);
+    if (!joined.empty()) joined += "-";
+    joined += p;
+}
+cout << sum << "\n";
+cout << joined << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+String s = "10,20,,30";
+String[] parts = s.split(",");
+System.out.println(parts.length);
+int sum = 0;
+List<String> keep = new ArrayList<>();
+for (String p : parts) {
+    if (p.isEmpty()) continue;
+    sum += Integer.parseInt(p);
+    keep.add(p);
+}
+System.out.println(sum);
+System.out.println(String.join("-", keep));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t5" data-title="5. 陣列與動態陣列"><h2>5. 陣列與動態陣列 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="5-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="5-1" aria-label="標記 5-1 為練過"></label>
+<span class="num">5-1</span><h3>建立長度 5、初值全為 0 的整數陣列，令 <code>a[i] = i * i</code>,以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>0 1 4 9 16</pre></div>
+<details><summary>提示</summary><p>C++ <code>vector&lt;int&gt; a(5);</code> 會初始化為 0;Java <code>new int[5]</code> 也會預設為 0。注意最後一個數後面不要多印空白。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> a(5);
+for (int i = 0; i < 5; i++) a[i] = i * i;
+for (int i = 0; i < 5; i++) cout << a[i] << (i + 1 < 5 ? " " : "\n");
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] a = new int[5];
+for (int i = 0; i < 5; i++) a[i] = i * i;
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < 5; i++) {
+    if (i > 0) sb.append(' ');
+    sb.append(a[i]);
+}
+System.out.println(sb);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="5-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="5-2" aria-label="標記 5-2 為練過"></label>
+<span class="num">5-2</span><h3>建立 3 列 4 行、初值全為 -1 的二維陣列，把 <code>g[1][2]</code> 設為 7,逐列印出(同列以空白分隔)。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>-1 -1 -1 -1
+-1 -1 7 -1
+-1 -1 -1 -1</pre></div>
+<details><summary>提示</summary><p>C++ <code>vector&lt;vector&lt;int&gt;&gt; g(3, vector&lt;int&gt;(4, -1));</code>。Java <code>new int[3][4]</code> 預設是 0,要對每一列 <code>Arrays.fill(row, -1)</code>(<code>Arrays.fill</code> 不能直接填二維)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<vector<int>> g(3, vector<int>(4, -1));
+g[1][2] = 7;
+for (auto &row : g) {
+    for (int j = 0; j < (int)row.size(); j++) cout << row[j] << (j + 1 < (int)row.size() ? " " : "\n");
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[][] g = new int[3][4];
+for (int[] row : g) Arrays.fill(row, -1);
+g[1][2] = 7;
+for (int[] row : g) {
+    StringBuilder sb = new StringBuilder();
+    for (int j = 0; j < row.length; j++) {
+        if (j > 0) sb.append(' ');
+        sb.append(row[j]);
+    }
+    System.out.println(sb);
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="5-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="5-3" aria-label="標記 5-3 為練過"></label>
+<span class="num">5-3</span><h3>動態陣列初值 {1, 2, 3}。依序：尾端加入 4、在索引 1 插入 9、刪除索引 2 的元素、刪除最後一個元素，印出結果。接著刪除「值為 9」的元素，再印一次。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 9 3
+1 3</pre></div>
+<details><summary>提示</summary><p>C++ <code>insert(v.begin()+i, x)</code>、<code>erase(v.begin()+i)</code>、<code>pop_back()</code>;刪值用 <code>erase(find(...))</code>。Java <code>ArrayList&lt;Integer&gt;</code> 的 <code>remove(2)</code> 是刪索引，刪值要寫 <code>remove(Integer.valueOf(9))</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> v = {1, 2, 3};
+v.push_back(4);
+v.insert(v.begin() + 1, 9);
+v.erase(v.begin() + 2);
+v.pop_back();
+for (int i = 0; i < (int)v.size(); i++) cout << v[i] << (i + 1 < (int)v.size() ? " " : "\n");
+v.erase(find(v.begin(), v.end(), 9));   // 刪值
+for (int i = 0; i < (int)v.size(); i++) cout << v[i] << (i + 1 < (int)v.size() ? " " : "\n");
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+List<Integer> v = new ArrayList<>(List.of(1, 2, 3));
+v.add(4);
+v.add(1, 9);
+v.remove(2);              // int 參數 = 刪索引
+v.remove(v.size() - 1);
+System.out.println(v.stream().map(String::valueOf).collect(Collectors.joining(" ")));
+v.remove(Integer.valueOf(9));   // Integer 參數 = 刪值
+System.out.println(v.stream().map(String::valueOf).collect(Collectors.joining(" ")));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="5-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="5-4" aria-label="標記 5-4 為練過"></label>
+<span class="num">5-4</span><h3><code>a = {5, 3, 8, 1, 9}</code>。取出索引 1 到 3(含)的子陣列並印出，再印出整個 a 的總和。最後把 a 複製一份、把複本第 0 個改成 100,印出原陣列第 0 個(確認原陣列沒被改到)。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>3 8 1
+26
+5</pre></div>
+<details><summary>提示</summary><p>C++ 用迭代器區間建構 <code>vector&lt;int&gt; sub(a.begin()+1, a.begin()+4)</code>,<code>vector</code> 指定 <code>=</code> 就是複製。Java 用 <code>Arrays.copyOfRange(a, 1, 4)</code>(結束不含)，複製整個陣列用 <code>a.clone()</code>;直接 <code>int[] b = a</code> 只是同一個陣列。總和用 <code>accumulate</code> / <code>Arrays.stream(a).sum()</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> a = {5, 3, 8, 1, 9};
+vector<int> sub(a.begin() + 1, a.begin() + 4);
+for (int i = 0; i < (int)sub.size(); i++) cout << sub[i] << (i + 1 < (int)sub.size() ? " " : "\n");
+cout << accumulate(a.begin(), a.end(), 0LL) << "\n";
+vector<int> b = a;   // 複製
+b[0] = 100;
+cout << a[0] << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] a = {5, 3, 8, 1, 9};
+int[] sub = Arrays.copyOfRange(a, 1, 4);
+System.out.println(Arrays.stream(sub).mapToObj(String::valueOf).collect(Collectors.joining(" ")));
+System.out.println(Arrays.stream(a).asLongStream().sum());
+int[] b = a.clone();   // 複製；寫 b = a 會指向同一個陣列
+b[0] = 100;
+System.out.println(a[0]);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t6" data-title="6. 排序與自訂比較"><h2>6. 排序與自訂比較 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="6-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="6-1" aria-label="標記 6-1 為練過"></label>
+<span class="num">6-1</span><h3><code>a = {5, 2, 9, 1}</code>。先升冪排序印出，再降冪排序印出。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 2 5 9
+9 5 2 1</pre></div>
+<details><summary>提示</summary><p>C++ 降冪可用 <code>sort(a.begin(), a.end(), greater&lt;int&gt;())</code>。Java <code>int[]</code> 不能傳比較器，要改用 <code>Integer[]</code> 搭配 <code>Collections.reverseOrder()</code>(或升冪後自己反轉)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> a = {5, 2, 9, 1};
+sort(a.begin(), a.end());
+for (int i = 0; i < 4; i++) cout << a[i] << (i < 3 ? " " : "\n");
+sort(a.begin(), a.end(), greater<int>());
+for (int i = 0; i < 4; i++) cout << a[i] << (i < 3 ? " " : "\n");
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Integer[] a = {5, 2, 9, 1};
+Arrays.sort(a);
+System.out.println(Arrays.stream(a).map(String::valueOf).collect(Collectors.joining(" ")));
+Arrays.sort(a, Collections.reverseOrder());
+System.out.println(Arrays.stream(a).map(String::valueOf).collect(Collectors.joining(" ")));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="6-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="6-2" aria-label="標記 6-2 為練過"></label>
+<span class="num">6-2</span><h3>字串 {"pear", "fig", "apple", "kiwi", "banana"} 依長度由短到長排序，長度相同時依字典序，以空白分隔印出。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>fig kiwi pear apple banana</pre></div>
+<details><summary>提示</summary><p>C++ 傳 lambda <code>[](const string&amp; x, const string&amp; y){ ... }</code>,回傳「x 是否該排在 y 前面」。Java 可用 <code>Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder())</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<string> v = {"pear", "fig", "apple", "kiwi", "banana"};
+sort(v.begin(), v.end(), [](const string &x, const string &y) {
+    if (x.size() != y.size()) return x.size() < y.size();
+    return x < y;
+});
+for (int i = 0; i < (int)v.size(); i++) cout << v[i] << (i + 1 < (int)v.size() ? " " : "\n");
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+List<String> v = new ArrayList<>(List.of("pear", "fig", "apple", "kiwi", "banana"));
+v.sort(Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder()));
+System.out.println(String.join(" ", v));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="6-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="6-3" aria-label="標記 6-3 為練過"></label>
+<span class="num">6-3</span><h3>二維陣列 {{1,5},{2,3},{1,7},{2,9}},依第 0 欄升冪、第 0 欄相同時依第 1 欄降冪排序，每列一行印出。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 7
+1 5
+2 9
+2 3</pre></div>
+<details><summary>提示</summary><p>Java 用 <code>Arrays.sort(arr, (x, y) -&gt; ...)</code>,比較時用 <code>Integer.compare</code>,不要寫 <code>x[0] - y[0]</code>(數值大時會溢位)。C++ 比較器必須是嚴格弱序：相等時要回傳 false,不能用 <code>&lt;=</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<vector<int>> a = {{1, 5}, {2, 3}, {1, 7}, {2, 9}};
+sort(a.begin(), a.end(), [](const vector<int> &x, const vector<int> &y) {
+    if (x[0] != y[0]) return x[0] < y[0];
+    return x[1] > y[1];
+});
+for (auto &r : a) cout << r[0] << " " << r[1] << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[][] a = {{1, 5}, {2, 3}, {1, 7}, {2, 9}};
+Arrays.sort(a, (x, y) -> x[0] != y[0] ? Integer.compare(x[0], y[0]) : Integer.compare(y[1], x[1]));
+for (int[] r : a) System.out.println(r[0] + " " + r[1]);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="6-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="6-4" aria-label="標記 6-4 為練過"></label>
+<span class="num">6-4</span><h3><code>v = {30, 10, 20, 10}</code>。不要動 v,產生索引陣列並依 v 的值升冪排序，值相同時索引小的在前，印出排序後的索引。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 3 2 0</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>iota</code> 產生 0..n-1,再用 <code>stable_sort</code> 加 lambda 捕捉 v。Java 要用 <code>Integer[]</code> 才能傳比較器，物件陣列的 <code>Arrays.sort</code> 本身是穩定排序。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> v = {30, 10, 20, 10};
+vector<int> idx(v.size());
+iota(idx.begin(), idx.end(), 0);
+stable_sort(idx.begin(), idx.end(), [&](int i, int j) { return v[i] < v[j]; });
+for (int i = 0; i < (int)idx.size(); i++) cout << idx[i] << (i + 1 < (int)idx.size() ? " " : "\n");
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] v = {30, 10, 20, 10};
+Integer[] idx = new Integer[v.length];
+for (int i = 0; i < v.length; i++) idx[i] = i;
+Arrays.sort(idx, Comparator.comparingInt(i -> v[i]));   // 物件排序是穩定的
+System.out.println(Arrays.stream(idx).map(String::valueOf).collect(Collectors.joining(" ")));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t7" data-title="7. pair／tuple／record"><h2>7. pair／tuple／record <span class="cnt"></span></h2>
+<article class="prob drill" data-id="7-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="7-1" aria-label="標記 7-1 為練過"></label>
+<span class="num">7-1</span><h3>把名字 <code>"amy"</code> 和分數 90 包成一組，印出 <code>名字 分數</code>。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>amy 90</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>pair&lt;string,int&gt;</code>,欄位是 <code>first</code>/<code>second</code>。Java 沒有 pair,可用 <code>Map.entry(k, v)</code>(<code>getKey()</code>/<code>getValue()</code>)或自己定義 <code>record</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+pair<string, int> p = {"amy", 90};
+cout << p.first << " " << p.second << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Map.Entry<String, Integer> p = Map.entry("amy", 90);
+System.out.println(p.getKey() + " " + p.getValue());
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="7-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="7-2" aria-label="標記 7-2 為練過"></label>
+<span class="num">7-2</span><h3>點 {(3,1),(1,2),(3,0),(1,1)},先比 x 再比 y 升冪排序後，每行印一個點。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 1
+1 2
+3 0
+3 1</pre></div>
+<details><summary>提示</summary><p>C++ <code>pair</code> 內建字典序比較，直接 <code>sort</code> 即可。Java 可在 main 裡宣告區域 <code>record P(int x, int y) {}</code>,再用 <code>Comparator.comparingInt(P::x).thenComparingInt(P::y)</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<pair<int, int>> v = {{3, 1}, {1, 2}, {3, 0}, {1, 1}};
+sort(v.begin(), v.end());   // pair 先比 first 再比 second
+for (auto &p : v) cout << p.first << " " << p.second << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+record P(int x, int y) {}
+List<P> v = new ArrayList<>(List.of(new P(3, 1), new P(1, 2), new P(3, 0), new P(1, 1)));
+v.sort(Comparator.comparingInt(P::x).thenComparingInt(P::y));
+for (P p : v) System.out.println(p.x() + " " + p.y());
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="7-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="7-3" aria-label="標記 7-3 為練過"></label>
+<span class="num">7-3</span><h3>把 ("bob", 3, 1.5) 包成一組並印出三個欄位(空白分隔)。接著有對照表 a→1、b→2,依 key 順序走訪，每行印 <code>key=value</code>。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>bob 3 1.5
+a=1
+b=2</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>tuple</code> 與 <code>get&lt;0&gt;(t)</code>,或結構化綁定 <code>auto [name, cnt, w] = t;</code>、<code>for (auto &amp;[k, v] : m)</code>。Java 用 <code>record</code> 的存取方法 <code>name()</code>,走訪 map 用 <code>entrySet()</code>;要依 key 排序就用 <code>TreeMap</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+tuple<string, int, double> t = {"bob", 3, 1.5};
+auto [name, cnt, w] = t;   // 結構化綁定
+cout << name << " " << cnt << " " << w << "\n";
+map<string, int> m = {{"b", 2}, {"a", 1}};
+for (auto &[k, v] : m) cout << k << "=" << v << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+record Item(String name, int cnt, double w) {}
+Item t = new Item("bob", 3, 1.5);
+System.out.println(t.name() + " " + t.cnt() + " " + t.w());
+Map<String, Integer> m = new TreeMap<>(Map.of("b", 2, "a", 1));
+for (Map.Entry<String, Integer> e : m.entrySet()) System.out.println(e.getKey() + "=" + e.getValue());
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="7-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="7-4" aria-label="標記 7-4 為練過"></label>
+<span class="num">7-4</span><h3>把座標 (1,2)、(2,1)、(1,2) 放進集合(重複的只算一次)，印出集合大小，再印出 (2,1) 是否在集合裡(true/false)。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>2
+true</pre></div>
+<details><summary>提示</summary><p>C++ <code>set&lt;pair&lt;int,int&gt;&gt;</code> 可直接用;<code>unordered_set&lt;pair&lt;int,int&gt;&gt;</code> 沒有內建雜湊，編譯不過。Java 用 <code>record</code> 當 key,它自動產生 <code>equals</code>/<code>hashCode</code>;拿 <code>int[]</code> 當 key 不行(比的是參照)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+set<pair<int, int>> s;
+s.insert({1, 2});
+s.insert({2, 1});
+s.insert({1, 2});
+cout << s.size() << "\n";
+cout << boolalpha << (s.count({2, 1}) > 0) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+record P(int x, int y) {}
+Set<P> s = new HashSet<>();
+s.add(new P(1, 2));
+s.add(new P(2, 1));
+s.add(new P(1, 2));
+System.out.println(s.size());
+System.out.println(s.contains(new P(2, 1)));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t8" data-title="8. 雜湊表"><h2>8. 雜湊表 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="8-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="8-1" aria-label="標記 8-1 為練過"></label>
+<span class="num">8-1</span><h3>統計 <code>"a b a c b a"</code> 中每個單字出現的次數，依 a、b、c 的順序印出 <code>單字 次數</code>。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>a 3
+b 2
+c 1</pre></div>
+<details><summary>提示</summary><p>C++ <code>unordered_map&lt;string,int&gt;</code> 直接 <code>cnt[w]++</code>(不存在會自動補 0)。Java 用 <code>cnt.merge(w, 1, Integer::sum)</code> 或 <code>cnt.put(w, cnt.getOrDefault(w, 0) + 1)</code>。雜湊表走訪順序不固定，所以照指定順序印。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+istringstream in("a b a c b a");
+unordered_map<string, int> cnt;
+string w;
+while (in >> w) cnt[w]++;
+for (string k : {"a", "b", "c"}) cout << k << " " << cnt[k] << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Map<String, Integer> cnt = new HashMap<>();
+for (String w : "a b a c b a".split(" ")) cnt.merge(w, 1, Integer::sum);
+for (String k : new String[]{"a", "b", "c"}) System.out.println(k + " " + cnt.get(k));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="8-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="8-2" aria-label="標記 8-2 為練過"></label>
+<span class="num">8-2</span><h3>空的 字串→整數 雜湊表。查詢 key <code>"x"</code>(不存在時當 0,且不能把 x 加進表裡)，印出查到的值與表的大小；再把 <code>"y"</code> 的值加 5,印出 y 的值與表的大小。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>0 0
+5 1</pre></div>
+<details><summary>提示</summary><p>C++ 的 <code>m["x"]</code> 只是讀取也會插入新元素，查詢要用 <code>m.count(k)</code> 或 <code>m.find(k)</code>。Java 用 <code>getOrDefault(k, 0)</code>,<code>get</code> 找不到回傳 <code>null</code>(拆箱成 int 會 NullPointerException)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+unordered_map<string, int> m;
+int vx = m.count("x") ? m.at("x") : 0;   // 不會插入
+cout << vx << " " << m.size() << "\n";
+m["y"] += 5;   // 不存在時先補 0 再加
+cout << m["y"] << " " << m.size() << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Map<String, Integer> m = new HashMap<>();
+int vx = m.getOrDefault("x", 0);
+System.out.println(vx + " " + m.size());
+m.merge("y", 5, Integer::sum);
+System.out.println(m.get("y") + " " + m.size());
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="8-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="8-3" aria-label="標記 8-3 為練過"></label>
+<span class="num">8-3</span><h3><code>a = {3, 1, 4, 1, 5, 9, 5}</code>。用雜湊集合找出第一個「之前出現過」的元素並印出，再印出不同元素的個數。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1
+5</pre></div>
+<details><summary>提示</summary><p>C++ <code>unordered_set::insert</code> 回傳 pair,<code>.second</code> 為 false 表示已存在。Java <code>HashSet.add</code> 回傳 boolean,false 表示已存在。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> a = {3, 1, 4, 1, 5, 9, 5};
+unordered_set<int> seen;
+int first = -1;
+for (int x : a) {
+    if (!seen.insert(x).second && first == -1) first = x;
+}
+cout << first << "\n";
+cout << seen.size() << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] a = {3, 1, 4, 1, 5, 9, 5};
+Set<Integer> seen = new HashSet<>();
+int first = -1;
+for (int x : a) {
+    if (!seen.add(x) && first == -1) first = x;
+}
+System.out.println(first);
+System.out.println(seen.size());
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="8-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="8-4" aria-label="標記 8-4 為練過"></label>
+<span class="num">8-4</span><h3><code>nums = {2, 7, 11, 15}</code>,<code>target = 26</code>。用雜湊表一次走訪找出兩個和為 target 的索引(小的在前)並印出。接著雜湊表存有 <code>"p"→1000</code>、<code>"q"→1000</code>,印出兩個值是否相等(true/false)。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>2 3
+true</pre></div>
+<details><summary>提示</summary><p>邊走邊查 <code>target - x</code> 是否已在表裡。Java 地雷：<code>Map&lt;String,Integer&gt;</code> 取出的是 <code>Integer</code> 物件，兩個 1000 用 <code>==</code> 會是 false(只有 -128～127 有快取)，要用 <code>equals</code> 或先轉 int。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> nums = {2, 7, 11, 15};
+int target = 26;
+unordered_map<int, int> pos;   // 值 → 索引
+for (int i = 0; i < (int)nums.size(); i++) {
+    auto it = pos.find(target - nums[i]);
+    if (it != pos.end()) {
+        cout << it->second << " " << i << "\n";
+        break;
+    }
+    pos[nums[i]] = i;
+}
+unordered_map<string, int> m = {{"p", 1000}, {"q", 1000}};
+cout << boolalpha << (m["p"] == m["q"]) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] nums = {2, 7, 11, 15};
+int target = 26;
+Map<Integer, Integer> pos = new HashMap<>();   // 值 → 索引
+for (int i = 0; i < nums.length; i++) {
+    Integer j = pos.get(target - nums[i]);
+    if (j != null) {
+        System.out.println(j + " " + i);
+        break;
+    }
+    pos.put(nums[i], i);
+}
+Map<String, Integer> m = new HashMap<>(Map.of("p", 1000, "q", 1000));
+System.out.println(m.get("p").equals(m.get("q")));   // 用 == 會是 false
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t9" data-title="9. 有序容器"><h2>9. 有序容器 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="9-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="9-1" aria-label="標記 9-1 為練過"></label>
+<span class="num">9-1</span><h3>依序放入 3→"c"、1→"a"、2→"b" 到有序對照表，依 key 由小到大每行印 <code>key value</code>,最後一行印最小 key 和最大 key。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 a
+2 b
+3 c
+1 3</pre></div>
+<details><summary>提示</summary><p>C++ <code>map</code> 本身依 key 排序，最小用 <code>m.begin()-&gt;first</code>、最大用 <code>m.rbegin()-&gt;first</code>。Java 用 <code>TreeMap</code> 的 <code>firstKey()</code>/<code>lastKey()</code>(<code>HashMap</code> 沒有順序)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+map<int, string> m;
+m[3] = "c";
+m[1] = "a";
+m[2] = "b";
+for (auto &[k, v] : m) cout << k << " " << v << "\n";
+cout << m.begin()->first << " " << m.rbegin()->first << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+TreeMap<Integer, String> m = new TreeMap<>();
+m.put(3, "c");
+m.put(1, "a");
+m.put(2, "b");
+for (var e : m.entrySet()) System.out.println(e.getKey() + " " + e.getValue());
+System.out.println(m.firstKey() + " " + m.lastKey());
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="9-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="9-2" aria-label="標記 9-2 為練過"></label>
+<span class="num">9-2</span><h3>有序集合 {10, 20, 30, 40}。依序印出：大於等於 25 的最小值、大於 30 的最小值、小於等於 25 的最大值、小於 10 的最大值(不存在印 -1)。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>30
+40
+20
+-1</pre></div>
+<details><summary>提示</summary><p>對應關係：<code>lower_bound</code> ↔ <code>ceiling</code>(≥)、<code>upper_bound</code> ↔ <code>higher</code>(&gt;)、<code>prev(upper_bound)</code> ↔ <code>floor</code>(≤)、<code>prev(lower_bound)</code> ↔ <code>lower</code>(&lt;)。C++ 取 prev 前要先確認不是 <code>begin()</code>;Java 找不到回傳 <code>null</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+set<int> s = {10, 20, 30, 40};
+cout << *s.lower_bound(25) << "\n";        // >= 25
+cout << *s.upper_bound(30) << "\n";        // > 30
+cout << *prev(s.upper_bound(25)) << "\n";  // <= 25
+auto it = s.lower_bound(10);               // < 10:看 lower_bound 前一個
+cout << (it == s.begin() ? -1 : *prev(it)) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+TreeSet<Integer> s = new TreeSet<>(List.of(10, 20, 30, 40));
+System.out.println(s.ceiling(25));   // >= 25
+System.out.println(s.higher(30));    // > 30
+System.out.println(s.floor(25));     // <= 25
+Integer lo = s.lower(10);            // < 10
+System.out.println(lo == null ? -1 : lo);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="9-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="9-3" aria-label="標記 9-3 為練過"></label>
+<span class="num">9-3</span><h3>可重複的有序集合，依序放入 5、3、5、1、5,然後只刪掉「一個」5。印出剩下的所有元素(由小到大)，再印出 5 剩幾個。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 3 5 5
+2</pre></div>
+<details><summary>提示</summary><p>C++ <code>multiset::erase(5)</code> 會刪掉全部的 5,只刪一個要寫 <code>ms.erase(ms.find(5))</code>。Java 沒有 multiset,用 <code>TreeMap&lt;Integer,Integer&gt;</code> 記次數，次數減到 0 要 <code>remove</code> 掉 key。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+multiset<int> ms = {5, 3, 5, 1, 5};
+ms.erase(ms.find(5));   // 只刪一個
+bool firstOut = true;
+for (int x : ms) {
+    cout << (firstOut ? "" : " ") << x;
+    firstOut = false;
+}
+cout << "\n" << ms.count(5) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+TreeMap<Integer, Integer> ms = new TreeMap<>();
+for (int x : new int[]{5, 3, 5, 1, 5}) ms.merge(x, 1, Integer::sum);
+// 只刪一個 5
+if (ms.merge(5, -1, Integer::sum) == 0) ms.remove(5);
+StringBuilder sb = new StringBuilder();
+for (var e : ms.entrySet()) {
+    for (int i = 0; i < e.getValue(); i++) {
+        if (sb.length() > 0) sb.append(' ');
+        sb.append(e.getKey());
+    }
+}
+System.out.println(sb);
+System.out.println(ms.getOrDefault(5, 0));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="9-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="9-4" aria-label="標記 9-4 為練過"></label>
+<span class="num">9-4</span><h3>有序集合 {1, 5, 9, 14}。對查詢 0、6、14、20 各找出集合中最接近的值(距離相同取較小者)，以空白分隔印在同一行。接著刪掉集合中最小的元素，印出新的最小值。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 5 14 14
+5</pre></div>
+<details><summary>提示</summary><p>用 ≥ q 的最小值與 ≤ q 的最大值比較距離。C++ 用 <code>lower_bound</code> 與 <code>prev</code>,刪最小用 <code>s.erase(s.begin())</code>;Java 用 <code>ceiling</code>/<code>floor</code>(可能是 null),刪最小用 <code>pollFirst()</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+set<int> s = {1, 5, 9, 14};
+vector<int> qs = {0, 6, 14, 20};
+for (int i = 0; i < (int)qs.size(); i++) {
+    int q = qs[i];
+    auto it = s.lower_bound(q);
+    int best = INT_MAX;
+    if (it != s.end()) best = *it;
+    if (it != s.begin()) {
+        int lo = *prev(it);
+        if (best == INT_MAX || q - lo <= best - q) best = lo;
+    }
+    cout << best << (i + 1 < (int)qs.size() ? " " : "\n");
+}
+s.erase(s.begin());
+cout << *s.begin() << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+TreeSet<Integer> s = new TreeSet<>(List.of(1, 5, 9, 14));
+int[] qs = {0, 6, 14, 20};
+StringBuilder sb = new StringBuilder();
+for (int q : qs) {
+    Integer hi = s.ceiling(q), lo = s.floor(q);
+    int best;
+    if (hi == null) best = lo;
+    else if (lo == null) best = hi;
+    else best = (q - lo <= hi - q) ? lo : hi;
+    if (sb.length() > 0) sb.append(' ');
+    sb.append(best);
+}
+System.out.println(sb);
+s.pollFirst();
+System.out.println(s.first());
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t10" data-title="10. 堆疊／佇列／雙端佇列"><h2>10. 堆疊／佇列／雙端佇列 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="10-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="10-1" aria-label="標記 10-1 為練過"></label>
+<span class="num">10-1</span><h3>依序把 1、2、3 推入堆疊，再全部彈出，依彈出順序以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>3 2 1</pre></div>
+<details><summary>提示</summary><p>C++ <code>stack</code> 的 <code>pop()</code> 不回傳值，要先 <code>top()</code> 再 <code>pop()</code>。Java 建議用 <code>ArrayDeque</code> 的 <code>push</code>/<code>pop</code>/<code>peek</code>,不要用舊的 <code>Stack</code> 類別。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+stack<int> st;
+for (int i = 1; i <= 3; i++) st.push(i);
+string sep;
+while (!st.empty()) {
+    cout << sep << st.top();
+    st.pop();
+    sep = " ";
+}
+cout << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Deque<Integer> st = new ArrayDeque<>();
+for (int i = 1; i <= 3; i++) st.push(i);
+StringBuilder sb = new StringBuilder();
+while (!st.isEmpty()) {
+    if (sb.length() > 0) sb.append(' ');
+    sb.append(st.pop());
+}
+System.out.println(sb);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="10-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="10-2" aria-label="標記 10-2 為練過"></label>
+<span class="num">10-2</span><h3>佇列依序放入 1、2、3,取出一個，再放入 4。印出目前隊首的值與佇列大小。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>2 3</pre></div>
+<details><summary>提示</summary><p>C++ <code>queue</code> 用 <code>push</code>/<code>front</code>/<code>pop</code>。Java 用 <code>Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;()</code>,搭配 <code>offer</code>/<code>peek</code>/<code>poll</code>(空的時候回傳 null,不丟例外)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+queue<int> q;
+for (int i = 1; i <= 3; i++) q.push(i);
+q.pop();
+q.push(4);
+cout << q.front() << " " << q.size() << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+Queue<Integer> q = new ArrayDeque<>();
+for (int i = 1; i <= 3; i++) q.offer(i);
+q.poll();
+q.offer(4);
+System.out.println(q.peek() + " " + q.size());
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="10-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="10-3" aria-label="標記 10-3 為練過"></label>
+<span class="num">10-3</span><h3>用堆疊判斷括號字串是否配對正確：依序檢查 <code>"({[]})"</code> 和 <code>"([)]"</code>,各印一行 true/false。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>true
+false</pre></div>
+<details><summary>提示</summary><p>遇到左括號推入，遇到右括號檢查堆疊頂端是否為對應的左括號；最後堆疊要是空的。Java 的 <code>ArrayDeque</code> 不能放 null,<code>peek()</code> 在空的時候回傳 null,比較字元前先確認不是空的。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+for (string s : {"({[]})", "([)]"}) {
+    stack<char> st;
+    bool ok = true;
+    for (char c : s) {
+        if (c == '(' || c == '[' || c == '{') st.push(c);
+        else {
+            char need = c == ')' ? '(' : c == ']' ? '[' : '{';
+            if (st.empty() || st.top() != need) { ok = false; break; }
+            st.pop();
+        }
+    }
+    if (!st.empty()) ok = false;
+    cout << boolalpha << ok << "\n";
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+for (String s : new String[]{"({[]})", "([)]"}) {
+    Deque<Character> st = new ArrayDeque<>();
+    boolean ok = true;
+    for (char c : s.toCharArray()) {
+        if (c == '(' || c == '[' || c == '{') st.push(c);
+        else {
+            char need = c == ')' ? '(' : c == ']' ? '[' : '{';
+            if (st.isEmpty() || st.peek() != need) { ok = false; break; }
+            st.pop();
+        }
+    }
+    if (!st.isEmpty()) ok = false;
+    System.out.println(ok);
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="10-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="10-4" aria-label="標記 10-4 為練過"></label>
+<span class="num">10-4</span><h3><code>nums = {1, 3, -1, -3, 5, 3, 6, 7}</code>,<code>k = 3</code>。用雙端佇列求每個長度 k 的滑動視窗最大值，以空白分隔印出。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>3 3 5 5 6 7</pre></div>
+<details><summary>提示</summary><p>佇列存索引、由前到後對應的值遞減：新元素進來前從尾端彈掉比它小的，隊首超出視窗就從前端彈掉。C++ <code>deque</code> 用 <code>front</code>/<code>back</code>/<code>pop_front</code>/<code>pop_back</code>;Java <code>ArrayDeque</code> 用 <code>peekFirst</code>/<code>peekLast</code>/<code>pollFirst</code>/<code>pollLast</code>/<code>offerLast</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> nums = {1, 3, -1, -3, 5, 3, 6, 7};
+int k = 3;
+deque<int> dq;   // 存索引
+vector<int> ans;
+for (int i = 0; i < (int)nums.size(); i++) {
+    while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();
+    dq.push_back(i);
+    if (dq.front() <= i - k) dq.pop_front();
+    if (i >= k - 1) ans.push_back(nums[dq.front()]);
+}
+for (int i = 0; i < (int)ans.size(); i++) cout << ans[i] << (i + 1 < (int)ans.size() ? " " : "\n");
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] nums = {1, 3, -1, -3, 5, 3, 6, 7};
+int k = 3;
+Deque<Integer> dq = new ArrayDeque<>();   // 存索引
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < nums.length; i++) {
+    while (!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]) dq.pollLast();
+    dq.offerLast(i);
+    if (dq.peekFirst() <= i - k) dq.pollFirst();
+    if (i >= k - 1) {
+        if (sb.length() > 0) sb.append(' ');
+        sb.append(nums[dq.peekFirst()]);
+    }
+}
+System.out.println(sb);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t11" data-title="11. 堆積"><h2>11. 堆積 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="11-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="11-1" aria-label="標記 11-1 為練過"></label>
+<span class="num">11-1</span><h3>把 3、1、4、1、5 放進「最大堆積」,依序取出全部，以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>5 4 3 1 1</pre></div>
+<details><summary>提示</summary><p>C++ <code>priority_queue&lt;int&gt;</code> 預設是最大堆積。Java <code>PriorityQueue</code> 預設是最小堆積，最大堆積要傳 <code>Collections.reverseOrder()</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+priority_queue<int> pq;
+for (int x : {3, 1, 4, 1, 5}) pq.push(x);
+string sep;
+while (!pq.empty()) {
+    cout << sep << pq.top();
+    pq.pop();
+    sep = " ";
+}
+cout << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+for (int x : new int[]{3, 1, 4, 1, 5}) pq.offer(x);
+StringBuilder sb = new StringBuilder();
+while (!pq.isEmpty()) {
+    if (sb.length() > 0) sb.append(' ');
+    sb.append(pq.poll());
+}
+System.out.println(sb);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="11-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="11-2" aria-label="標記 11-2 為練過"></label>
+<span class="num">11-2</span><h3>把 3、1、4、1、5 放進「最小堆積」,依序取出全部，以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 1 3 4 5</pre></div>
+<details><summary>提示</summary><p>C++ 最小堆積要寫完整三個型別參數 <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>。Java <code>new PriorityQueue&lt;&gt;()</code> 就是最小堆積。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+priority_queue<int, vector<int>, greater<int>> pq;
+for (int x : {3, 1, 4, 1, 5}) pq.push(x);
+string sep;
+while (!pq.empty()) {
+    cout << sep << pq.top();
+    pq.pop();
+    sep = " ";
+}
+cout << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+for (int x : new int[]{3, 1, 4, 1, 5}) pq.offer(x);
+StringBuilder sb = new StringBuilder();
+while (!pq.isEmpty()) {
+    if (sb.length() > 0) sb.append(' ');
+    sb.append(pq.poll());
+}
+System.out.println(sb);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="11-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="11-3" aria-label="標記 11-3 為練過"></label>
+<span class="num">11-3</span><h3>以 (距離, 節點) 為元素的最小堆積，放入 (5,1)、(2,2)、(9,3)、(2,0)。距離小的先出，距離相同時節點編號小的先出，每行印一組 <code>距離 節點</code>。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>2 0
+2 2
+5 1
+9 3</pre></div>
+<details><summary>提示</summary><p>C++ <code>priority_queue&lt;pair&lt;int,int&gt;, vector&lt;pair&lt;int,int&gt;&gt;, greater&lt;&gt;&gt;</code> 會先比 first 再比 second。Java 用 <code>PriorityQueue&lt;int[]&gt;</code> 加比較器，用 <code>Integer.compare</code> 不要用相減。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+pq.push({5, 1});
+pq.push({2, 2});
+pq.push({9, 3});
+pq.push({2, 0});
+while (!pq.empty()) {
+    auto [d, u] = pq.top();
+    pq.pop();
+    cout << d << " " << u << "\n";
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]));
+pq.offer(new int[]{5, 1});
+pq.offer(new int[]{2, 2});
+pq.offer(new int[]{9, 3});
+pq.offer(new int[]{2, 0});
+while (!pq.isEmpty()) {
+    int[] t = pq.poll();
+    System.out.println(t[0] + " " + t[1]);
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="11-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="11-4" aria-label="標記 11-4 為練過"></label>
+<span class="num">11-4</span><h3>字串 {"bb", "a", "ccc", "dd", "e"} 放進堆積，規則：長度長的先出；長度相同時字典序小的先出。依取出順序以空白分隔印出。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>ccc bb dd a e</pre></div>
+<details><summary>提示</summary><p>C++ 用 lambda 當比較器要寫 <code>priority_queue&lt;string, vector&lt;string&gt;, decltype(cmp)&gt; pq(cmp);</code>,而且比較器的意義和 <code>sort</code> 相反:<code>cmp(x, y)</code> 為 true 代表 x 的優先度比較低(y 先出)。Java 比較器回傳負數代表 x 先出，和 <code>sort</code> 一致。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+auto cmp = [](const string &x, const string &y) {
+    if (x.size() != y.size()) return x.size() < y.size();   // 短的優先度低
+    return x > y;                                            // 字典序大的優先度低
+};
+priority_queue<string, vector<string>, decltype(cmp)> pq(cmp);
+for (string s : {"bb", "a", "ccc", "dd", "e"}) pq.push(s);
+string sep;
+while (!pq.empty()) {
+    cout << sep << pq.top();
+    pq.pop();
+    sep = " ";
+}
+cout << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+PriorityQueue<String> pq = new PriorityQueue<>((x, y) ->
+        x.length() != y.length() ? Integer.compare(y.length(), x.length()) : x.compareTo(y));
+for (String s : new String[]{"bb", "a", "ccc", "dd", "e"}) pq.offer(s);
+StringBuilder sb = new StringBuilder();
+while (!pq.isEmpty()) {
+    if (sb.length() > 0) sb.append(' ');
+    sb.append(pq.poll());
+}
+System.out.println(sb);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t12" data-title="12. 常用演算法函式"><h2>12. 常用演算法函式 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="12-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="12-1" aria-label="標記 12-1 為練過"></label>
+<span class="num">12-1</span><h3><code>a = {4, -7, 2, 9, -1}</code>。印出總和、最大值、最小值、最小值的絕對值(空白分隔)。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>7 9 -7 7</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>accumulate</code>(初值型別決定累加型別，用 <code>0LL</code> 較安全)、<code>*max_element</code>、<code>*min_element</code>、<code>abs</code>。Java 用 <code>Arrays.stream(a).sum()</code>、<code>.max().getAsInt()</code>、<code>Math.abs</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> a = {4, -7, 2, 9, -1};
+long long sum = accumulate(a.begin(), a.end(), 0LL);
+int mx = *max_element(a.begin(), a.end());
+int mn = *min_element(a.begin(), a.end());
+cout << sum << " " << mx << " " << mn << " " << abs(mn) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] a = {4, -7, 2, 9, -1};
+long sum = Arrays.stream(a).asLongStream().sum();
+int mx = Arrays.stream(a).max().getAsInt();
+int mn = Arrays.stream(a).min().getAsInt();
+System.out.println(sum + " " + mx + " " + mn + " " + Math.abs(mn));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="12-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="12-2" aria-label="標記 12-2 為練過"></label>
+<span class="num">12-2</span><h3>已排序陣列 <code>{1, 3, 3, 3, 5, 8}</code>。印出：第一個 ≥3 的索引、第一個 &gt;3 的索引、3 出現的次數(空白分隔)。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 4 3</pre></div>
+<details><summary>提示</summary><p>C++ <code>lower_bound</code>/<code>upper_bound</code> 回傳迭代器，減 <code>begin()</code> 得索引。Java 的 <code>Arrays.binarySearch</code> 遇到重複值不保證回傳第一個，要自己寫二分搜尋。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> a = {1, 3, 3, 3, 5, 8};
+int lo = lower_bound(a.begin(), a.end(), 3) - a.begin();
+int hi = upper_bound(a.begin(), a.end(), 3) - a.begin();
+cout << lo << " " << hi << " " << hi - lo << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+import java.util.*;
+
+public class Main {
+    // 第一個 >= x 的索引(找不到回傳 a.length)
+    static int lowerBound(int[] a, int x) {
+        int l = 0, r = a.length;
+        while (l < r) {
+            int m = (l + r) >>> 1;
+            if (a[m] < x) l = m + 1;
+            else r = m;
+        }
+        return l;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 3, 3, 3, 5, 8};
+        int lo = lowerBound(a, 3);
+        int hi = lowerBound(a, 4);   // 整數時 > 3 等同 >= 4
+        System.out.println(lo + " " + hi + " " + (hi - lo));
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</details></article>
+<article class="prob drill" data-id="12-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="12-3" aria-label="標記 12-3 為練過"></label>
+<span class="num">12-3</span><h3><code>v = {3, 1, 3, 2, 1}</code>。先印出 3 在 v 中出現的次數，再把 v 排序並去除重複值後印出。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>2
+1 2 3</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>count</code>;去重要先 <code>sort</code>,再 <code>v.erase(unique(v.begin(), v.end()), v.end())</code>(<code>unique</code> 只把重複值移到後面，不會真的刪)。Java 可用 <code>Arrays.stream(v).distinct().sorted()</code> 或丟進 <code>TreeSet</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> v = {3, 1, 3, 2, 1};
+cout << count(v.begin(), v.end(), 3) << "\n";
+sort(v.begin(), v.end());
+v.erase(unique(v.begin(), v.end()), v.end());
+for (int i = 0; i < (int)v.size(); i++) cout << v[i] << (i + 1 < (int)v.size() ? " " : "\n");
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] v = {3, 1, 3, 2, 1};
+System.out.println(Arrays.stream(v).filter(x -> x == 3).count());
+int[] u = Arrays.stream(v).distinct().sorted().toArray();
+System.out.println(Arrays.stream(u).mapToObj(String::valueOf).collect(Collectors.joining(" ")));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="12-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="12-4" aria-label="標記 12-4 為練過"></label>
+<span class="num">12-4</span><h3>依字典序印出 <code>"abc"</code> 的所有排列，每行一個。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>abc
+acb
+bac
+bca
+cab
+cba</pre></div>
+<details><summary>提示</summary><p>C++ 有 <code>next_permutation</code>,搭配 do-while,且字串要先排序。Java 沒有內建，要自己寫：從右找第一個 <code>a[i] &lt; a[i+1]</code>,再從右找第一個大於 <code>a[i]</code> 的交換，最後反轉 i+1 之後的部分。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+string s = "abc";
+sort(s.begin(), s.end());
+do {
+    cout << s << "\n";
+} while (next_permutation(s.begin(), s.end()));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+import java.util.*;
+
+public class Main {
+    // 產生下一個字典序排列；已是最後一個時回傳 false
+    static boolean nextPermutation(char[] a) {
+        int i = a.length - 2;
+        while (i >= 0 && a[i] >= a[i + 1]) i--;
+        if (i < 0) return false;
+        int j = a.length - 1;
+        while (a[j] <= a[i]) j--;
+        char t = a[i]; a[i] = a[j]; a[j] = t;
+        for (int l = i + 1, r = a.length - 1; l < r; l++, r--) {
+            t = a[l]; a[l] = a[r]; a[r] = t;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        char[] s = "abc".toCharArray();
+        Arrays.sort(s);
+        do {
+            System.out.println(new String(s));
+        } while (nextPermutation(s));
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</details></article></section><section class="cat" id="t13" data-title="13. lambda 與遞迴"><h2>13. lambda 與遞迴 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="13-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="13-1" aria-label="標記 13-1 為練過"></label>
+<span class="num">13-1</span><h3>寫一個兩數相加的 lambda 和一個平方的 lambda,印出 add(3, 4) 和 square(5)(空白分隔)。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>7 25</pre></div>
+<details><summary>提示</summary><p>C++ <code>auto add = [](int a, int b) { return a + b; };</code>。Java 要指定函式介面型別，例如 <code>IntBinaryOperator</code>(呼叫 <code>applyAsInt</code>)、<code>IntUnaryOperator</code>,或 <code>BinaryOperator&lt;Integer&gt;</code>(呼叫 <code>apply</code>)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+auto add = [](int a, int b) { return a + b; };
+auto square = [](int x) { return x * x; };
+cout << add(3, 4) << " " << square(5) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+IntBinaryOperator add = (a, b) -> a + b;
+IntUnaryOperator square = x -> x * x;
+System.out.println(add.applyAsInt(3, 4) + " " + square.applyAsInt(5));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="13-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="13-2" aria-label="標記 13-2 為練過"></label>
+<span class="num">13-2</span><h3><code>a = {1, 2, 3, 4, 5, 6}</code>。寫一個 lambda 處理單一元素：若為偶數就讓外部的計數器加 1、累加器加上該值。對每個元素呼叫後，印出偶數個數與偶數總和。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>3 12</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>[&amp;]</code> 以參照捕捉外部變數才能修改。Java lambda 只能讀取「實際上是 final」的區域變數，不能直接 <code>cnt++</code>;常見做法是用長度 1 的陣列 <code>int[] cnt = {0}</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> a = {1, 2, 3, 4, 5, 6};
+int cnt = 0, sum = 0;
+auto visit = [&](int x) {   // 參照捕捉
+    if (x % 2 == 0) {
+        cnt++;
+        sum += x;
+    }
+};
+for (int x : a) visit(x);
+cout << cnt << " " << sum << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] a = {1, 2, 3, 4, 5, 6};
+int[] cnt = {0}, sum = {0};   // 用陣列繞過 effectively final 限制
+IntConsumer visit = x -> {
+    if (x % 2 == 0) {
+        cnt[0]++;
+        sum[0] += x;
+    }
+};
+for (int x : a) visit.accept(x);
+System.out.println(cnt[0] + " " + sum[0]);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="13-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="13-3" aria-label="標記 13-3 為練過"></label>
+<span class="num">13-3</span><h3>寫三個遞迴函式並印出結果(各一行):gcd(48, 18)、10 的階乘、第 50 項費氏數(F(1)=F(2)=1,用記憶化)。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>6
+3628800
+12586269025</pre></div>
+<details><summary>提示</summary><p>階乘與費氏數會超過 int,要用 64 位元。記憶化用一個陣列存已算過的值(0 表示還沒算)。C++ 有現成的 <code>std::gcd</code>(C++17,<code>&lt;numeric&gt;</code>),Java 沒有 int 版的 gcd。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+#include <bits/stdc++.h>
+using namespace std;
+
+long long memo[100];
+
+int gcdRec(int a, int b) { return b == 0 ? a : gcdRec(b, a % b); }
+
+long long fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }
+
+long long fib(int n) {
+    if (n <= 2) return 1;
+    if (memo[n]) return memo[n];   // 已算過
+    return memo[n] = fib(n - 1) + fib(n - 2);
+}
+
+int main() {
+    cout << gcdRec(48, 18) << "\n";
+    cout << fact(10) << "\n";
+    cout << fib(50) << "\n";
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+import java.util.*;
+
+public class Main {
+    static long[] memo = new long[100];
+
+    static int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+
+    static long fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }
+
+    static long fib(int n) {
+        if (n <= 2) return 1;
+        if (memo[n] != 0) return memo[n];   // 已算過
+        return memo[n] = fib(n - 1) + fib(n - 2);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(gcd(48, 18));
+        System.out.println(fact(10));
+        System.out.println(fib(50));
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</details></article>
+<article class="prob drill" data-id="13-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="13-4" aria-label="標記 13-4 為練過"></label>
+<span class="num">13-4</span><h3>在 main 裡用「遞迴 lambda」列出 {1, 2, 3} 的所有子集合，每行一個，格式如 <code>{1,2}</code>。順序：每個元素先「選」再「不選」(所以第一行是 <code>{1,2,3}</code>,最後一行是 <code>{}</code>)。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>{1,2,3}
+{1,2}
+{1,3}
+{1}
+{2,3}
+{2}
+{3}
+{}</pre></div>
+<details><summary>提示</summary><p>C++ lambda 不能直接呼叫自己，可宣告成 <code>function&lt;void(int)&gt; dfs = [&amp;](int i) { ... dfs(i + 1); ... };</code>。Java lambda 也不能引用自己正在定義的變數，常見做法是先宣告長度 1 的陣列 <code>IntConsumer[] dfs = new IntConsumer[1];</code>,再 <code>dfs[0] = i -&gt; { ... dfs[0].accept(i + 1); ... };</code>(或改寫成 static 方法)。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+vector<int> a = {1, 2, 3};
+vector<int> cur;
+function<void(int)> dfs = [&](int i) {
+    if (i == (int)a.size()) {
+        cout << "{";
+        for (int j = 0; j < (int)cur.size(); j++) cout << (j ? "," : "") << cur[j];
+        cout << "}\n";
+        return;
+    }
+    cur.push_back(a[i]);   // 選
+    dfs(i + 1);
+    cur.pop_back();        // 不選
+    dfs(i + 1);
+};
+dfs(0);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int[] a = {1, 2, 3};
+List<Integer> cur = new ArrayList<>();
+IntConsumer[] dfs = new IntConsumer[1];
+dfs[0] = i -> {
+    if (i == a.length) {
+        System.out.println("{" + cur.stream().map(String::valueOf).collect(Collectors.joining(",")) + "}");
+        return;
+    }
+    cur.add(a[i]);                 // 選
+    dfs[0].accept(i + 1);
+    cur.remove(cur.size() - 1);    // 不選
+    dfs[0].accept(i + 1);
+};
+dfs[0].accept(0);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section><section class="cat" id="t14" data-title="14. 鏈結串列與二元樹"><h2>14. 鏈結串列與二元樹 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="14-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="14-1" aria-label="標記 14-1 為練過"></label>
+<span class="num">14-1</span><h3>自己定義單向鏈結串列節點，建出 1 → 2 → 3,從頭走訪並以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 2 3</pre></div>
+<details><summary>提示</summary><p>C++ 節點用 <code>struct Node { int val; Node* next; };</code>,以 <code>new</code> 建立、用 <code>-&gt;</code> 存取，結尾是 <code>nullptr</code>。Java 用 <code>static class Node</code>(放在 Main 裡要加 static 才能在 main 直接 new),結尾是 <code>null</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Node {
+    int val;
+    Node *next;
+    Node(int v) : val(v), next(nullptr) {}
+};
+
+int main() {
+    Node *head = new Node(1);
+    head->next = new Node(2);
+    head->next->next = new Node(3);
+    for (Node *p = head; p != nullptr; p = p->next) {
+        cout << p->val << (p->next ? " " : "\n");
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+public class Main {
+    static class Node {
+        int val;
+        Node next;
+        Node(int v) { val = v; }
+    }
+
+    public static void main(String[] args) {
+        Node head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        StringBuilder sb = new StringBuilder();
+        for (Node p = head; p != null; p = p.next) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(p.val);
+        }
+        System.out.println(sb);
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</details></article>
+<article class="prob drill" data-id="14-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="14-2" aria-label="標記 14-2 為練過"></label>
+<span class="num">14-2</span><h3>建出鏈結串列 1 → 2 → 3 → 4 → 5,寫一個函式把它原地反轉(回傳新的頭)，印出反轉後的串列。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>5 4 3 2 1</pre></div>
+<details><summary>提示</summary><p>用三個指標 prev、cur、next 迭代：先存 <code>next = cur-&gt;next</code>,再把 <code>cur-&gt;next</code> 指向 prev,然後兩個指標往前移。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Node {
+    int val;
+    Node *next;
+    Node(int v) : val(v), next(nullptr) {}
+};
+
+Node *reverseList(Node *head) {
+    Node *prev = nullptr, *cur = head;
+    while (cur) {
+        Node *nxt = cur->next;
+        cur->next = prev;
+        prev = cur;
+        cur = nxt;
+    }
+    return prev;
+}
+
+int main() {
+    Node dummy(0);
+    Node *tail = &dummy;
+    for (int i = 1; i <= 5; i++) {
+        tail->next = new Node(i);
+        tail = tail->next;
+    }
+    Node *head = reverseList(dummy.next);
+    for (Node *p = head; p; p = p->next) cout << p->val << (p->next ? " " : "\n");
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+public class Main {
+    static class Node {
+        int val;
+        Node next;
+        Node(int v) { val = v; }
+    }
+
+    static Node reverseList(Node head) {
+        Node prev = null, cur = head;
+        while (cur != null) {
+            Node nxt = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = nxt;
+        }
+        return prev;
+    }
+
+    public static void main(String[] args) {
+        Node dummy = new Node(0);
+        Node tail = dummy;
+        for (int i = 1; i <= 5; i++) {
+            tail.next = new Node(i);
+            tail = tail.next;
+        }
+        Node head = reverseList(dummy.next);
+        StringBuilder sb = new StringBuilder();
+        for (Node p = head; p != null; p = p.next) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(p.val);
+        }
+        System.out.println(sb);
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</details></article>
+<article class="prob drill" data-id="14-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="14-3" aria-label="標記 14-3 為練過"></label>
+<span class="num">14-3</span><h3>自己定義二元樹節點，依序插入 5、3、8、1、4、9 建成二元搜尋樹。印出中序走訪結果(空白分隔)，再印出樹高(只有根時高度為 1)。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 3 4 5 8 9
+3</pre></div>
+<details><summary>提示</summary><p>遞迴插入：<code>root</code> 為空就建新節點並回傳，否則依大小往左或右插入後回傳 root。C++ 的插入函式回傳 <code>Node*</code> 再接回去，或傳 <code>Node*&amp;</code>;Java 沒有參照傳遞，只能用回傳值接回去。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+#include <bits/stdc++.h>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode *left = nullptr, *right = nullptr;
+    TreeNode(int v) : val(v) {}
+};
+
+TreeNode *insert(TreeNode *root, int v) {
+    if (!root) return new TreeNode(v);
+    if (v < root->val) root->left = insert(root->left, v);
+    else root->right = insert(root->right, v);
+    return root;
+}
+
+void inorder(TreeNode *root, vector<int> &out) {
+    if (!root) return;
+    inorder(root->left, out);
+    out.push_back(root->val);
+    inorder(root->right, out);
+}
+
+int height(TreeNode *root) {
+    if (!root) return 0;
+    return 1 + max(height(root->left), height(root->right));
+}
+
+int main() {
+    TreeNode *root = nullptr;
+    for (int v : {5, 3, 8, 1, 4, 9}) root = insert(root, v);
+    vector<int> out;
+    inorder(root, out);
+    for (int i = 0; i < (int)out.size(); i++) cout << out[i] << (i + 1 < (int)out.size() ? " " : "\n");
+    cout << height(root) << "\n";
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int v) { val = v; }
+    }
+
+    static TreeNode insert(TreeNode root, int v) {
+        if (root == null) return new TreeNode(v);
+        if (v < root.val) root.left = insert(root.left, v);
+        else root.right = insert(root.right, v);
+        return root;
+    }
+
+    static void inorder(TreeNode root, List<Integer> out) {
+        if (root == null) return;
+        inorder(root.left, out);
+        out.add(root.val);
+        inorder(root.right, out);
+    }
+
+    static int height(TreeNode root) {
+        if (root == null) return 0;
+        return 1 + Math.max(height(root.left), height(root.right));
+    }
+
+    public static void main(String[] args) {
+        TreeNode root = null;
+        for (int v : new int[]{5, 3, 8, 1, 4, 9}) root = insert(root, v);
+        List<Integer> out = new ArrayList<>();
+        inorder(root, out);
+        System.out.println(out.stream().map(String::valueOf).collect(Collectors.joining(" ")));
+        System.out.println(height(root));
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</details></article>
+<article class="prob drill" data-id="14-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="14-4" aria-label="標記 14-4 為練過"></label>
+<span class="num">14-4</span><h3>同 14-3 建出二元搜尋樹(插入 5、3、8、1、4、9),用佇列做層序走訪(BFS),每一層印一行、同層以空白分隔。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>5
+3 8
+1 4 9</pre></div>
+<details><summary>提示</summary><p>每一輪先記下目前佇列大小 sz,只處理 sz 個節點，就是同一層。C++ 用 <code>queue&lt;TreeNode*&gt;</code>;Java 用 <code>ArrayDeque&lt;TreeNode&gt;</code>,注意 <code>ArrayDeque</code> 不能放 null,子節點要先判斷不是 null 再放。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+#include <bits/stdc++.h>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode *left = nullptr, *right = nullptr;
+    TreeNode(int v) : val(v) {}
+};
+
+TreeNode *insert(TreeNode *root, int v) {
+    if (!root) return new TreeNode(v);
+    if (v < root->val) root->left = insert(root->left, v);
+    else root->right = insert(root->right, v);
+    return root;
+}
+
+int main() {
+    TreeNode *root = nullptr;
+    for (int v : {5, 3, 8, 1, 4, 9}) root = insert(root, v);
+    queue<TreeNode *> q;
+    q.push(root);
+    while (!q.empty()) {
+        int sz = q.size();   // 這一層的節點數
+        for (int i = 0; i < sz; i++) {
+            TreeNode *t = q.front();
+            q.pop();
+            cout << t->val << (i + 1 < sz ? " " : "\n");
+            if (t->left) q.push(t->left);
+            if (t->right) q.push(t->right);
+        }
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+import java.util.*;
+
+public class Main {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int v) { val = v; }
+    }
+
+    static TreeNode insert(TreeNode root, int v) {
+        if (root == null) return new TreeNode(v);
+        if (v < root.val) root.left = insert(root.left, v);
+        else root.right = insert(root.right, v);
+        return root;
+    }
+
+    public static void main(String[] args) {
+        TreeNode root = null;
+        for (int v : new int[]{5, 3, 8, 1, 4, 9}) root = insert(root, v);
+        Deque<TreeNode> q = new ArrayDeque<>();
+        q.offer(root);
+        while (!q.isEmpty()) {
+            int sz = q.size();   // 這一層的節點數
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < sz; i++) {
+                TreeNode t = q.poll();
+                if (i > 0) sb.append(' ');
+                sb.append(t.val);
+                if (t.left != null) q.offer(t.left);
+                if (t.right != null) q.offer(t.right);
+            }
+            System.out.println(sb);
+        }
+    }
+}
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</details></article></section><section class="cat" id="t15" data-title="15. 位元運算"><h2>15. 位元運算 <span class="cnt"></span></h2>
+<article class="prob drill" data-id="15-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="15-1" aria-label="標記 15-1 為練過"></label>
+<span class="num">15-1</span><h3><code>n = 13</code>。印出 n 的二進位中 1 的個數、<code>n &amp; 1</code>、<code>n &gt;&gt; 1</code>、<code>n &lt;&lt; 2</code>(空白分隔)。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>3 1 6 52</pre></div>
+<details><summary>提示</summary><p>C++ 用 <code>__builtin_popcount</code>(64 位元用 <code>__builtin_popcountll</code>);Java 用 <code>Integer.bitCount</code> / <code>Long.bitCount</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+int n = 13;
+cout << __builtin_popcount(n) << " " << (n & 1) << " " << (n >> 1) << " " << (n << 2) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int n = 13;
+System.out.println(Integer.bitCount(n) + " " + (n & 1) + " " + (n >> 1) + " " + (n << 2));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="15-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="15-2" aria-label="標記 15-2 為練過"></label>
+<span class="num">15-2</span><h3>令 <code>x = (1 &lt;&lt; 40) | 5</code>(要用 64 位元)。印出 x,再印出 x 的第 40 位與第 3 位(0 或 1),各佔一行。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1099511627781
+1
+0</pre></div>
+<details><summary>提示</summary><p>位移的 1 要是 64 位元:C++ <code>1LL &lt;&lt; 40</code>,Java <code>1L &lt;&lt; 40</code>。取第 k 位用 <code>(x &gt;&gt; k) &amp; 1</code>。C++ 運算子優先順序：<code>&amp;</code> 比 <code>==</code> 低，混用時記得加括號。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+long long x = (1LL << 40) | 5;
+cout << x << "\n";
+cout << ((x >> 40) & 1) << "\n";
+cout << ((x >> 3) & 1) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+long x = (1L << 40) | 5;
+System.out.println(x);
+System.out.println((x >> 40) & 1);
+System.out.println((x >> 3) & 1);
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="15-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="15-3" aria-label="標記 15-3 為練過"></label>
+<span class="num">15-3</span><h3>字元 {'a', 'b', 'c'},用位元遮罩 mask 從 0 到 7 列舉所有子集合，每個 mask 印一行：把第 i 位為 1 的字元依序接起來，空集合印 <code>-</code>。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>-
+a
+b
+ab
+c
+ac
+bc
+abc</pre></div>
+<details><summary>提示</summary><p>外層 <code>for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++)</code>,內層用 <code>mask &gt;&gt; i &amp; 1</code> 判斷第 i 個元素有沒有選。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+string c = "abc";
+int n = c.size();
+for (int mask = 0; mask < (1 << n); mask++) {
+    string s;
+    for (int i = 0; i < n; i++) if (mask >> i & 1) s += c[i];
+    cout << (s.empty() ? "-" : s) << "\n";
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+String c = "abc";
+int n = c.length();
+for (int mask = 0; mask < (1 << n); mask++) {
+    StringBuilder s = new StringBuilder();
+    for (int i = 0; i < n; i++) if ((mask >> i & 1) == 1) s.append(c.charAt(i));
+    System.out.println(s.length() == 0 ? "-" : s.toString());
+}
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article>
+<article class="prob drill" data-id="15-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="15-4" aria-label="標記 15-4 為練過"></label>
+<span class="num">15-4</span><h3>依序印出(各一行):<code>-8</code> 算術右移 1 位、<code>-8</code> 當成 32 位元無號數邏輯右移 1 位、12 的最低位 1(lowbit)、12 去掉最低位 1 後的值、12 尾端 0 的個數。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>-4
+2147483644
+4
+8
+2</pre></div>
+<details><summary>提示</summary><p>Java 有 <code>&gt;&gt;&gt;</code>(邏輯右移),C++ 沒有，要先轉成 <code>unsigned</code> 再 <code>&gt;&gt;</code>。lowbit 是 <code>x &amp; -x</code>,去掉最低位 1 是 <code>x &amp; (x - 1)</code>。尾端 0 的個數:C++ <code>__builtin_ctz</code>(x 為 0 時未定義),Java <code>Integer.numberOfTrailingZeros</code>。Java 的 <code>if (x &amp; 1)</code> 編譯不過，要寫 <code>(x &amp; 1) != 0</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L cpp"><script type="text/plain" class="cpp">
+int x = -8;
+cout << (x >> 1) << "\n";
+cout << ((unsigned)x >> 1) << "\n";   // 邏輯右移
+int y = 12;
+cout << (y & -y) << "\n";
+cout << (y & (y - 1)) << "\n";
+cout << __builtin_ctz(y) << "\n";
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 #include 和 int main() 外框。</p></div>
+<div class="L java"><script type="text/plain" class="java">
+int x = -8;
+System.out.println(x >> 1);
+System.out.println(x >>> 1);   // 邏輯右移
+int y = 12;
+System.out.println(y & -y);
+System.out.println(y & (y - 1));
+System.out.println(Integer.numberOfTrailingZeros(y));
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</details></article></section>
+</main></div>
+<script>
+(function () {
+  const WORDS = {
+    cpp: {
+      ty: "int long double float char bool void auto size_t string vector map set multiset multimap unordered_map unordered_set pair tuple queue stack deque priority_queue function greater less stringstream ListNode TreeNode DSU",
+      kw: "const return if else for while do break continue class struct public private true false nullptr new delete using namespace template typename sizeof static unsigned decltype"
+    },
+    java: {
+      ty: "int long double float char boolean byte short void var String Integer Long Character Boolean Double Object List ArrayList Map HashMap TreeMap Set HashSet TreeSet Deque ArrayDeque Queue PriorityQueue Arrays Collections Math StringBuilder Scanner BufferedReader InputStreamReader PrintWriter BufferedWriter OutputStreamWriter StringTokenizer Comparator IntPredicate IntBinaryOperator IntUnaryOperator System ListNode TreeNode DSU Point",
+      kw: "public private protected static final class record new return if else for while do break continue true false null import throws throw try catch this extends implements interface switch case default instanceof super"
+    }
+  };
+  const SETS = {};
+  for (const k in WORDS) SETS[k] = { ty: new Set(WORDS[k].ty.split(" ")), kw: new Set(WORDS[k].kw.split(" ")) };
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  function highlight(src, lang, wrap) {
+    if (wrap === "shell") return esc(src);
+    const S = SETS[lang];
+    const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[^\n]*)|(\b0[xX][0-9a-fA-F_]+(?:LL|ll|L)?\b|\b\d[\d_.]*(?:e\d+)?(?:LL|ll|ULL|L|u|U)?\b)|([A-Za-z_]\w*)/gm;
+    let out = "", last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      const t = esc(m[0]);
+      if (m[1]) out += '<span class="com">' + t + "</span>";
+      else if (m[2]) out += '<span class="str">' + t + "</span>";
+      else if (m[3]) out += '<span class="pp">' + t + "</span>";
+      else if (m[4]) out += '<span class="num">' + t + "</span>";
+      else if (S.ty.has(m[0])) out += '<span class="ty">' + t + "</span>";
+      else if (S.kw.has(m[0])) out += '<span class="kw">' + t + "</span>";
+      else out += t;
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
+  document.querySelectorAll('script[type="text/plain"].cpp, script[type="text/plain"].java').forEach(node => {
+    const lang = node.classList.contains("java") ? "java" : "cpp";
+    const src = node.textContent.replace(/^\n+|\s+$/g, "");
+    const box = document.createElement("div");
+    box.className = "codebox";
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    code.innerHTML = highlight(src, lang, node.dataset.wrap);
+    pre.appendChild(code);
+    const btn = document.createElement("button");
+    btn.textContent = "複製";
+    btn.addEventListener("click", () => {
+      const show = msg => { btn.textContent = msg; setTimeout(() => (btn.textContent = "複製"), 1200); };
+      const done = () => show("已複製"), fail = () => show("複製失敗");
+      if (navigator.clipboard) navigator.clipboard.writeText(src).then(done, () => fallback(src, done, fail));
+      else fallback(src, done, fail);
+    });
+    box.append(pre, btn);
+    node.replaceWith(box);
+  });
+  function fallback(text, done, fail) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    ok ? done() : fail();
+  }
+
+  // ---------- 跨頁連結帶上語言 ----------
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !/^[\w-]+\.html(#|$)/.test(a.getAttribute("href"))) return;
+    const u = new URL(a.getAttribute("href"), location.href);
+    u.searchParams.set("lang", document.body.classList.contains("lang-java") ? "java" : "cpp");
+    a.href = u.href;
+  }, true);
+
+
+  const LANG_KEY = "leetcode-handbook-lang", KEY = "leetcode-drills-done";
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const qs = new URLSearchParams(location.search).get("lang");
+  function applyLang(l) { store.set(LANG_KEY, l); document.body.classList.toggle("lang-java", l === "java");
+    document.querySelectorAll(".switch button").forEach(b => b.classList.toggle("on", b.dataset.lang === l)); }
+  document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  applyLang((qs === "java" || qs === "cpp") ? qs : (store.get(LANG_KEY) === "java" ? "java" : "cpp"));
+  let done = {}; try { done = JSON.parse(store.get(KEY) || "{}"); } catch (e) {}
+  const cards = [...document.querySelectorAll(".drill")], secs = [...document.querySelectorAll("main section")];
+  const toc = document.getElementById("toc"), links = {};
+  secs.forEach(s => { const a = document.createElement("a"); a.href = "#" + s.id;
+    a.innerHTML = '<span class="dot"></span><span class="t"></span><span class="c"></span>'; a.querySelector(".t").textContent = s.dataset.title;
+    const li = document.createElement("li"); li.appendChild(a); toc.appendChild(li); links[s.id] = a; });
+  function refresh() {
+    let n = 0; cards.forEach(c => { const on = !!done[c.dataset.id]; c.classList.toggle("is-solved", on); if (on) n++; });
+    secs.forEach(s => { const cs = [...s.querySelectorAll(".drill")]; if (!cs.length) return; const d = cs.filter(c => done[c.dataset.id]).length;
+      links[s.id].querySelector(".c").textContent = d + "/" + cs.length; links[s.id].classList.toggle("done", d === cs.length);
+      s.querySelector(".cnt").textContent = "(" + d + " / " + cs.length + " 練過)"; });
+    document.getElementById("progText").textContent = "練過 " + n + " / " + cards.length;
+    document.getElementById("progBar").style.width = (100 * n / cards.length) + "%";
+  }
+  document.querySelectorAll("input[data-solved]").forEach(cb => { cb.checked = !!done[cb.dataset.solved];
+    cb.addEventListener("change", () => { if (cb.checked) done[cb.dataset.solved] = true; else delete done[cb.dataset.solved]; store.set(KEY, JSON.stringify(done)); refresh(); }); });
+  refresh();
+  const cq = document.getElementById("cq");
+  function filterCheat() {
+    const k = cq.value.trim().toLowerCase();
+    let grp = null, any = false;
+    const flush = () => { if (grp) grp.classList.toggle("hide", !any); };
+    document.querySelectorAll("table.cheat tbody tr").forEach(r => {
+      if (r.classList.contains("grp")) { flush(); grp = r; any = false; return; }
+      const show = !k || r.textContent.toLowerCase().includes(k);
+      r.classList.toggle("hide", !show);
+      if (show) any = true;
+    });
+    flush();
+  }
+  cq.addEventListener("input", filterCheat);
+  filterCheat();   // 瀏覽器「上一頁」還原搜尋框內容時也要套用
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { Object.values(links).forEach(l => l.classList.remove("active")); links[en.target.id].classList.add("active"); } }), { rootMargin: "-20% 0px -70% 0px" });
+  secs.forEach(s => io.observe(s));
+})();
+</script></body></html>

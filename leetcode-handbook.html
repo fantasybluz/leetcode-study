@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ / Java 刷題語法手冊</title>
+<style>
+:root{
+  --bg:#fafaf7; --panel:#ffffff; --text:#1f2328; --muted:#5f6670; --line:#e3e3dc;
+  --accent:#2d6cdf; --code-bg:#f3f4f1; --kw:#a3289a; --ty:#1f6f8b; --str:#2e7d32; --num:#b35c00; --com:#8a8f98; --pp:#c0392b;
+  --tip-bg:#eef5ff; --tip-line:#2d6cdf; --warn-bg:#fff4e8; --warn-line:#d9822b; --ok:#2e7d32;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181c; --panel:#1d2026; --text:#e6e6e3; --muted:#9aa1ab; --line:#30343b;
+    --accent:#7aa7ff; --code-bg:#23272e; --kw:#e38ce0; --ty:#6cc4e0; --str:#8fd48f; --num:#f0a35e; --com:#7d848e; --pp:#ff8a7a;
+    --tip-bg:#1d2a40; --tip-line:#7aa7ff; --warn-bg:#3a2a18; --warn-line:#f0a35e; --ok:#8fd48f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 14px}
+nav h1{font-size:18px;margin:0 0 4px}
+nav .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+nav .progress{font-size:13px;color:var(--muted);margin-bottom:6px}
+nav .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+nav .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+nav ol{list-style:none;padding:0;margin:0}
+nav li a{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px}
+nav li a:hover{background:var(--code-bg)}
+nav li a.active{background:var(--tip-bg);color:var(--accent)}
+nav li a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+nav li a.done .dot{background:var(--ok);border-color:var(--ok)}
+main{padding:32px 40px 80px;max-width:920px}
+section{padding-top:12px;margin-bottom:44px}
+h2{font-size:24px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:8px 0}
+.lead{color:var(--muted)}
+code{font-family:"Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font:14px/1.6 "Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace}
+.codebox pre code{background:none;padding:0;font-size:inherit}
+.codebox button{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--muted);cursor:pointer;opacity:.7}
+.codebox button:hover{opacity:1}
+.kw{color:var(--kw)} .ty{color:var(--ty)} .str{color:var(--str)} .num{color:var(--num)} .com{color:var(--com);font-style:italic} .pp{color:var(--pp)}
+.tip,.warn{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:14px 0}
+.tip{background:var(--tip-bg);border-color:var(--tip-line)}
+.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.tip b:first-child,.warn b:first-child{margin-right:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg)}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--panel)}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.done-row{margin-top:18px}
+.done-row label{cursor:pointer;color:var(--muted);font-size:14px;user-select:none}
+.done-row input{transform:scale(1.15);margin-right:6px;vertical-align:-1px}
+ul.compact{margin:6px 0;padding-left:22px}
+ul.compact li{margin:3px 0}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  main{padding:20px 16px 60px}
+}
+.L.java{display:none}
+body.lang-java .L.cpp{display:none}
+body.lang-java .L.java{display:block}
+.switch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.switch button{flex:1;padding:7px 0;border:0;background:var(--panel);color:var(--muted);font:600 14px/1 inherit;cursor:pointer}
+.switch button.on{background:var(--accent);color:#fff}
+code,pre,.codebox pre{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+@media (prefers-color-scheme: dark){.switch button.on{color:#111}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h1 id="navTitle">C++ 刷題語法手冊</h1>
+  <div class="sub">LeetCode / HackerRank 開始前的預習</div>
+  <div class="sub"><a href="leetcode-top100.html" style="color:var(--accent)">熱題 100 解析</a> · <a href="syntax-drills.html" style="color:var(--accent)">語法練習本</a></div>
+  <div class="switch" role="group" aria-label="切換語言"><button data-lang="cpp">C++</button><button data-lang="java">Java</button></div>
+  <div class="progress" id="progText">已讀 0 / 0</div>
+  <div class="bar"><i id="progBar"></i></div>
+  <ol id="toc"></ol>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<section id="s0" data-title="0. 怎麼用這份手冊" data-title-java="0. 怎麼用這份手冊">
+<div class="L cpp">
+<h2>0. 怎麼用這份手冊</h2>
+<p class="lead">這份手冊只講<b>刷題會用到的 C++</b>,不講物件導向、記憶體管理、樣板設計這些工程面的東西。</p>
+<ul class="compact">
+  <li>第 1～15 章是語法與標準函式庫(STL),依序讀，每段程式碼都能直接複製。</li>
+  <li>第 16 章是常見題型的模板，建議讀完語法後再看。</li>
+  <li>第 17 章是常見地雷，<b>每個都是新手實際會踩的坑</b>,開始刷題前務必看過。</li>
+  <li>每章最下面可以勾「讀完了」,左側會顯示進度(記錄在這台電腦的瀏覽器裡)。</li>
+</ul>
+
+<h3>複雜度速查：看 n 的範圍反推該用什麼演算法</h3>
+<p>C++ 一秒大約可以跑 10<sup>8</sup> 次簡單運算。題目給的 n 上限，幾乎就是在提示你要的時間複雜度：</p>
+<table>
+<tr><th>n 的上限</th><th>可接受的複雜度</th><th>常見做法</th></tr>
+<tr><td>≤ 10</td><td>O(n!)</td><td>全排列、暴力回溯</td></tr>
+<tr><td>≤ 20</td><td>O(2<sup>n</sup>)</td><td>子集合列舉、位元遮罩</td></tr>
+<tr><td>≤ 500</td><td>O(n<sup>3</sup>)</td><td>三層迴圈、區間 DP、Floyd</td></tr>
+<tr><td>≤ 5,000</td><td>O(n<sup>2</sup>)</td><td>兩層迴圈、二維 DP</td></tr>
+<tr><td>≤ 10<sup>5</sup> ～ 10<sup>6</sup></td><td>O(n log n)</td><td>排序、二分、堆、有序集合</td></tr>
+<tr><td>≤ 10<sup>7</sup> ～ 10<sup>8</sup></td><td>O(n)</td><td>雙指標、滑動視窗、雜湊、前綴和</td></tr>
+<tr><td>更大(如 10<sup>18</sup>)</td><td>O(log n) 或 O(1)</td><td>二分答案、數學公式、快速冪</td></tr>
+</table>
+
+<h3>本機練習環境(選用)</h3>
+<p>你的 WSL 已經裝好 g++,把程式存成 <code>a.cpp</code> 後就能編譯執行：</p>
+<script type="text/plain" class="cpp" data-wrap="shell">
+g++ -std=c++17 -O2 -Wall a.cpp -o a && ./a < input.txt
+</script>
+<div class="warn"><b>注意</b><code>#include &lt;bits/stdc++.h&gt;</code> 是 g++ 專屬的「一次引入全部標準函式庫」。Mac 內建的 Apple clang 沒有這個檔，在 Mac 上要改成分別引入，或改用 Homebrew 裝的 g++。LeetCode 和 HackerRank 的評測環境都能用。</div>
+</div>
+<div class="L java">
+<h2>0. 怎麼用這份手冊</h2>
+<p class="lead">這份手冊只講<b>刷題會用到的 Java</b>,不講框架、設計模式、並行處理這些工程面的東西。</p>
+<ul class="compact">
+  <li>第 1～15 章是語法與集合框架(Collections),依序讀，每段程式碼都能直接複製。</li>
+  <li>第 16 章是常見題型的模板，建議讀完語法後再看。</li>
+  <li>第 17 章是常見地雷，<b>Java 有好幾個 C++ 沒有的獨特陷阱</b>(例如 <code>Integer</code> 用 <code>==</code> 比較),務必看過。</li>
+  <li>每章最下面可以勾「讀完了」,左側會顯示進度。C++ 和 Java 的進度分開記錄。</li>
+</ul>
+
+<h3>複雜度速查：看 n 的範圍反推該用什麼演算法</h3>
+<p>Java 一秒大約可以跑 10<sup>8</sup> 次簡單運算(比 C++ 慢一些，但 LeetCode 會依語言調整時間限制)。題目給的 n 上限，幾乎就是在提示你要的時間複雜度：</p>
+<table>
+<tr><th>n 的上限</th><th>可接受的複雜度</th><th>常見做法</th></tr>
+<tr><td>≤ 10</td><td>O(n!)</td><td>全排列、暴力回溯</td></tr>
+<tr><td>≤ 20</td><td>O(2<sup>n</sup>)</td><td>子集合列舉、位元遮罩</td></tr>
+<tr><td>≤ 500</td><td>O(n<sup>3</sup>)</td><td>三層迴圈、區間 DP、Floyd</td></tr>
+<tr><td>≤ 5,000</td><td>O(n<sup>2</sup>)</td><td>兩層迴圈、二維 DP</td></tr>
+<tr><td>≤ 10<sup>5</sup> ～ 10<sup>6</sup></td><td>O(n log n)</td><td>排序、二分、堆、TreeMap</td></tr>
+<tr><td>≤ 10<sup>7</sup></td><td>O(n)</td><td>雙指標、滑動視窗、雜湊、前綴和</td></tr>
+<tr><td>更大(如 10<sup>18</sup>)</td><td>O(log n) 或 O(1)</td><td>二分答案、數學公式、快速冪</td></tr>
+</table>
+
+<h3>本機練習環境(選用)</h3>
+<p>你的 WSL 目前<b>還沒有安裝 JDK</b>,想在本機跑的話要先安裝(例如 <code>sudo apt install openjdk-21-jdk</code>)。之後把程式存成 <code>Main.java</code>:</p>
+<script type="text/plain" class="java" data-wrap="shell">
+javac Main.java && java Main < input.txt
+# Java 11 以上也可以不先編譯，直接執行單一檔案：
+java Main.java < input.txt
+</script>
+<div class="warn"><b>注意</b>本機執行時,<code>public class</code> 的名稱必須跟檔名一樣。HackerRank 的類別名稱依它給的範本而定(通常是 <code>Solution</code> 或 <code>Main</code>),不要自己改掉。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s0">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s1" data-title="1. 程式骨架" data-title-java="1. 程式骨架">
+<div class="L cpp">
+<h2>1. 程式骨架:LeetCode 與 HackerRank 不一樣</h2>
+<h3>LeetCode:只寫函式</h3>
+<p>LeetCode 會給你一個 <code>class Solution</code>,你只要把函式本體填完，輸入輸出由平台處理。標頭檔和 <code>using namespace std;</code> 平台都已經幫你加好了。</p>
+<script type="text/plain" class="cpp" data-wrap="top">
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> seen;          // 值 -> 索引
+        for (int i = 0; i < (int)nums.size(); i++) {
+            int need = target - nums[i];
+            if (seen.count(need)) return {seen[need], i};
+            seen[nums[i]] = i;
+        }
+        return {};
+    }
+};
+</script>
+
+<h3>HackerRank:自己讀輸入、自己印輸出</h3>
+<p>HackerRank 多數題目要你寫完整程式：從標準輸入(stdin)讀資料，再把答案印到標準輸出(stdout)。下面是可以直接套用的開頭：</p>
+<script type="text/plain" class="cpp" data-wrap="full">
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);   // 加快 cin/cout
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    vector<long long> a(n);
+    for (auto& x : a) cin >> x;
+
+    long long sum = 0;
+    for (long long x : a) sum += x;
+    cout << sum << "\n";
+    return 0;
+}
+</script>
+<div class="tip"><b>提示</b>有些 HackerRank 題目會先給好 <code>main</code>,只要你實作某個函式，這時就跟 LeetCode 一樣，只填函式就好。先看清楚編輯器裡預先放了什麼。</div>
+</div>
+<div class="L java">
+<h2>1. 程式骨架:LeetCode 與 HackerRank 不一樣</h2>
+<h3>LeetCode:只寫方法</h3>
+<p>LeetCode 會給你一個 <code>class Solution</code>,你只要把方法本體填完。<code>java.util.*</code> 這類常用套件平台已經幫你 import 好了。</p>
+<script type="text/plain" class="java" data-wrap="jfile">
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> seen = new HashMap<>();   // 值 -> 索引
+        for (int i = 0; i < nums.length; i++) {
+            int need = target - nums[i];
+            if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+            seen.put(nums[i], i);
+        }
+        return new int[0];
+    }
+}
+</script>
+
+<h3>HackerRank:自己讀輸入、自己印輸出</h3>
+<p>HackerRank 多數題目要你寫完整程式。<code>Scanner</code> 雖然好寫但很慢，資料量大時建議用下面這個 <code>BufferedReader</code> 版本當開頭：</p>
+<script type="text/plain" class="java" data-wrap="jfull">
+import java.util.*;
+import java.io.*;
+
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(br.readLine().trim());
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        long sum = 0;
+        for (int i = 0; i < n; i++) sum += Long.parseLong(st.nextToken());
+
+        PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.out)));
+        out.println(sum);
+        out.flush();          // 一定要 flush,不然可能什麼都沒印出來
+    }
+}
+</script>
+<div class="tip"><b>提示</b>有些 HackerRank 題目會先給好 <code>main</code>,只要你實作某個方法，這時就跟 LeetCode 一樣，只填方法就好。先看清楚編輯器裡預先放了什麼。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s1">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s2" data-title="2. 型別與溢位" data-title-java="2. 型別與溢位">
+<div class="L cpp">
+<h2>2. 型別與溢位</h2>
+<p>刷題最常見的錯誤之一就是<b>整數溢位</b>。<code>int</code> 的上限大約是 2.1 × 10<sup>9</sup>,兩個 10<sup>5</sup> 相乘就超過了。</p>
+<table>
+<tr><th>型別</th><th>範圍</th><th>什麼時候用</th></tr>
+<tr><td><code>int</code></td><td>約 ±2.1 × 10<sup>9</sup></td><td>索引、計數、一般數值</td></tr>
+<tr><td><code>long long</code></td><td>約 ±9.2 × 10<sup>18</sup></td><td>加總、乘積、距離，只要可能超過 10<sup>9</sup> 就用</td></tr>
+<tr><td><code>double</code></td><td>約 15 位有效數字</td><td>需要小數的題目(比較時要留誤差)</td></tr>
+<tr><td><code>char</code></td><td>通常是 -128～127(有沒有正負號依平台而定)</td><td>字元，本質是小整數</td></tr>
+<tr><td><code>bool</code></td><td>true / false</td><td>旗標</td></tr>
+</table>
+<script type="text/plain" class="cpp" data-wrap="body">
+int a = 2147483647;             // int 上限 (INT_MAX)
+long long b = 1LL * a * a;      // 先轉成 long long 再乘，不會溢位
+// long long c = a * a;         // ❌ 先用 int 乘完才轉型，已經溢位了
+
+const int MOD = 1e9 + 7;        // 題目說「答案對 1e9+7 取餘數」
+long long x = (b % MOD + MOD) % MOD; // 結果可能是負數時的安全取餘寫法
+
+int inf = INT_MAX, ninf = INT_MIN;
+long long INF = LLONG_MAX;
+const int BIG = 0x3f3f3f3f;     // 常用的「無限大」:約 10^9,兩個相加也不會溢位
+
+double d = 3.7;
+int t = (int)d;                 // 3,直接截斷小數
+int up = (7 + 2 - 1) / 2;       // 整數除法無條件進位:ceil(7/2) = 4
+char ch = 'a' + 2;              // 'c'
+int idx = 'e' - 'a';            // 4,字母轉成 0～25 的索引
+</script>
+<div class="warn"><b>地雷</b><code>1LL * a * a</code> 的 <code>1LL</code> 要放在<b>最前面</b>。C++ 由左往右算，<code>a * a * 1LL</code> 在乘以 1LL 之前就已經溢位了。</div>
+</div>
+<div class="L java">
+<h2>2. 型別與溢位</h2>
+<p>Java 的整數大小是固定的，在任何平台都一樣。溢位<b>不會報錯</b>,只會默默繞回負數。</p>
+<table>
+<tr><th>型別</th><th>範圍</th><th>什麼時候用</th></tr>
+<tr><td><code>int</code></td><td>約 ±2.1 × 10<sup>9</sup></td><td>索引、計數、一般數值</td></tr>
+<tr><td><code>long</code></td><td>約 ±9.2 × 10<sup>18</sup></td><td>加總、乘積、距離，只要可能超過 10<sup>9</sup> 就用</td></tr>
+<tr><td><code>double</code></td><td>約 15 位有效數字</td><td>需要小數的題目</td></tr>
+<tr><td><code>char</code></td><td>0～65535(無號)</td><td>字元，可以直接做加減運算</td></tr>
+<tr><td><code>boolean</code></td><td>true / false</td><td>旗標(注意不是 <code>bool</code>)</td></tr>
+</table>
+<script type="text/plain" class="java" data-wrap="jbody">
+int a = Integer.MAX_VALUE;      // 2147483647
+long b = 1L * a * a;            // 先轉成 long 再乘，不會溢位
+// long c = a * a;              // ❌ 先用 int 乘完才轉成 long,已經溢位了
+int wrap = a + 1;               // 溢位不會報錯，直接變成 Integer.MIN_VALUE
+
+final int MOD = 1_000_000_007;  // 數字可以用底線分隔，比較好讀
+long x = (b % MOD + MOD) % MOD; // 結果可能是負數時的安全取餘寫法
+// int bad = 1e9 + 7;           // ❌ 1e9 是 double,不能直接放進 int
+
+long INF = Long.MAX_VALUE;
+double d = 3.7;
+int t = (int) d;                // 3,直接截斷小數
+int up = (7 + 2 - 1) / 2;       // 整數除法無條件進位:ceil(7/2) = 4
+char ch = (char) ('a' + 2);     // 'c':char 加 int 會變成 int,要轉型回 char
+int idx = 'e' - 'a';            // 4,字母轉成 0～25 的索引
+long safe = Math.addExact(1L, 2L); // 溢位時會丟出例外，除錯時好用
+</script>
+<div class="warn"><b>地雷</b><code>1L * a * a</code> 的 <code>1L</code> 要放在<b>最前面</b>。Java 由左往右算,<code>a * a * 1L</code> 在乘以 1L 之前就已經溢位了。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s2">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s3" data-title="3. 輸入輸出" data-title-java="3. 輸入輸出">
+<div class="L cpp">
+<h2>3. 輸入輸出(HackerRank 必備)</h2>
+<script type="text/plain" class="cpp" data-wrap="body">
+ios::sync_with_stdio(false);    // 加速；加了之後不要再混用 printf/scanf
+cin.tie(nullptr);
+
+int n, m;
+cin >> n >> m;                  // 讀空白或換行分隔的數字
+
+string word;
+cin >> word;                    // 讀一個「字」,遇到空白就停
+
+string line;
+cin.ignore();                   // 吃掉上一行留下來的換行字元
+getline(cin, line);             // 讀一整行(包含空白)
+
+int v;
+vector<int> all;
+while (cin >> v) all.push_back(v); // 一直讀到輸入結束
+
+cout << n << " " << m << "\n";  // 換行用 "\n",不要用 endl(endl 每次都會 flush,很慢)
+cout << fixed << setprecision(6) << 3.14159265 << "\n"; // 固定印 6 位小數
+</script>
+<h3>把一行字串切開</h3>
+<script type="text/plain" class="cpp" data-wrap="body">
+string line = "3 1 4 1 5";
+stringstream ss(line);
+int x;
+vector<int> nums;
+while (ss >> x) nums.push_back(x);   // nums = {3,1,4,1,5}
+
+string csv = "a,b,c";
+stringstream ss2(csv);
+string token;
+while (getline(ss2, token, ',')) cout << token << "\n"; // 依逗號切開
+</script>
+<div class="warn"><b>地雷</b>先用 <code>cin &gt;&gt; n</code> 讀數字、再用 <code>getline</code> 讀下一行時，會讀到一個空字串，因為上一行的換行字元還留在緩衝區裡。中間要先呼叫 <code>cin.ignore()</code>。</div>
+</div>
+<div class="L java">
+<h2>3. 輸入輸出(HackerRank 必備)</h2>
+<h3>快速版:BufferedReader + PrintWriter</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+// 寫在 main 裡,main 要宣告 throws IOException
+BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+StringTokenizer st = new StringTokenizer(br.readLine());  // 把一行切成多個 token
+int n = Integer.parseInt(st.nextToken());
+int m = Integer.parseInt(st.nextToken());
+
+String line = br.readLine();        // 讀一整行(包含空白);沒有輸入時回傳 null
+
+String row;
+List<Integer> all = new ArrayList<>();
+while ((row = br.readLine()) != null) {           // 一直讀到輸入結束
+    for (String tok : row.trim().split("\\s+"))
+        if (!tok.isEmpty()) all.add(Integer.parseInt(tok));
+}
+
+PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.out)));
+out.println(n + " " + m);
+out.printf("%.6f%n", 3.14159265);   // 固定印 6 位小數
+out.flush();                        // 程式結束前一定要 flush
+</script>
+<h3>簡單版:Scanner(資料少時用)</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+Scanner sc = new Scanner(System.in);   // 好寫，但很慢，10^5 筆以上就容易 TLE
+int n = sc.nextInt();
+String word = sc.next();               // 讀一個「字」,遇到空白就停
+sc.nextLine();                         // 吃掉這一行剩下的換行字元
+String line = sc.nextLine();           // 讀一整行
+while (sc.hasNextInt()) {              // 一直讀到沒有整數為止
+    int v = sc.nextInt();
+}
+</script>
+<h3>把一行字串切開</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+String line = "3 1 4 1 5";
+int[] nums = Arrays.stream(line.trim().split("\\s+")).mapToInt(Integer::parseInt).toArray();
+
+String csv = "a,b,c";
+for (String token : csv.split(",")) System.out.println(token);   // 依逗號切開
+</script>
+<div class="warn"><b>地雷</b><code>split</code> 的參數是<b>正規表示式</b>。要依 <code>.</code> 或 <code>|</code> 切開時，得寫成 <code>split("\\.")</code>、<code>split("\\|")</code>。直接寫 <code>split(".")</code> 會得到空陣列。</div>
+<div class="warn"><b>地雷</b>跟 C++ 一樣，用 <code>sc.nextInt()</code> 讀完數字後接著 <code>sc.nextLine()</code>,會讀到一個空字串，因為換行字元還沒被讀掉。中間要多呼叫一次 <code>sc.nextLine()</code>。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s3">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s4" data-title="4. string 字串" data-title-java="4. String 與 StringBuilder">
+<div class="L cpp">
+<h2>4. string 字串</h2>
+<script type="text/plain" class="cpp" data-wrap="body">
+string s = "hello";
+int len = s.size();             // 5
+char first = s[0];              // 'h'
+s += " world";                  // 串接
+s.push_back('!');               // 尾端加一個字元
+s.pop_back();                   // 移除尾端字元
+
+string sub = s.substr(1, 3);    // 從索引 1 開始取 3 個字:"ell"
+size_t pos = s.find("lo");      // 找子字串的位置，找不到回傳 string::npos
+if (pos != string::npos) { /* 找到了 */ }
+
+reverse(s.begin(), s.end());    // 原地反轉
+sort(s.begin(), s.end());       // 字元排序(判斷異位詞常用)
+
+int n = stoi("123");            // 字串轉 int(stoll 轉 long long)
+string t = to_string(456);      // 數字轉字串
+
+char c = 'A';
+bool d1 = isdigit(c), a1 = isalpha(c), an = isalnum(c); // 是數字 / 字母 / 數字或字母
+char lower = tolower(c);        // 'a'
+char upper = toupper('b');      // 'B'
+
+string rep(3, 'x');             // "xxx"
+bool same = (s == "abc");       // 字串可以直接用 == 比較
+</script>
+<h3>字母計數(超常用)</h3>
+<script type="text/plain" class="cpp" data-wrap="body">
+string s = "leetcode";
+int cnt[26] = {};               // 26 個字母，全部初始化為 0
+for (char c : s) cnt[c - 'a']++;
+// cnt['e' - 'a'] == 3
+</script>
+<div class="warn"><b>地雷</b><code>s.substr(pos, len)</code> 的第二個參數是<b>長度</b>,不是結束位置。這跟 Python 的 <code>s[1:4]</code> 不一樣。</div>
+<div class="tip"><b>提示</b>在迴圈裡寫 <code>s = s + c</code> 每次都會複製整個字串，總共是 O(n<sup>2</sup>)。要用 <code>s += c</code> 或 <code>s.push_back(c)</code>。</div>
+</div>
+<div class="L java">
+<h2>4. String 與 StringBuilder</h2>
+<p>Java 的 <code>String</code> <b>不能修改</b>(immutable)。要逐字修改或大量串接時，改用 <code>char[]</code> 或 <code>StringBuilder</code>。</p>
+<script type="text/plain" class="java" data-wrap="jbody">
+String s = "hello";
+int len = s.length();           // 5(陣列是 .length,String 是 .length(),List 是 .size())
+char first = s.charAt(0);       // 'h';不能寫 s[0]
+String sub = s.substring(1, 4); // 索引 [1, 4) 的部分:"ell"(第二個參數是「結束位置」)
+int pos = s.indexOf("lo");      // 3;找不到回傳 -1
+boolean has = s.contains("ell");
+boolean same = s.equals("hello");   // ✅ 比較內容一定要用 equals
+// if (s == "hello")                // ❌ == 比的是「是不是同一個物件」
+
+String lower = s.toLowerCase(), upper = s.toUpperCase();
+String trimmed = "  hi  ".trim();       // "hi"
+String[] parts = "a b c".split(" ");
+String joined = String.join(",", parts);  // "a,b,c"
+String rep = "x".repeat(3);               // "xxx"(Java 11+)
+
+int n = Integer.parseInt("123");    // 字串轉 int(Long.parseLong 轉 long)
+String t = String.valueOf(456);     // 數字轉字串
+
+char c = 'A';
+boolean d1 = Character.isDigit(c), a1 = Character.isLetter(c), an = Character.isLetterOrDigit(c);
+char lc = Character.toLowerCase(c); // 'a'
+
+char[] arr = s.toCharArray();       // 要修改或排序，先轉成 char[]
+Arrays.sort(arr);                   // 字元排序(判斷異位詞常用)
+String sorted = new String(arr);
+</script>
+<h3>StringBuilder:可以修改的字串</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+StringBuilder sb = new StringBuilder();
+sb.append("abc").append('d').append(42);   // 可以接各種型別:"abcd42"
+sb.insert(0, 'x');                          // 在開頭插入
+sb.setCharAt(1, 'A');                       // 修改單一字元
+sb.deleteCharAt(sb.length() - 1);           // 刪掉最後一個字元
+sb.reverse();                               // 反轉
+String result = sb.toString();
+</script>
+<h3>字母計數(超常用)</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+String s = "leetcode";
+int[] cnt = new int[26];            // Java 的陣列會自動初始化為 0
+for (char c : s.toCharArray()) cnt[c - 'a']++;
+// cnt['e' - 'a'] == 3
+</script>
+<div class="warn"><b>地雷</b><code>s.substring(a, b)</code> 的第二個參數是<b>結束位置(不包含)</b>,跟 C++ 的 <code>substr(pos, len)</code> 意思不同，兩種語言切換時很容易搞混。</div>
+<div class="tip"><b>提示</b>在迴圈裡寫 <code>s += c</code> 每次都會建立一個新字串，總共是 O(n<sup>2</sup>)。要用 <code>StringBuilder</code>。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s4">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s5" data-title="5. vector 動態陣列" data-title-java="5. 陣列與 ArrayList">
+<div class="L cpp">
+<h2>5. vector 動態陣列</h2>
+<p><code>vector</code> 是刷題最常用的容器，大部分情況都可以取代 C 風格的陣列。</p>
+<script type="text/plain" class="cpp" data-wrap="body">
+vector<int> a;                  // 空的
+vector<int> b(5);               // 5 個 0
+vector<int> c(5, -1);           // 5 個 -1
+vector<int> d = {3, 1, 2};
+vector<vector<int>> grid(3, vector<int>(4, 0)); // 3 列 4 行的二維陣列，全部是 0
+
+a.push_back(10);                // 加到尾端
+a.emplace_back(20);             // 同上(直接在尾端建構)
+a.pop_back();                   // 移除尾端
+int last = a.back();            // 最後一個元素
+int head = a.front();           // 第一個元素
+bool emp = a.empty();           // 是否為空
+a.clear();                      // 清空
+
+d.insert(d.begin() + 1, 9);     // 在索引 1 插入 9(O(n),少用)
+d.erase(d.begin());             // 刪除索引 0(O(n),少用)
+
+sort(d.begin(), d.end());                   // 由小到大
+sort(d.begin(), d.end(), greater<int>());   // 由大到小
+sort(d.rbegin(), d.rend());                 // 也是由大到小
+
+int total = accumulate(d.begin(), d.end(), 0);       // 加總(int)
+long long big = accumulate(d.begin(), d.end(), 0LL); // 加總(long long,初始值決定型別)
+
+int mx = *max_element(d.begin(), d.end());  // 最大值
+int mn = *min_element(d.begin(), d.end());  // 最小值
+
+vector<int> idx(5);
+iota(idx.begin(), idx.end(), 0);            // 0,1,2,3,4
+
+vector<int> e = {3, 1, 3, 2, 1};            // 去除重複：先排序，再 unique + erase
+sort(e.begin(), e.end());
+e.erase(unique(e.begin(), e.end()), e.end()); // e = {1,2,3}
+</script>
+
+<h3>自訂排序</h3>
+<script type="text/plain" class="cpp" data-wrap="body">
+vector<vector<int>> intervals = {{1, 3}, {0, 2}, {5, 6}};
+// 依區間起點排序
+sort(intervals.begin(), intervals.end(),
+     [](const vector<int>& x, const vector<int>& y) { return x[0] < y[0]; });
+
+vector<pair<string, int>> people = {{"amy", 30}, {"bob", 25}};
+// 依年齡由大到小；年齡相同就依名字由小到大
+sort(people.begin(), people.end(), [](const auto& p, const auto& q) {
+    if (p.second != q.second) return p.second > q.second;
+    return p.first < q.first;
+});
+</script>
+<div class="warn"><b>地雷</b>比較函式只能用 <code>&lt;</code> 或 <code>&gt;</code>,<b>不能用 <code>&lt;=</code></b>。用 <code>&lt;=</code> 違反嚴格弱序，遇到相等元素時可能直接 crash。</div>
+<div class="tip"><b>提示</b><code>accumulate</code> 的回傳型別由第三個參數決定。加總可能超過 int 時，要寫 <code>0LL</code>,不是 <code>0</code>。</div>
+</div>
+<div class="L java">
+<h2>5. 陣列與 ArrayList</h2>
+<p>長度固定就用陣列 <code>int[]</code>(最快);長度會變動就用 <code>ArrayList</code>。</p>
+<h3>陣列</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+int[] a = new int[5];               // 5 個 0(長度固定)
+int[] b = {3, 1, 2};
+int[][] grid = new int[3][4];       // 3 列 4 行，全部是 0
+int[] c = new int[5];
+Arrays.fill(c, -1);                 // 全部設成 -1
+int n = b.length;                   // 陣列長度(沒有括號)
+
+Arrays.sort(b);                     // 由小到大
+int[] copy = Arrays.copyOf(b, b.length);
+int[] part = Arrays.copyOfRange(b, 1, 3);   // 索引 [1, 3)
+System.out.println(Arrays.toString(b));     // 印出 [1, 2, 3],除錯很好用
+
+int total = Arrays.stream(b).sum();
+int mx = Arrays.stream(b).max().getAsInt();
+long big = 0;
+for (int x : b) big += x;           // 加總可能超過 int 時，自己用 long 累加
+</script>
+<h3>ArrayList</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+List<Integer> list = new ArrayList<>();
+list.add(10);                       // 加到尾端
+list.add(20);
+int v = list.get(0);                // 讀取：不能寫 list[0]
+list.set(0, 99);                    // 修改
+list.remove(list.size() - 1);       // 傳 int:依「索引」刪除
+list.remove(Integer.valueOf(99));   // 傳 Integer:依「值」刪除
+int size = list.size();
+boolean emp = list.isEmpty();
+
+List<Integer> nums = new ArrayList<>(List.of(3, 1, 2));
+Collections.sort(nums);                         // 由小到大
+nums.sort(Collections.reverseOrder());          // 由大到小
+Collections.reverse(nums);
+int max = Collections.max(nums);
+
+List<List<Integer>> res = new ArrayList<>();    // 二維 List(LeetCode 常見的回傳型別)
+res.add(new ArrayList<>(List.of(1, 2)));
+
+int[] arr = nums.stream().mapToInt(Integer::intValue).toArray(); // List<Integer> 轉 int[]
+</script>
+<h3>自訂排序</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+int[][] intervals = {{1, 3}, {0, 2}, {5, 6}};
+Arrays.sort(intervals, (x, y) -> Integer.compare(x[0], y[0]));  // 依區間起點排序
+
+String[] names = {"bob", "amy", "carol"};
+Arrays.sort(names, (p, q) -> {
+    if (p.length() != q.length()) return q.length() - p.length(); // 長的排前面
+    return p.compareTo(q);                                        // 一樣長就依字典序
+});
+
+Integer[] boxed = {3, 1, 2};
+Arrays.sort(boxed, Collections.reverseOrder());  // 由大到小：只能用在 Integer[],不能用在 int[]
+</script>
+<div class="warn"><b>地雷</b>比較函式不要寫 <code>(x, y) -&gt; x - y</code>。數值很大或有負數時，相減會溢位，排出錯誤順序。改用 <code>Integer.compare(x, y)</code>。</div>
+<div class="warn"><b>地雷</b><code>int[]</code> 這種基本型別陣列<b>不能傳比較器</b>,所以沒辦法直接由大到小排序。可以先由小到大排序再反著讀，或改用 <code>Integer[]</code>。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s5">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s6" data-title="6. pair / tuple / 結構化綁定" data-title-java="6. 沒有 pair 怎麼辦">
+<div class="L cpp">
+<h2>6. pair、tuple 與結構化綁定</h2>
+<script type="text/plain" class="cpp" data-wrap="body">
+pair<int, string> p = {1, "one"};
+int k = p.first;
+string name = p.second;
+auto q = make_pair(2, "two");
+
+// pair 預設的比較方式：先比 first,相同再比 second
+vector<pair<int, int>> v = {{2, 1}, {1, 5}, {1, 2}};
+sort(v.begin(), v.end());       // {1,2} {1,5} {2,1}
+
+tuple<int, int, int> t = {1, 2, 3};
+int x = get<0>(t);              // 1
+
+// 結構化綁定(C++17):一次拆開
+auto [a, b] = p;                // a = 1, b = "one"
+auto [i, j, kk] = t;
+
+map<string, int> age = {{"amy", 30}, {"bob", 25}};
+for (auto& [who, years] : age) cout << who << " " << years << "\n";
+</script>
+<div class="tip"><b>提示</b>BFS 要把 (列, 行) 放進佇列、Dijkstra 要放 (距離, 節點) 時，直接用 <code>pair</code> 就好，不用另外定義 struct。</div>
+</div>
+<div class="L java">
+<h2>6. Java 沒有 pair,怎麼辦？</h2>
+<p>Java 標準函式庫沒有 <code>pair</code> 和 <code>tuple</code>。刷題時常用以下三種替代方式：</p>
+<script type="text/plain" class="java" data-wrap="jbody">
+int[] p = {1, 5};                   // 最常見：用長度 2 的陣列當 pair
+int first = p[0], second = p[1];
+
+record Point(int r, int c) {}       // Java 16+:一行定義資料類別，自動產生 equals/hashCode
+Point pt = new Point(2, 3);
+int r = pt.r();
+
+Map.Entry<String, Integer> e = Map.entry("amy", 30);   // Map.Entry 也可以當 pair 用
+String key = e.getKey();
+int val = e.getValue();
+
+List<int[]> pairs = new ArrayList<>();                 // 依第 0 個排序，相同再依第 1 個
+pairs.add(new int[]{2, 1}); pairs.add(new int[]{1, 5}); pairs.add(new int[]{1, 2});
+pairs.sort((x, y) -> x[0] != y[0] ? Integer.compare(x[0], y[0]) : Integer.compare(x[1], y[1]));
+
+Map<String, Integer> age = new TreeMap<>(Map.of("amy", 30, "bob", 25));
+for (Map.Entry<String, Integer> en : age.entrySet())
+    System.out.println(en.getKey() + " " + en.getValue());
+</script>
+<div class="warn"><b>地雷</b><code>int[]</code> <b>不能</b>拿來當 <code>HashMap</code> 的 key 或放進 <code>HashSet</code>。陣列比較的是「是不是同一個物件」,內容一樣也會被當成不同的 key。要當 key 時用 <code>record</code>,或把兩個數編碼成一個 <code>long</code>,例如 <code>(long) r * 100000 + c</code>。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s6">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s7" data-title="7. 迴圈、auto、參考" data-title-java="7. 迴圈、var、傳參考">
+<div class="L cpp">
+<h2>7. 迴圈、auto 與參考(&amp;)</h2>
+<script type="text/plain" class="cpp" data-wrap="body">
+vector<int> nums = {1, 2, 3};
+
+for (int i = 0; i < (int)nums.size(); i++) { }   // 索引迴圈
+for (int x : nums) { }                           // 每次複製一個元素(int 很小，沒差)
+for (int& x : nums) x *= 2;                      // 加 & 才能改到原陣列
+vector<vector<int>> rows(2, vector<int>(3));
+for (const auto& row : rows) { }                 // 大物件用 const auto&,避免整列複製
+
+auto it = nums.begin();                          // auto:讓編譯器推斷型別
+</script>
+<h3>函式參數：傳值或傳參考</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// ❌ 傳值：每次呼叫都會複製整個 vector,放在遞迴裡很容易 TLE 或 MLE
+int sumBad(vector<int> v) { int s = 0; for (int x : v) s += x; return s; }
+
+// ✅ 傳參考：不複製；函式不會修改它就加 const
+int sumGood(const vector<int>& v) { int s = 0; for (int x : v) s += x; return s; }
+
+// 需要在函式裡修改原陣列：傳非 const 參考
+void addOne(vector<int>& v) { for (int& x : v) x++; }
+</script>
+<div class="tip"><b>口訣</b>只讀不改就用 <code>const T&amp;</code>,要改就用 <code>T&amp;</code>,只有 int、char、指標這類小東西才直接傳值。</div>
+</div>
+<div class="L java">
+<h2>7. 迴圈、var 與參數傳遞</h2>
+<script type="text/plain" class="java" data-wrap="jbody">
+int[] nums = {1, 2, 3};
+for (int i = 0; i < nums.length; i++) nums[i] *= 2;   // 要修改陣列，用索引迴圈
+for (int x : nums) { x *= 2; }                         // ❌ 只改到複本，原陣列不變
+
+List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
+for (int x : list) { }                                 // for-each 也能走訪 List
+var map = new HashMap<String, Integer>();              // var:讓編譯器推斷型別(Java 10+)
+</script>
+<h3>參數傳遞:Java 只有「傳值」</h3>
+<p>Java 傳的永遠是值，但陣列、List 這類物件傳的是「參考的值」。所以在方法裡<b>修改內容</b>會影響呼叫端，<b>重新指派</b>則不會：</p>
+<script type="text/plain" class="java" data-wrap="jtop">
+// ✅ 修改陣列內容：呼叫端看得到
+static void addOne(int[] arr) { for (int i = 0; i < arr.length; i++) arr[i]++; }
+
+// ❌ 重新指派：只改到方法裡的區域變數，呼叫端不受影響
+static void reassign(int[] arr) { arr = new int[3]; }
+
+// ❌ 基本型別(int、long…)永遠是複本，改了也不會影響呼叫端
+static void inc(int x) { x++; }
+</script>
+<div class="tip"><b>跟 C++ 的差別</b>Java 傳陣列或 List 不會複製內容，所以不用像 C++ 那樣特別寫 <code>&amp;</code>。但如果想在遞迴裡累加一個 <code>int</code>,就得把它放成成員變數，或包成長度 1 的陣列 <code>int[] cnt = {0};</code>。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s7">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s8" data-title="8. 雜湊表 unordered_map / set" data-title-java="8. 雜湊表 HashMap / HashSet">
+<div class="L cpp">
+<h2>8. 雜湊表:unordered_map、unordered_set</h2>
+<p>平均 O(1) 的查詢、插入、刪除，對應 Python 的 <code>dict</code> 和 <code>set</code>。</p>
+<script type="text/plain" class="cpp" data-wrap="body">
+unordered_map<string, int> cnt;
+cnt["apple"]++;                 // key 不存在時會自動建立成 0,再 +1
+cnt["pear"] = 3;
+
+if (cnt.count("apple")) { }     // key 是否存在(回傳 0 或 1)
+if (cnt.find("kiwi") == cnt.end()) { } // 另一種判斷不存在的寫法
+
+cnt.erase("pear");              // 刪除
+int n = cnt.size();
+
+for (auto& [key, val] : cnt) {  // 走訪；順序不固定
+    cout << key << ":" << val << "\n";
+}
+
+unordered_set<int> seen;
+seen.insert(5);
+bool has = seen.count(5);       // true
+seen.erase(5);
+
+vector<int> nums = {1, 2, 2, 3};
+unordered_set<int> uniq(nums.begin(), nums.end()); // 直接用 vector 建立 set:{1,2,3}
+</script>
+<div class="warn"><b>地雷</b>只想檢查 key 存不存在時，<b>不要寫 <code>if (m[key])</code></b>。<code>[]</code> 遇到不存在的 key 會自動插入一筆 0,map 會悄悄變大，結果也可能出錯。要用 <code>count</code> 或 <code>find</code>。</div>
+<div class="warn"><b>地雷</b><code>unordered_map</code> 不能直接用 <code>pair</code> 當 key(沒有內建的雜湊函式)。可以改用 <code>map&lt;pair&lt;int,int&gt;, int&gt;</code>,或把兩個數編碼成一個 <code>long long</code>,例如 <code>(long long)r * 100000 + c</code>。</div>
+</div>
+<div class="L java">
+<h2>8. 雜湊表:HashMap、HashSet</h2>
+<p>平均 O(1) 的查詢、插入、刪除。注意 Java 的集合只能放物件，所以要寫 <code>Integer</code>,不能寫 <code>int</code>。</p>
+<script type="text/plain" class="java" data-wrap="jbody">
+Map<String, Integer> cnt = new HashMap<>();
+cnt.put("apple", cnt.getOrDefault("apple", 0) + 1);   // 計數的標準寫法
+cnt.merge("apple", 1, Integer::sum);                  // 同上，更精簡
+cnt.put("pear", 3);
+
+if (cnt.containsKey("apple")) { }                     // key 是否存在
+Integer v = cnt.get("kiwi");                          // 不存在時回傳 null(不是 0)
+
+cnt.remove("pear");
+int n = cnt.size();
+
+for (Map.Entry<String, Integer> e : cnt.entrySet())   // 走訪；順序不固定
+    System.out.println(e.getKey() + ":" + e.getValue());
+
+Map<Integer, List<Integer>> groups = new HashMap<>();
+groups.computeIfAbsent(1, k -> new ArrayList<>()).add(42);  // 分組的標準寫法
+
+Set<Integer> seen = new HashSet<>();
+boolean added = seen.add(5);        // 回傳 false 代表原本就已經有了
+boolean has = seen.contains(5);
+seen.remove(5);
+
+List<Integer> nums = List.of(1, 2, 2, 3);
+Set<Integer> uniq = new HashSet<>(nums);              // 直接用 List 建立 set:{1,2,3}
+</script>
+<div class="warn"><b>地雷</b><code>int x = map.get(key);</code> 在 key 不存在時，會因為把 <code>null</code> 轉成 <code>int</code> 而丟出 <code>NullPointerException</code>。不確定 key 存不存在時，要用 <code>getOrDefault</code>。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s8">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s9" data-title="9. 有序容器 map / set / multiset" data-title-java="9. 有序容器 TreeMap / TreeSet">
+<div class="L cpp">
+<h2>9. 有序容器:map、set、multiset</h2>
+<p>底層是平衡二元樹，操作都是 O(log n),<b>元素永遠保持排序</b>。這是 C++ 比 Python、Go 強的地方：可以快速找到「大於等於 x 的最小值」。</p>
+<script type="text/plain" class="cpp" data-wrap="body">
+map<int, int> m;                // 依 key 由小到大排序
+m[3] = 30; m[1] = 10; m[5] = 50;
+int smallestKey = m.begin()->first;   // 1
+int largestKey = m.rbegin()->first;   // 5
+
+set<int> s = {10, 20, 30, 40};
+auto it = s.lower_bound(25);    // 第一個 >= 25 的元素 → 30
+auto it2 = s.upper_bound(30);   // 第一個 >  30 的元素 → 40
+if (it != s.begin()) {
+    int smaller = *prev(it);    // 小於 25 的最大值 → 20
+}
+if (s.lower_bound(100) == s.end()) { /* 沒有 >= 100 的元素 */ }
+s.erase(20);
+
+multiset<int> ms = {1, 2, 2, 3};   // 允許重複
+ms.erase(ms.find(2));           // ✅ 只刪掉一個 2
+// ms.erase(2);                 // ❌ 這樣會把所有的 2 都刪掉
+int lo = *ms.begin(), hi = *ms.rbegin(); // 最小值、最大值
+</script>
+<table>
+<tr><th>需求</th><th>用什麼</th></tr>
+<tr><td>只需要查有沒有、計數</td><td><code>unordered_map</code> / <code>unordered_set</code>(較快)</td></tr>
+<tr><td>需要依序走訪、找最大最小、找前後一個</td><td><code>map</code> / <code>set</code></td></tr>
+<tr><td>同上，而且元素會重複(例如滑動視窗裡的值)</td><td><code>multiset</code></td></tr>
+</table>
+<div class="warn"><b>地雷</b>在 set 或 map 上找位置，要用<b>成員函式</b> <code>s.lower_bound(x)</code>,這是 O(log n)。寫成 <code>lower_bound(s.begin(), s.end(), x)</code> 雖然能編譯，但會變成 O(n)。</div>
+</div>
+<div class="L java">
+<h2>9. 有序容器:TreeMap、TreeSet</h2>
+<p>底層是紅黑樹，操作都是 O(log n),<b>元素永遠保持排序</b>,可以快速找到「大於等於 x 的最小值」。這是 Java 刷題的一大優勢。</p>
+<script type="text/plain" class="java" data-wrap="jbody">
+TreeMap<Integer, Integer> m = new TreeMap<>();   // 依 key 由小到大排序
+m.put(3, 30); m.put(1, 10); m.put(5, 50);
+int smallestKey = m.firstKey();     // 1
+int largestKey = m.lastKey();       // 5
+Integer k = m.ceilingKey(4);        // >= 4 的最小 key → 5
+
+TreeSet<Integer> s = new TreeSet<>(List.of(10, 20, 30, 40));
+Integer ge = s.ceiling(25);         // >= 25 的最小值 → 30
+Integer gt = s.higher(30);          // >  30 的最小值 → 40
+Integer le = s.floor(25);           // <= 25 的最大值 → 20
+Integer lt = s.lower(20);           // <  20 的最大值 → 10
+if (s.ceiling(100) == null) { }     // 找不到時回傳 null
+int lo = s.first(), hi = s.last();
+int popped = s.pollFirst();         // 取出並移除最小值
+
+// Java 沒有 multiset:用 TreeMap<值, 出現次數> 代替
+TreeMap<Integer, Integer> ms = new TreeMap<>();
+for (int x : new int[]{1, 2, 2, 3}) ms.merge(x, 1, Integer::sum);
+if (ms.merge(2, -1, Integer::sum) == 0) ms.remove(2);   // 只刪掉一個 2
+int minVal = ms.firstKey(), maxVal = ms.lastKey();
+</script>
+<table>
+<tr><th>需求</th><th>用什麼</th></tr>
+<tr><td>只需要查有沒有、計數</td><td><code>HashMap</code> / <code>HashSet</code>(較快)</td></tr>
+<tr><td>需要依序走訪、找最大最小、找前後一個</td><td><code>TreeMap</code> / <code>TreeSet</code></td></tr>
+<tr><td>同上，而且元素會重複</td><td><code>TreeMap&lt;值, 次數&gt;</code></td></tr>
+</table>
+<div class="warn"><b>地雷</b><code>ceiling</code>、<code>floor</code> 這些方法找不到時會回傳 <code>null</code>。要用 <code>Integer</code> 接，檢查不是 null 之後再使用。直接寫 <code>int x = s.ceiling(100);</code> 會丟出 NullPointerException。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s9">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s10" data-title="10. stack / queue / deque" data-title-java="10. ArrayDeque(stack / queue)">
+<div class="L cpp">
+<h2>10. stack、queue、deque</h2>
+<script type="text/plain" class="cpp" data-wrap="body">
+stack<int> st;                  // 後進先出
+st.push(1); st.push(2);
+int top = st.top();             // 2(只看，不取出)
+st.pop();                       // 取出；注意 pop() 不會回傳值！
+bool e1 = st.empty();
+int sz = st.size();
+
+queue<int> q;                   // 先進先出(BFS 用)
+q.push(1); q.push(2);
+int f = q.front();              // 1
+int b = q.back();               // 2
+q.pop();
+
+deque<int> dq;                  // 兩端都能進出(單調佇列用)
+dq.push_back(1); dq.push_front(0);
+int df = dq.front(), db = dq.back();
+dq.pop_front(); dq.pop_back();
+</script>
+<div class="warn"><b>地雷</b><code>pop()</code> 的回傳型別是 <code>void</code>,要拿值得先呼叫 <code>top()</code> 或 <code>front()</code>,再 <code>pop()</code>。另外，對空的容器呼叫 <code>top()</code>、<code>front()</code>、<code>pop()</code> 是未定義行為，程式不一定會報錯，可能直接給你亂數。呼叫前先檢查 <code>empty()</code>。</div>
+</div>
+<div class="L java">
+<h2>10. ArrayDeque:同時當 stack 和 queue</h2>
+<script type="text/plain" class="java" data-wrap="jbody">
+Deque<Integer> st = new ArrayDeque<>();   // 當 stack 用(後進先出)
+st.push(1); st.push(2);
+int top = st.peek();                // 2(只看，不取出)
+int popped = st.pop();              // 2(取出，而且有回傳值)
+boolean e1 = st.isEmpty();
+
+Queue<Integer> q = new ArrayDeque<>();    // 當 queue 用(先進先出，BFS 用)
+q.offer(1); q.offer(2);
+int f = q.peek();                   // 1
+int g = q.poll();                   // 1(取出)
+
+Deque<Integer> dq = new ArrayDeque<>();   // 兩端都能進出(單調佇列用)
+dq.offerLast(1); dq.offerFirst(0);
+int df = dq.peekFirst(), db = dq.peekLast();
+dq.pollFirst(); dq.pollLast();
+</script>
+<div class="warn"><b>地雷</b>容器是空的時候,<code>peek()</code>、<code>poll()</code> 回傳 <code>null</code>(用 <code>int</code> 接會丟出 NullPointerException),<code>pop()</code> 則直接丟出 <code>NoSuchElementException</code>。呼叫前先檢查 <code>isEmpty()</code>。</div>
+<div class="tip"><b>提示</b>不要用舊的 <code>Stack</code> 類別，它每個操作都有同步鎖，比較慢。<code>ArrayDeque</code> 是官方建議的替代品。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s10">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s11" data-title="11. priority_queue 堆積" data-title-java="11. PriorityQueue 堆積">
+<div class="L cpp">
+<h2>11. priority_queue 堆積</h2>
+<script type="text/plain" class="cpp" data-wrap="body">
+priority_queue<int> maxHeap;    // 預設是最大堆:top() 是最大值
+maxHeap.push(3); maxHeap.push(7); maxHeap.push(5);
+int biggest = maxHeap.top();    // 7
+maxHeap.pop();
+
+priority_queue<int, vector<int>, greater<int>> minHeap; // 最小堆
+minHeap.push(3); minHeap.push(1);
+int smallest = minHeap.top();   // 1
+
+// 放 pair 的最小堆：先比 first(Dijkstra 常用:{距離, 節點})
+priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> pq;
+pq.push({5, 2});
+auto [dist, node] = pq.top();
+
+// 自訂比較：方向跟 sort「相反」,回傳 true 代表 a 的優先度比較低
+auto cmp = [](const pair<int, int>& a, const pair<int, int>& b) {
+    return a.second > b.second; // 依 second 做最小堆
+};
+priority_queue<pair<int, int>, vector<pair<int, int>>, decltype(cmp)> pq2(cmp);
+
+vector<int> nums = {4, 1, 7};
+priority_queue<int> h(nums.begin(), nums.end()); // 用現有陣列一次建堆，O(n)
+</script>
+<div class="tip"><b>技巧</b>找「前 k 大」時，維護一個<b>大小為 k 的最小堆</b>:每推一個元素，若堆的大小超過 k 就 pop 一次。最後堆裡剩下的就是前 k 大，堆頂是第 k 大，複雜度 O(n log k)。</div>
+</div>
+<div class="L java">
+<h2>11. PriorityQueue 堆積</h2>
+<script type="text/plain" class="java" data-wrap="jbody">
+PriorityQueue<Integer> minHeap = new PriorityQueue<>();   // 預設是最小堆(跟 C++ 相反！)
+minHeap.offer(3); minHeap.offer(1);
+int smallest = minHeap.peek();      // 1
+minHeap.poll();
+
+PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder()); // 最大堆
+maxHeap.offer(3); maxHeap.offer(7);
+int biggest = maxHeap.peek();       // 7
+
+// 放 int[],依第 0 個元素排序(Dijkstra 常用:{距離, 節點})
+PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
+pq.offer(new int[]{5, 2});
+int[] topItem = pq.poll();
+int dist = topItem[0], node = topItem[1];
+
+PriorityQueue<Integer> h = new PriorityQueue<>(List.of(4, 1, 7)); // 用現有集合建堆
+</script>
+<div class="tip"><b>技巧</b>找「前 k 大」時，維護一個<b>大小為 k 的最小堆</b>:每加一個元素，若大小超過 k 就 <code>poll()</code> 一次。最後堆裡剩下的就是前 k 大，堆頂是第 k 大，複雜度 O(n log k)。</div>
+<div class="tip"><b>跟 C++ 的差別</b>Java 比較器的方向跟排序一樣：回傳負數代表 a 排在前面(先被取出)。C++ 的 priority_queue 則是相反的，兩邊切換時要特別留意。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s11">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s12" data-title="12. &lt;algorithm&gt; 常用函式" data-title-java="12. Arrays / Collections / Math">
+<div class="L cpp">
+<h2>12. &lt;algorithm&gt; 常用函式</h2>
+<script type="text/plain" class="cpp" data-wrap="body">
+vector<int> a = {1, 3, 3, 5, 8};    // 已排序
+
+// 二分搜尋(陣列必須先排好序)
+auto it = lower_bound(a.begin(), a.end(), 3);  // 第一個 >= 3
+int idx = it - a.begin();                      // 1
+int idx2 = upper_bound(a.begin(), a.end(), 3) - a.begin(); // 第一個 > 3 → 3
+int count3 = idx2 - idx;                       // 3 出現了 2 次
+bool found = binary_search(a.begin(), a.end(), 5);
+
+int mx = max(3, 7);
+int mn = min({4, 2, 9});        // 三個以上的值要用大括號
+// max(1, 2LL);                 // ❌ 兩邊型別必須一樣，要寫 max(1LL, 2LL)
+
+swap(a[0], a[1]);
+reverse(a.begin(), a.end());
+int c = count(a.begin(), a.end(), 3);  // 3 出現幾次
+fill(a.begin(), a.end(), 0);           // 全部設成 0
+
+vector<int> p = {1, 2, 3};
+do {
+    // 依字典序產生所有排列:123, 132, 213, 231, 312, 321
+} while (next_permutation(p.begin(), p.end()));
+
+int g = gcd(12, 18);            // 6(最大公因數，C++17)
+int l = lcm(4, 6);              // 12(最小公倍數)
+</script>
+<div class="tip"><b>提示</b>用 <code>next_permutation</code> 列出所有排列前，陣列要先排序，不然會漏掉字典序比較小的排列。</div>
+</div>
+<div class="L java">
+<h2>12. Arrays、Collections、Math 常用方法</h2>
+<script type="text/plain" class="java" data-wrap="jbody">
+int[] a = {1, 3, 3, 5, 8};              // 已排序
+int i1 = Arrays.binarySearch(a, 5);     // 3;找不到時回傳負數:-(插入位置) - 1
+// 有重複值時,binarySearch 不保證回傳第一個；要找邊界請用 16.3 的模板
+
+int mx = Math.max(3, 7);
+int mn = Math.min(4, Math.min(2, 9));   // Math.min 只能放兩個參數
+int ab = Math.abs(-5);
+long pw = (long) Math.pow(2, 10);       // pow 回傳 double,數字大時有精度問題
+int sq = (int) Math.sqrt(49);
+
+List<Integer> list = new ArrayList<>(List.of(3, 1, 2));
+Collections.swap(list, 0, 1);
+Collections.reverse(list);
+int freq = Collections.frequency(list, 3);  // 3 出現幾次
+Collections.sort(list);
+int pos = Collections.binarySearch(list, 2);
+
+int[] b = new int[5];
+Arrays.fill(b, 7);
+boolean eq = Arrays.equals(a, b);       // 比較陣列內容(a == b 比的是不是同一個物件)
+</script>
+<p>Java 沒有內建整數的 <code>gcd</code>,自己寫一行就好：</p>
+<script type="text/plain" class="java" data-wrap="jtop">
+static int gcd(int x, int y) { return y == 0 ? x : gcd(y, x % y); }
+static long lcm(long x, long y) { return x / gcd((int) x, (int) y) * y; } // 先除再乘，避免溢位
+</script>
+<div class="tip"><b>提示</b>Java 沒有 <code>next_permutation</code>,要列出所有排列請用 16.6 的回溯模板。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s12">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s13" data-title="13. lambda 與遞迴" data-title-java="13. lambda 與遞迴">
+<div class="L cpp">
+<h2>13. lambda 與遞迴 lambda</h2>
+<p>lambda 就是寫在函式裡的小函式，排序比較、DFS 輔助函式都常用。</p>
+<script type="text/plain" class="cpp" data-wrap="body">
+auto add = [](int a, int b) { return a + b; };
+int five = add(2, 3);           // 5
+
+int base = 10;
+auto addRef = [&](int x) { return x + base; };  // [&]:用參考捕捉外部變數(會看到最新值)
+auto addCopy = [=](int x) { return x + base; }; // [=]:複製一份外部變數
+
+// 遞迴 lambda 寫法一:std::function(好讀，稍慢)
+function<int(int)> fib = [&](int n) -> int {
+    return n < 2 ? n : fib(n - 1) + fib(n - 2);
+};
+
+// 遞迴 lambda 寫法二：把自己當參數傳進去(較快)
+auto fact = [&](auto&& self, int n) -> long long {
+    return n <= 1 ? 1 : n * self(self, n - 1);
+};
+long long f5 = fact(fact, 5);   // 120
+</script>
+<div class="tip"><b>建議</b>在 LeetCode 寫 DFS,最簡單的作法是在 <code>class Solution</code> 裡另外寫一個 private 成員函式，把需要共用的資料放成成員變數，比遞迴 lambda 好除錯。</div>
+</div>
+<div class="L java">
+<h2>13. lambda 與遞迴</h2>
+<p>Java 的 lambda 主要用在排序比較器、<code>removeIf</code>、<code>computeIfAbsent</code> 這些地方。遞迴則一律用一般方法來寫。</p>
+<script type="text/plain" class="java" data-wrap="jbody">
+IntBinaryOperator add = (a, b) -> a + b;    // 需要 import java.util.function.*
+int five = add.applyAsInt(2, 3);            // 5
+
+int base = 10;
+IntUnaryOperator addBase = x -> x + base;   // lambda 可以讀外部變數…
+// base = 20;                               // ❌ …但那個變數之後就不能再被修改
+
+Comparator<String> byLen = Comparator.comparingInt(String::length); // 方法參考(::)
+Comparator<int[]> byFirstThenSecond =
+    Comparator.<int[]>comparingInt(x -> x[0]).thenComparingInt(x -> x[1]);
+</script>
+<h3>遞迴：共用資料放成員變數</h3>
+<script type="text/plain" class="java" data-wrap="jfile">
+class Solution {
+    private int[] memo;                     // 遞迴共用的資料放成員變數
+    private int calls = 0;                  // 要在遞迴中累加的值，也放成員變數
+
+    public int fib(int n) {
+        memo = new int[n + 1];              // 每次進入主方法都要重新建立
+        Arrays.fill(memo, -1);
+        return dfs(n);
+    }
+
+    private int dfs(int n) {
+        calls++;
+        if (n < 2) return n;
+        if (memo[n] != -1) return memo[n];
+        return memo[n] = dfs(n - 1) + dfs(n - 2);
+    }
+}
+</script>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s13">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s14" data-title="14. 鏈結串列與二元樹" data-title-java="14. 鏈結串列與二元樹">
+<div class="L cpp">
+<h2>14. 鏈結串列與二元樹</h2>
+<p>LeetCode 已經幫你定義好這兩個結構，長相大致如下。<code>-&gt;</code> 是「透過指標存取成員」,<code>nullptr</code> 代表空指標。</p>
+<script type="text/plain" class="cpp" data-wrap="defs">
+struct ListNode {
+    int val;
+    ListNode* next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+};
+</script>
+<h3>鏈結串列三招</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// 1. 反轉鏈結串列
+ListNode* reverseList(ListNode* head) {
+    ListNode* prev = nullptr;
+    while (head) {
+        ListNode* nxt = head->next;
+        head->next = prev;
+        prev = head;
+        head = nxt;
+    }
+    return prev;
+}
+
+// 2. dummy 假頭節點：處理「頭節點也可能被刪掉」的題目
+ListNode* removeVal(ListNode* head, int target) {
+    ListNode dummy(0);
+    dummy.next = head;
+    ListNode* cur = &dummy;
+    while (cur->next) {
+        if (cur->next->val == target) cur->next = cur->next->next;
+        else cur = cur->next;
+    }
+    return dummy.next;
+}
+
+// 3. 快慢指標：找中點(也能用來判斷有沒有環)
+ListNode* middle(ListNode* head) {
+    ListNode *slow = head, *fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    return slow;
+}
+</script>
+<h3>二元樹:DFS 與 BFS</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// DFS:最大深度
+int maxDepth(TreeNode* root) {
+    if (!root) return 0;
+    return 1 + max(maxDepth(root->left), maxDepth(root->right));
+}
+
+// DFS:中序走訪(左、根、右),二元搜尋樹走出來會是排序好的
+void inorder(TreeNode* root, vector<int>& out) {
+    if (!root) return;
+    inorder(root->left, out);
+    out.push_back(root->val);
+    inorder(root->right, out);
+}
+
+// BFS:一層一層走
+vector<vector<int>> levelOrder(TreeNode* root) {
+    vector<vector<int>> res;
+    if (!root) return res;
+    queue<TreeNode*> q;
+    q.push(root);
+    while (!q.empty()) {
+        int sz = q.size();              // 這一層有幾個節點
+        vector<int> level;
+        for (int i = 0; i < sz; i++) {
+            TreeNode* node = q.front(); q.pop();
+            level.push_back(node->val);
+            if (node->left) q.push(node->left);
+            if (node->right) q.push(node->right);
+        }
+        res.push_back(level);
+    }
+    return res;
+}
+</script>
+</div>
+<div class="L java">
+<h2>14. 鏈結串列與二元樹</h2>
+<p>LeetCode 已經幫你定義好這兩個類別，長相大致如下。Java 用 <code>.</code> 存取成員(不是 C++ 的 <code>-&gt;</code>),空指標是 <code>null</code>。</p>
+<script type="text/plain" class="java" data-wrap="jdefs">
+class ListNode {
+    int val;
+    ListNode next;
+    ListNode(int x) { val = x; }
+}
+
+class TreeNode {
+    int val;
+    TreeNode left, right;
+    TreeNode(int x) { val = x; }
+}
+</script>
+<h3>鏈結串列三招</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// 1. 反轉鏈結串列
+ListNode reverseList(ListNode head) {
+    ListNode prev = null;
+    while (head != null) {
+        ListNode nxt = head.next;
+        head.next = prev;
+        prev = head;
+        head = nxt;
+    }
+    return prev;
+}
+
+// 2. dummy 假頭節點：處理「頭節點也可能被刪掉」的題目
+ListNode removeVal(ListNode head, int target) {
+    ListNode dummy = new ListNode(0);
+    dummy.next = head;
+    ListNode cur = dummy;
+    while (cur.next != null) {
+        if (cur.next.val == target) cur.next = cur.next.next;
+        else cur = cur.next;
+    }
+    return dummy.next;
+}
+
+// 3. 快慢指標：找中點(也能用來判斷有沒有環)
+ListNode middle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return slow;
+}
+</script>
+<h3>二元樹:DFS 與 BFS</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// DFS:最大深度
+int maxDepth(TreeNode root) {
+    if (root == null) return 0;
+    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+}
+
+// DFS:中序走訪(左、根、右),二元搜尋樹走出來會是排序好的
+void inorder(TreeNode root, List<Integer> out) {
+    if (root == null) return;
+    inorder(root.left, out);
+    out.add(root.val);
+    inorder(root.right, out);
+}
+
+// BFS:一層一層走
+List<List<Integer>> levelOrder(TreeNode root) {
+    List<List<Integer>> res = new ArrayList<>();
+    if (root == null) return res;
+    Queue<TreeNode> q = new ArrayDeque<>();
+    q.offer(root);
+    while (!q.isEmpty()) {
+        int sz = q.size();                  // 這一層有幾個節點
+        List<Integer> level = new ArrayList<>();
+        for (int i = 0; i < sz; i++) {
+            TreeNode node = q.poll();
+            level.add(node.val);
+            if (node.left != null) q.offer(node.left);
+            if (node.right != null) q.offer(node.right);
+        }
+        res.add(level);
+    }
+    return res;
+}
+</script>
+<div class="warn"><b>地雷</b>Java 的 <code>if</code> 條件必須是 <code>boolean</code>。C++ 可以寫 <code>if (root)</code>、<code>while (head)</code>,Java 一定要寫 <code>root != null</code>。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s14">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s15" data-title="15. 位元運算" data-title-java="15. 位元運算">
+<div class="L cpp">
+<h2>15. 位元運算</h2>
+<script type="text/plain" class="cpp" data-wrap="body">
+int x = 13;                     // 二進位 1101
+int odd = x & 1;                // 1:最低位是 1,代表奇數
+int half = x >> 1;              // 6:右移一位，等於除以 2
+int dbl = x << 1;               // 26:左移一位，等於乘以 2
+int bit2 = (x >> 2) & 1;        // 1:第 2 位是不是 1
+int set1 = x | (1 << 1);        // 15:把第 1 位設成 1
+int clr0 = x & ~(1 << 0);       // 12:把第 0 位清成 0
+int zero = x ^ x;               // 0:相同的數 XOR 會抵消(「只出現一次的數字」題)
+int dropLow = x & (x - 1);      // 12:去掉最低位的 1
+int lowBit = x & -x;            // 1:只留下最低位的 1
+
+int ones = __builtin_popcount(x);   // 3:二進位有幾個 1(long long 用 __builtin_popcountll)
+int tz = __builtin_ctz(x);          // 0:結尾有幾個 0(x 不能是 0)
+
+long long big = 1LL << 40;      // ✅ 要寫 1LL;寫成 1 << 40 會溢位
+
+int n = 3;                      // 列舉 n 個元素的所有子集合(共 2^n 種)
+for (int mask = 0; mask < (1 << n); mask++) {
+    for (int i = 0; i < n; i++)
+        if (mask >> i & 1) { /* 第 i 個元素有被選 */ }
+}
+</script>
+</div>
+<div class="L java">
+<h2>15. 位元運算</h2>
+<script type="text/plain" class="java" data-wrap="jbody">
+int x = 13;                     // 二進位 1101
+int odd = x & 1;                // 1:最低位是 1,代表奇數
+int half = x >> 1;              // 6:右移一位，等於除以 2
+int dbl = x << 1;               // 26:左移一位，等於乘以 2
+int bit2 = (x >> 2) & 1;        // 1:第 2 位是不是 1
+int set1 = x | (1 << 1);        // 15:把第 1 位設成 1
+int clr0 = x & ~(1 << 0);       // 12:把第 0 位清成 0
+int zero = x ^ x;               // 0:相同的數 XOR 會抵消(「只出現一次的數字」題)
+int dropLow = x & (x - 1);      // 12:去掉最低位的 1
+int lowBit = x & -x;            // 1:只留下最低位的 1
+int u = -8 >>> 28;              // 15:>>> 是無號右移，左邊一律補 0(C++ 沒有這個運算子)
+
+int ones = Integer.bitCount(x);                 // 3:二進位有幾個 1(long 用 Long.bitCount)
+int tz = Integer.numberOfTrailingZeros(x);      // 0:結尾有幾個 0
+String bin = Integer.toBinaryString(x);         // "1101",除錯好用
+
+long big = 1L << 40;            // ✅ 要寫 1L;寫成 1 << 40 會出錯
+
+int n = 3;                      // 列舉 n 個元素的所有子集合(共 2^n 種)
+for (int mask = 0; mask < (1 << n); mask++) {
+    for (int i = 0; i < n; i++)
+        if ((mask >> i & 1) == 1) { /* 第 i 個元素有被選 */ }
+}
+</script>
+<div class="warn"><b>地雷</b>Java 的 <code>1 &lt;&lt; 40</code> 不會報錯，因為 int 的位移量只看最低 5 位，實際上等於 <code>1 &lt;&lt; 8</code> = 256。要寫 <code>1L &lt;&lt; 40</code>。</div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s15">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s16" data-title="16. 題型模板" data-title-java="16. 題型模板">
+<div class="L cpp">
+<h2>16. 常見題型模板</h2>
+<p class="lead">每個模板都是最精簡的寫法，實際題目再依需求修改。建議先理解每一行在做什麼，再自己默寫一次。</p>
+
+<h3>16.1 雙指標</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// 在已排序的陣列中，找有沒有兩個數加起來等於 target
+bool twoSumSorted(const vector<int>& a, int target) {
+    int l = 0, r = (int)a.size() - 1;
+    while (l < r) {
+        int s = a[l] + a[r];
+        if (s == target) return true;
+        if (s < target) l++;            // 太小，左指標往右
+        else r--;                       // 太大，右指標往左
+    }
+    return false;
+}
+</script>
+
+<h3>16.2 滑動視窗</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// 最長的「不含重複字元」子字串長度
+int lengthOfLongestSubstring(const string& s) {
+    vector<int> cnt(128, 0);
+    int best = 0;
+    for (int l = 0, r = 0; r < (int)s.size(); r++) {
+        cnt[s[r]]++;                    // 右邊擴張
+        while (cnt[s[r]] > 1) {         // 視窗不合法，就縮左邊
+            cnt[s[l]]--;
+            l++;
+        }
+        best = max(best, r - l + 1);
+    }
+    return best;
+}
+</script>
+
+<h3>16.3 二分搜尋(找第一個成立的位置)</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// 前提:ok(x) 呈現「前面都 false、後面都 true」
+// 回傳第一個讓 ok(x) 為 true 的 x;若全部都是 false,會回傳 hi
+int firstTrue(int lo, int hi, const function<bool(int)>& ok) {
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;   // 不寫 (lo + hi) / 2,避免溢位
+        if (ok(mid)) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
+// 例：最小的 x 使 x*x >= 50
+// firstTrue(0, 50, [](int x) { return 1LL * x * x >= 50; }) == 8
+</script>
+<div class="tip"><b>提示</b>「二分答案」是很常見的套路：題目問「最小的最大值」或「最少要多少」時，先猜一個答案 mid,寫 <code>ok(mid)</code> 檢查這個答案做不做得到，再用二分縮小範圍。</div>
+
+<h3>16.4 前綴和</h3>
+<script type="text/plain" class="cpp" data-wrap="body">
+vector<int> nums = {2, 4, 1, 3};
+int n = nums.size();
+vector<long long> pre(n + 1, 0);        // pre[i] = 前 i 個元素的和
+for (int i = 0; i < n; i++) pre[i + 1] = pre[i] + nums[i];
+// 區間 [l, r](含兩端)的和 = pre[r + 1] - pre[l]
+long long sum13 = pre[4] - pre[1];      // nums[1..3] = 4 + 1 + 3 = 8
+</script>
+
+<h3>16.5 網格 BFS(最短路徑)</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// 0 可以走、1 是牆，從左上走到右下的最少步數；走不到回傳 -1
+int shortestPath(vector<vector<int>>& grid) {
+    int R = grid.size(), C = grid[0].size();
+    if (grid[0][0] == 1) return -1;
+    vector<vector<int>> dist(R, vector<int>(C, -1));
+    int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};   // 下、上、右、左
+    queue<pair<int, int>> q;
+    q.push({0, 0});
+    dist[0][0] = 0;
+    while (!q.empty()) {
+        auto [r, c] = q.front(); q.pop();
+        for (int d = 0; d < 4; d++) {
+            int nr = r + dr[d], nc = c + dc[d];
+            if (nr < 0 || nr >= R || nc < 0 || nc >= C) continue;   // 出界
+            if (grid[nr][nc] == 1 || dist[nr][nc] != -1) continue;  // 牆或走過
+            dist[nr][nc] = dist[r][c] + 1;
+            q.push({nr, nc});
+        }
+    }
+    return dist[R - 1][C - 1];
+}
+</script>
+
+<h3>16.6 回溯(DFS 列舉)</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// 列出所有子集合
+void backtrack(const vector<int>& nums, int start,
+               vector<int>& path, vector<vector<int>>& res) {
+    res.push_back(path);
+    for (int i = start; i < (int)nums.size(); i++) {
+        path.push_back(nums[i]);        // 做選擇
+        backtrack(nums, i + 1, path, res);
+        path.pop_back();                // 撤銷選擇
+    }
+}
+// 呼叫:vector<int> path; vector<vector<int>> res; backtrack(nums, 0, path, res);
+</script>
+
+<h3>16.7 動態規劃</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// 一維 DP:爬樓梯，一次走 1 或 2 階，共有幾種走法
+int climbStairs(int n) {
+    vector<int> dp(n + 1, 0);
+    dp[0] = 1;
+    for (int i = 1; i <= n; i++) {
+        dp[i] = dp[i - 1];
+        if (i >= 2) dp[i] += dp[i - 2];
+    }
+    return dp[n];
+}
+
+// 二維 DP:最長共同子序列(LCS)
+int lcs(const string& a, const string& b) {
+    int n = a.size(), m = b.size();
+    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
+    for (int i = 1; i <= n; i++)
+        for (int j = 1; j <= m; j++)
+            dp[i][j] = (a[i - 1] == b[j - 1]) ? dp[i - 1][j - 1] + 1
+                                               : max(dp[i - 1][j], dp[i][j - 1]);
+    return dp[n][m];
+}
+
+// 記憶化搜尋：由上而下的 DP
+vector<long long> memo;
+long long ways(int n) {
+    if (n <= 1) return 1;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = ways(n - 1) + ways(n - 2);
+}
+// 每次呼叫前都要重設:memo.assign(n + 1, -1);
+</script>
+
+<h3>16.8 併查集(Union-Find)</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+struct DSU {
+    vector<int> parent, sz;
+    DSU(int n) : parent(n), sz(n, 1) { iota(parent.begin(), parent.end(), 0); }
+    int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];  // 路徑壓縮
+            x = parent[x];
+        }
+        return x;
+    }
+    bool unite(int a, int b) {
+        a = find(a); b = find(b);
+        if (a == b) return false;           // 本來就在同一組
+        if (sz[a] < sz[b]) swap(a, b);      // 小的掛到大的底下
+        parent[b] = a;
+        sz[a] += sz[b];
+        return true;
+    }
+};
+// 用法:DSU d(n); d.unite(0, 1); bool same = d.find(0) == d.find(1);
+</script>
+
+<h3>16.9 Dijkstra(加權最短路徑)</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// n 個節點，edges[i] = {u, v, w},權重不能是負的
+vector<long long> dijkstra(int n, const vector<vector<int>>& edges, int src) {
+    vector<vector<pair<int, int>>> adj(n);  // adj[u] = {(v, w), ...}
+    for (auto& e : edges) {
+        adj[e[0]].push_back({e[1], e[2]});
+        adj[e[1]].push_back({e[0], e[2]});  // 有向圖就拿掉這行
+    }
+    vector<long long> dist(n, LLONG_MAX);
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;
+    dist[src] = 0;
+    pq.push({0, src});
+    while (!pq.empty()) {
+        auto [d, u] = pq.top(); pq.pop();
+        if (d > dist[u]) continue;          // 過期的資料，跳過
+        for (auto [v, w] : adj[u]) {
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+    return dist;                            // 走不到的點會是 LLONG_MAX
+}
+</script>
+
+<h3>16.10 拓撲排序</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// Kahn 演算法:edges[i] = {u, v} 代表 u 要在 v 之前；回傳空陣列代表有環
+vector<int> topoSort(int n, const vector<vector<int>>& edges) {
+    vector<vector<int>> adj(n);
+    vector<int> indeg(n, 0);
+    for (auto& e : edges) { adj[e[0]].push_back(e[1]); indeg[e[1]]++; }
+    queue<int> q;
+    for (int i = 0; i < n; i++) if (indeg[i] == 0) q.push(i);
+    vector<int> order;
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        order.push_back(u);
+        for (int v : adj[u]) if (--indeg[v] == 0) q.push(v);
+    }
+    if ((int)order.size() != n) return {};
+    return order;
+}
+</script>
+
+<h3>16.11 單調堆疊</h3>
+<script type="text/plain" class="cpp" data-wrap="top">
+// 每個元素右邊第一個比它大的值，沒有就是 -1
+vector<int> nextGreater(const vector<int>& a) {
+    int n = a.size();
+    vector<int> res(n, -1);
+    stack<int> st;                      // 存索引；對應的值由底到頂遞減
+    for (int i = 0; i < n; i++) {
+        while (!st.empty() && a[st.top()] < a[i]) {
+            res[st.top()] = a[i];       // a[i] 就是堆頂那個元素的答案
+            st.pop();
+        }
+        st.push(i);
+    }
+    return res;
+}
+</script>
+</div>
+<div class="L java">
+<h2>16. 常見題型模板</h2>
+<p class="lead">每個模板都是最精簡的寫法，實際題目再依需求修改。在 LeetCode 上這些都是 <code>class Solution</code> 裡的方法。</p>
+
+<h3>16.1 雙指標</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// 在已排序的陣列中，找有沒有兩個數加起來等於 target
+boolean twoSumSorted(int[] a, int target) {
+    int l = 0, r = a.length - 1;
+    while (l < r) {
+        int s = a[l] + a[r];
+        if (s == target) return true;
+        if (s < target) l++;            // 太小，左指標往右
+        else r--;                       // 太大，右指標往左
+    }
+    return false;
+}
+</script>
+
+<h3>16.2 滑動視窗</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// 最長的「不含重複字元」子字串長度
+int lengthOfLongestSubstring(String s) {
+    int[] cnt = new int[128];
+    int best = 0;
+    for (int l = 0, r = 0; r < s.length(); r++) {
+        char c = s.charAt(r);
+        cnt[c]++;                       // 右邊擴張
+        while (cnt[c] > 1) {            // 視窗不合法，就縮左邊
+            cnt[s.charAt(l)]--;
+            l++;
+        }
+        best = Math.max(best, r - l + 1);
+    }
+    return best;
+}
+</script>
+
+<h3>16.3 二分搜尋(找第一個成立的位置)</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// 前提:ok(x) 呈現「前面都 false、後面都 true」
+// 回傳第一個讓 ok(x) 為 true 的 x;若全部都是 false,會回傳 hi
+int firstTrue(int lo, int hi, IntPredicate ok) {   // 需要 import java.util.function.*
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;   // 不寫 (lo + hi) / 2,避免溢位
+        if (ok.test(mid)) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
+// 例：最小的 x 使 x*x >= 50
+// firstTrue(0, 50, x -> 1L * x * x >= 50) == 8
+</script>
+<div class="tip"><b>提示</b>「二分答案」是很常見的套路：題目問「最小的最大值」或「最少要多少」時，先猜一個答案 mid,寫 <code>ok(mid)</code> 檢查做不做得到，再用二分縮小範圍。</div>
+
+<h3>16.4 前綴和</h3>
+<script type="text/plain" class="java" data-wrap="jbody">
+int[] nums = {2, 4, 1, 3};
+int n = nums.length;
+long[] pre = new long[n + 1];           // pre[i] = 前 i 個元素的和
+for (int i = 0; i < n; i++) pre[i + 1] = pre[i] + nums[i];
+// 區間 [l, r](含兩端)的和 = pre[r + 1] - pre[l]
+long sum13 = pre[4] - pre[1];           // nums[1..3] = 4 + 1 + 3 = 8
+</script>
+
+<h3>16.5 網格 BFS(最短路徑)</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// 0 可以走、1 是牆，從左上走到右下的最少步數；走不到回傳 -1
+int shortestPath(int[][] grid) {
+    int R = grid.length, C = grid[0].length;
+    if (grid[0][0] == 1) return -1;
+    int[][] dist = new int[R][C];
+    for (int[] row : dist) Arrays.fill(row, -1);
+    int[] dr = {1, -1, 0, 0}, dc = {0, 0, 1, -1};   // 下、上、右、左
+    Queue<int[]> q = new ArrayDeque<>();
+    q.offer(new int[]{0, 0});
+    dist[0][0] = 0;
+    while (!q.isEmpty()) {
+        int[] cur = q.poll();
+        int r = cur[0], c = cur[1];
+        for (int d = 0; d < 4; d++) {
+            int nr = r + dr[d], nc = c + dc[d];
+            if (nr < 0 || nr >= R || nc < 0 || nc >= C) continue;   // 出界
+            if (grid[nr][nc] == 1 || dist[nr][nc] != -1) continue;  // 牆或走過
+            dist[nr][nc] = dist[r][c] + 1;
+            q.offer(new int[]{nr, nc});
+        }
+    }
+    return dist[R - 1][C - 1];
+}
+</script>
+
+<h3>16.6 回溯(DFS 列舉)</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// 列出所有子集合
+void backtrack(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {
+    res.add(new ArrayList<>(path));     // ⚠️ 一定要複製一份，不能直接 res.add(path)
+    for (int i = start; i < nums.length; i++) {
+        path.add(nums[i]);              // 做選擇
+        backtrack(nums, i + 1, path, res);
+        path.remove(path.size() - 1);   // 撤銷選擇
+    }
+}
+// 呼叫:List<List<Integer>> res = new ArrayList<>(); backtrack(nums, 0, new ArrayList<>(), res);
+</script>
+<div class="warn"><b>地雷</b>直接寫 <code>res.add(path)</code> 的話,<code>res</code> 裡存的全都是同一個 <code>path</code> 物件。回溯結束時 <code>path</code> 已經被清空，最後會得到一堆空的 List。</div>
+
+<h3>16.7 動態規劃</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// 一維 DP:爬樓梯，一次走 1 或 2 階，共有幾種走法
+int climbStairs(int n) {
+    int[] dp = new int[n + 1];
+    dp[0] = 1;
+    for (int i = 1; i <= n; i++) {
+        dp[i] = dp[i - 1];
+        if (i >= 2) dp[i] += dp[i - 2];
+    }
+    return dp[n];
+}
+
+// 二維 DP:最長共同子序列(LCS)
+int lcs(String a, String b) {
+    int n = a.length(), m = b.length();
+    int[][] dp = new int[n + 1][m + 1];
+    for (int i = 1; i <= n; i++)
+        for (int j = 1; j <= m; j++)
+            dp[i][j] = (a.charAt(i - 1) == b.charAt(j - 1)) ? dp[i - 1][j - 1] + 1
+                                                            : Math.max(dp[i - 1][j], dp[i][j - 1]);
+    return dp[n][m];
+}
+
+// 記憶化搜尋：由上而下的 DP
+long[] memo;
+long ways(int n) {
+    if (n <= 1) return 1;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = ways(n - 1) + ways(n - 2);
+}
+// 每次呼叫前都要重設:memo = new long[n + 1]; Arrays.fill(memo, -1);
+</script>
+
+<h3>16.8 併查集(Union-Find)</h3>
+<script type="text/plain" class="java" data-wrap="jfile">
+class DSU {
+    int[] parent, sz;
+    DSU(int n) {
+        parent = new int[n];
+        sz = new int[n];
+        for (int i = 0; i < n; i++) { parent[i] = i; sz[i] = 1; }
+    }
+    int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];  // 路徑壓縮
+            x = parent[x];
+        }
+        return x;
+    }
+    boolean unite(int a, int b) {
+        a = find(a); b = find(b);
+        if (a == b) return false;           // 本來就在同一組
+        if (sz[a] < sz[b]) { int t = a; a = b; b = t; }  // 小的掛到大的底下
+        parent[b] = a;
+        sz[a] += sz[b];
+        return true;
+    }
+}
+// 用法:DSU d = new DSU(n); d.unite(0, 1); boolean same = d.find(0) == d.find(1);
+</script>
+
+<h3>16.9 Dijkstra(加權最短路徑)</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// n 個節點,edges[i] = {u, v, w},權重不能是負的
+long[] dijkstra(int n, int[][] edges, int src) {
+    List<List<int[]>> adj = new ArrayList<>();      // adj.get(u) = {(v, w), ...}
+    for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+    for (int[] e : edges) {
+        adj.get(e[0]).add(new int[]{e[1], e[2]});
+        adj.get(e[1]).add(new int[]{e[0], e[2]});   // 有向圖就拿掉這行
+    }
+    long[] dist = new long[n];
+    Arrays.fill(dist, Long.MAX_VALUE);
+    PriorityQueue<long[]> pq = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
+    dist[src] = 0;
+    pq.offer(new long[]{0, src});
+    while (!pq.isEmpty()) {
+        long[] cur = pq.poll();
+        long d = cur[0];
+        int u = (int) cur[1];
+        if (d > dist[u]) continue;                  // 過期的資料，跳過
+        for (int[] e : adj.get(u)) {
+            int v = e[0], w = e[1];
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                pq.offer(new long[]{dist[v], v});
+            }
+        }
+    }
+    return dist;                                    // 走不到的點會是 Long.MAX_VALUE
+}
+</script>
+
+<h3>16.10 拓撲排序</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// Kahn 演算法:edges[i] = {u, v} 代表 u 要在 v 之前；回傳空陣列代表有環
+int[] topoSort(int n, int[][] edges) {
+    List<List<Integer>> adj = new ArrayList<>();
+    for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+    int[] indeg = new int[n];
+    for (int[] e : edges) { adj.get(e[0]).add(e[1]); indeg[e[1]]++; }
+    Queue<Integer> q = new ArrayDeque<>();
+    for (int i = 0; i < n; i++) if (indeg[i] == 0) q.offer(i);
+    int[] order = new int[n];
+    int k = 0;
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        order[k++] = u;
+        for (int v : adj.get(u)) if (--indeg[v] == 0) q.offer(v);
+    }
+    return k == n ? order : new int[0];
+}
+</script>
+
+<h3>16.11 單調堆疊</h3>
+<script type="text/plain" class="java" data-wrap="jtop">
+// 每個元素右邊第一個比它大的值，沒有就是 -1
+int[] nextGreater(int[] a) {
+    int n = a.length;
+    int[] res = new int[n];
+    Arrays.fill(res, -1);
+    Deque<Integer> st = new ArrayDeque<>();   // 存索引；對應的值由底到頂遞減
+    for (int i = 0; i < n; i++) {
+        while (!st.isEmpty() && a[st.peek()] < a[i]) {
+            res[st.pop()] = a[i];             // a[i] 就是堆頂那個元素的答案
+        }
+        st.push(i);
+    }
+    return res;
+}
+</script>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s16">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s17" data-title="17. 常見地雷" data-title-java="17. 常見地雷">
+<div class="L cpp">
+<h2>17. 常見地雷清單</h2>
+<table>
+<tr><th>#</th><th>地雷</th><th>症狀</th><th>正確作法</th></tr>
+<tr><td>1</td><td><code>v.size() - 1</code> 在 v 是空陣列時</td><td>無號數 0 − 1 變成超大的數，迴圈爆掉</td><td>寫 <code>(int)v.size() - 1</code></td></tr>
+<tr><td>2</td><td>int 相乘、累加</td><td>答案變成負數或亂數</td><td>用 <code>long long</code>,乘法寫 <code>1LL * a * b</code></td></tr>
+<tr><td>3</td><td>用 <code>m[key]</code> 檢查存在</td><td>map 悄悄多出一堆 0</td><td>用 <code>count</code> / <code>find</code></td></tr>
+<tr><td>4</td><td>遞迴函式參數傳值</td><td>TLE、MLE</td><td>傳 <code>const T&amp;</code> 或 <code>T&amp;</code></td></tr>
+<tr><td>5</td><td>大量輸出用 <code>endl</code></td><td>HackerRank TLE</td><td>用 <code>"\n"</code>,並加上 <code>sync_with_stdio(false)</code></td></tr>
+<tr><td>6</td><td>走訪容器時直接 erase</td><td>crash 或漏處理元素</td><td><code>it = m.erase(it)</code>(見下方範例)</td></tr>
+<tr><td>7</td><td>set 用 <code>std::lower_bound</code></td><td>變成 O(n),TLE</td><td>用 <code>s.lower_bound(x)</code></td></tr>
+<tr><td>8</td><td>對空 stack/queue 呼叫 top/front/pop</td><td>未定義行為(可能不會報錯)</td><td>先檢查 <code>empty()</code></td></tr>
+<tr><td>9</td><td>sort 比較函式用 <code>&lt;=</code></td><td>runtime error</td><td>只用 <code>&lt;</code> 或 <code>&gt;</code></td></tr>
+<tr><td>10</td><td>區域陣列沒有初始化：<code>int cnt[26];</code></td><td>裡面是垃圾值</td><td><code>int cnt[26] = {};</code> 或用 vector</td></tr>
+<tr><td>11</td><td>LeetCode 的全域變數或成員變數沒重設</td><td>本機對、提交後錯(多組測資共用)</td><td>每次進入函式時 <code>clear()</code> / <code>assign()</code></td></tr>
+<tr><td>12</td><td>負數的除法與取餘數</td><td><code>-7 / 2 == -3</code>,<code>-7 % 2 == -1</code></td><td>需要正的餘數時寫 <code>(a % m + m) % m</code></td></tr>
+</table>
+<script type="text/plain" class="cpp" data-wrap="body">
+vector<int> v;                  // 空陣列
+// ❌ v.size() 是無號數，0 - 1 會變成一個超大的數
+// for (int i = 0; i < v.size() - 1; i++) { }
+for (int i = 0; i < (int)v.size() - 1; i++) { }   // ✅ 先轉成 int
+
+map<int, int> m = {{1, 1}, {2, 2}, {3, 3}};
+for (auto it = m.begin(); it != m.end(); ) {      // ✅ 邊走邊刪：用 erase 的回傳值
+    if (it->first % 2 == 1) it = m.erase(it);
+    else ++it;
+}
+
+cout << (-7 / 2) << " " << (-7 % 2) << "\n";      // 印出 -3 -1:往 0 的方向截斷
+</script>
+</div>
+<div class="L java">
+<h2>17. 常見地雷清單</h2>
+<table>
+<tr><th>#</th><th>地雷</th><th>症狀</th><th>正確作法</th></tr>
+<tr><td>1</td><td><code>Integer</code> 用 <code>==</code> 比較</td><td>-128～127 之間是對的，超過就錯(最難抓的 bug)</td><td>用 <code>a.equals(b)</code>,或先轉成 <code>int</code> 再比</td></tr>
+<tr><td>2</td><td><code>String</code> 用 <code>==</code> 比較</td><td>內容一樣卻判斷成不相等</td><td>用 <code>s.equals(t)</code></td></tr>
+<tr><td>3</td><td>int 相乘、累加</td><td>答案變成負數</td><td>用 <code>long</code>,乘法寫 <code>1L * a * b</code></td></tr>
+<tr><td>4</td><td><code>int x = map.get(k)</code>,k 不存在</td><td>NullPointerException</td><td>用 <code>getOrDefault(k, 0)</code></td></tr>
+<tr><td>5</td><td>大量輸入用 <code>Scanner</code></td><td>HackerRank TLE</td><td>用 <code>BufferedReader</code> + <code>StringTokenizer</code></td></tr>
+<tr><td>6</td><td>大量輸出用 <code>System.out.println</code>、忘記 flush</td><td>TLE,或什麼都沒印出來</td><td>用 <code>PrintWriter</code>,結束前 <code>flush()</code></td></tr>
+<tr><td>7</td><td>回溯時 <code>res.add(path)</code></td><td>結果全是空的 List</td><td><code>res.add(new ArrayList&lt;&gt;(path))</code></td></tr>
+<tr><td>8</td><td><code>List&lt;Integer&gt;</code> 的 <code>remove(x)</code></td><td>想刪值，卻刪到索引 x</td><td>刪值要寫 <code>remove(Integer.valueOf(x))</code></td></tr>
+<tr><td>9</td><td>比較器寫 <code>a - b</code></td><td>數值大時溢位，排序錯亂</td><td>用 <code>Integer.compare(a, b)</code></td></tr>
+<tr><td>10</td><td>for-each 走訪時刪除元素</td><td>ConcurrentModificationException</td><td>用 <code>removeIf</code> 或 <code>Iterator.remove()</code></td></tr>
+<tr><td>11</td><td>成員變數沒有重設</td><td>本機對、提交後錯(多組測資共用)</td><td>每次進入主方法時重新建立</td></tr>
+<tr><td>12</td><td>大量資料用 <code>List&lt;Integer&gt;</code></td><td>慢、吃記憶體(每個數字都是物件)</td><td>能用 <code>int[]</code> 就用 <code>int[]</code></td></tr>
+<tr><td>13</td><td>負數的除法與取餘數</td><td><code>-7 / 2 == -3</code>,<code>-7 % 2 == -1</code></td><td>需要正的餘數時寫 <code>(a % m + m) % m</code>,或 <code>Math.floorMod(a, m)</code></td></tr>
+</table>
+<script type="text/plain" class="java" data-wrap="jbody">
+Integer a = 1000, b = 1000;
+System.out.println(a == b);         // false!比的是不是同一個物件
+System.out.println(a.equals(b));    // true
+
+Map<Integer, Integer> m = new HashMap<>();
+// int x = m.get(5);                // ❌ 不存在回傳 null,轉成 int 時 NullPointerException
+int x = m.getOrDefault(5, 0);       // ✅
+
+List<Integer> list = new ArrayList<>(List.of(10, 20, 30));
+list.remove(1);                     // 刪掉索引 1(也就是 20),剩 [10, 30]
+list.remove(Integer.valueOf(10));   // 刪掉值 10,剩 [30]
+
+List<Integer> nums = new ArrayList<>(List.of(1, 2, 3, 4));
+// for (int v : nums) if (v % 2 == 0) nums.remove(Integer.valueOf(v)); // ❌ ConcurrentModificationException
+nums.removeIf(v -> v % 2 == 0);     // ✅ 剩 [1, 3]
+
+System.out.println('a' + 'b' + "");  // 195:兩個 char 先相加變成 int
+System.out.println("" + 'a' + 'b');  // ab
+System.out.println((-7 / 2) + " " + (-7 % 2) + " " + Math.floorMod(-7, 2)); // -3 -1 1
+</script>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s17">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s18" data-title="18. 自我測驗" data-title-java="18. 自我測驗">
+<div class="L cpp">
+<h2>18. 自我測驗</h2>
+<p class="lead">先自己想答案，再點開看解答。</p>
+<details><summary>Q1. <code>vector&lt;int&gt; v(5, 2);</code> 建出來的內容是什麼？</summary>五個 2:<code>{2, 2, 2, 2, 2}</code>。第一個參數是個數，第二個是初始值。</details>
+<details><summary>Q2. <code>priority_queue&lt;int&gt;</code> 的 <code>top()</code> 是最大值還是最小值？</summary>最大值。要最小堆得寫成 <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>。</details>
+<details><summary>Q3. 想檢查 key 在不在 map 裡，可以寫 <code>if (m[key])</code> 嗎？</summary>不行。<code>[]</code> 遇到不存在的 key 會插入一筆預設值，而且值剛好是 0 的 key 也會被判斷成不存在。要用 <code>m.count(key)</code> 或 <code>m.find(key) != m.end()</code>。</details>
+<details><summary>Q4. <code>long long x = 1 &lt;&lt; 40;</code> 有什麼問題？</summary><code>1</code> 是 int,左移 40 位會溢位，得到的不是 2<sup>40</sup>。要寫 <code>1LL &lt;&lt; 40</code>。</details>
+<details><summary>Q5. multiset 裡有三個 5,只想刪掉其中一個，要怎麼寫？</summary><code>ms.erase(ms.find(5));</code>。<code>ms.erase(5)</code> 會把三個 5 全部刪掉。</details>
+<details><summary>Q6. 在 <code>set&lt;int&gt; s</code> 裡找「大於等於 x 的最小值」,最好的寫法是？</summary><code>auto it = s.lower_bound(x);</code>,複雜度 O(log n)。用 <code>std::lower_bound(s.begin(), s.end(), x)</code> 會退化成 O(n)。另外要記得檢查 <code>it != s.end()</code>。</details>
+<details><summary>Q7. 題目給 n ≤ 2 × 10<sup>5</sup>,O(n<sup>2</sup>) 的解法會過嗎？</summary>通常不會。4 × 10<sup>10</sup> 次運算遠超過一秒的 10<sup>8</sup>。這個範圍要找 O(n log n) 或 O(n) 的作法。</details>
+<details><summary>Q8. 為什麼遞迴函式的 vector 參數通常寫成 <code>const vector&lt;int&gt;&amp;</code>?</summary>避免每次呼叫都複製整個 vector。傳值會讓每層遞迴都多花 O(n) 的時間和記憶體。</details>
+<details><summary>Q9. <code>string s = "abcdef"; s.substr(2, 3)</code> 的結果是？</summary><code>"cde"</code>:從索引 2 開始，取 3 個字元。</details>
+<details><summary>Q10. 二分搜尋為什麼寫 <code>lo + (hi - lo) / 2</code>,而不是 <code>(lo + hi) / 2</code>?</summary>當 lo 和 hi 都接近 int 上限時，<code>lo + hi</code> 會溢位。兩種寫法數學上相同，但前者不會溢位。</details>
+<details><summary>Q11. 下面這段程式碼哪裡錯了？<br><code>stack&lt;int&gt; st; st.push(3); int x = st.pop();</code></summary><code>pop()</code> 不會回傳值(回傳型別是 void),所以編譯不會過。要先 <code>int x = st.top();</code> 再 <code>st.pop();</code>。</details>
+<details><summary>Q12. 在 LeetCode 用成員變數 <code>vector&lt;int&gt; memo</code> 做記憶化，本機測都對、提交後卻錯了，最可能的原因是？</summary>同一個 Solution 物件可能被拿來跑多組測資，上一組留下的 memo 沒有清掉。每次進入主函式時都要先 <code>memo.assign(n + 1, -1)</code>。</details>
+</div>
+<div class="L java">
+<h2>18. 自我測驗</h2>
+<p class="lead">先自己想答案，再點開看解答。</p>
+<details><summary>Q1. <code>int[] v = new int[5];</code> 建出來的內容是什麼？</summary>五個 0。Java 的陣列會自動初始化：數字是 0,<code>boolean</code> 是 false,物件是 null。</details>
+<details><summary>Q2. <code>PriorityQueue&lt;Integer&gt;</code> 的 <code>peek()</code> 是最大值還是最小值？</summary>最小值(跟 C++ 相反)。要最大堆得寫 <code>new PriorityQueue&lt;&gt;(Collections.reverseOrder())</code>。</details>
+<details><summary>Q3. <code>Integer a = 200, b = 200;</code>,<code>a == b</code> 的結果是？</summary><code>false</code>。<code>==</code> 比的是不是同一個物件，只有 -128～127 會共用快取物件。要用 <code>a.equals(b)</code>。</details>
+<details><summary>Q4. <code>long x = 1 &lt;&lt; 40;</code> 的結果是？</summary>256。<code>1</code> 是 int,位移量只取最低 5 位(40 → 8)。要寫 <code>1L &lt;&lt; 40</code>。</details>
+<details><summary>Q5. 回溯時寫 <code>res.add(path)</code> 會發生什麼事？</summary><code>res</code> 裡全都是同一個 <code>path</code> 物件，回溯結束時它已經被清空，所以結果是一堆空的 List。要寫 <code>res.add(new ArrayList&lt;&gt;(path))</code>。</details>
+<details><summary>Q6. 在 <code>TreeSet&lt;Integer&gt; s</code> 裡找「大於等於 x 的最小值」,要用哪個方法？</summary><code>s.ceiling(x)</code>,O(log n)。找不到時回傳 null,所以要用 <code>Integer</code> 接，並先檢查是不是 null。</details>
+<details><summary>Q7. 題目給 n ≤ 2 × 10<sup>5</sup>,O(n<sup>2</sup>) 的解法會過嗎？</summary>通常不會。4 × 10<sup>10</sup> 次運算遠超過一秒的 10<sup>8</sup>。這個範圍要找 O(n log n) 或 O(n) 的作法。</details>
+<details><summary>Q8. <code>List&lt;Integer&gt; list = [5, 1, 3]</code>,執行 <code>list.remove(1)</code> 後剩下什麼？</summary><code>[5, 3]</code>。傳入 <code>int</code> 是依「索引」刪除，刪掉的是索引 1 的元素(1)。想刪掉「值」為 1 的元素，要寫 <code>list.remove(Integer.valueOf(1))</code>,結果一樣是 <code>[5, 3]</code>,但意思完全不同。</details>
+<details><summary>Q9. <code>"abcdef".substring(2, 3)</code> 的結果是？</summary><code>"c"</code>:取索引 [2, 3) 的部分。第二個參數是結束位置，跟 C++ <code>substr(2, 3)</code>(結果 <code>"cde"</code>)不一樣。</details>
+<details><summary>Q10. 二分搜尋為什麼寫 <code>lo + (hi - lo) / 2</code>,而不是 <code>(lo + hi) / 2</code>?</summary>當 lo 和 hi 都接近 int 上限時，<code>lo + hi</code> 會溢位。Java 也常見另一種寫法 <code>(lo + hi) &gt;&gt;&gt; 1</code>,利用無號右移避開溢位。</details>
+<details><summary>Q11. 下面這段程式碼哪裡錯了？<br><code>Map&lt;String,Integer&gt; m = new HashMap&lt;&gt;(); int c = m.get("x");</code></summary>"x" 不存在時，<code>get</code> 回傳 null,轉成 <code>int</code> 時丟出 NullPointerException。要寫 <code>m.getOrDefault("x", 0)</code>。</details>
+<details><summary>Q12. 在 LeetCode 用成員變數 <code>int[] memo</code> 做記憶化，本機測都對、提交後卻錯了，最可能的原因是？</summary>同一個 Solution 物件可能被拿來跑多組測資，上一組留下的 memo 沒有重設。每次進入主方法時都要 <code>memo = new int[n + 1]; Arrays.fill(memo, -1);</code>。</details>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="s18">讀完了</label></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="s19" data-title="19. 下一步：練習清單">
+<h2>19. 下一步：依題型練習</h2>
+<p class="lead">以下是 LeetCode 上的經典題目，依題型由淺到深排列。每題做完後，對照本手冊的模板看看能不能寫得更精簡。</p>
+<table>
+<tr><th>題型</th><th>對應章節</th><th>建議題目(LeetCode 題名)</th></tr>
+<tr><td>陣列、雜湊</td><td>5、8</td><td>Two Sum、Contains Duplicate、Valid Anagram、Group Anagrams、Top K Frequent Elements</td></tr>
+<tr><td>雙指標</td><td>16.1</td><td>Valid Palindrome、Two Sum II、3Sum、Container With Most Water</td></tr>
+<tr><td>滑動視窗</td><td>16.2</td><td>Best Time to Buy and Sell Stock、Longest Substring Without Repeating Characters、Minimum Window Substring</td></tr>
+<tr><td>堆疊</td><td>10、16.11</td><td>Valid Parentheses、Min Stack、Daily Temperatures</td></tr>
+<tr><td>二分搜尋</td><td>12、16.3</td><td>Binary Search、Search in Rotated Sorted Array、Koko Eating Bananas</td></tr>
+<tr><td>鏈結串列</td><td>14</td><td>Reverse Linked List、Merge Two Sorted Lists、Linked List Cycle、Remove Nth Node From End of List</td></tr>
+<tr><td>樹</td><td>14</td><td>Maximum Depth of Binary Tree、Invert Binary Tree、Binary Tree Level Order Traversal、Validate Binary Search Tree</td></tr>
+<tr><td>堆積</td><td>11</td><td>Kth Largest Element in an Array、Merge k Sorted Lists、Find Median from Data Stream</td></tr>
+<tr><td>回溯</td><td>16.6</td><td>Subsets、Permutations、Combination Sum</td></tr>
+<tr><td>圖</td><td>16.5、16.8～16.10</td><td>Number of Islands、Course Schedule、Network Delay Time、Number of Provinces</td></tr>
+<tr><td>動態規劃</td><td>16.7</td><td>Climbing Stairs、House Robber、Coin Change、Longest Common Subsequence、Longest Increasing Subsequence</td></tr>
+</table>
+<div class="tip"><b>建議節奏</b>每天 1～2 題。一題卡超過 30 分鐘就去看解法，理解後隔兩三天再自己重寫一次。重寫比多刷新題更有效。</div>
+<div class="done-row"><label><input type="checkbox" data-done="s19">讀完了</label></div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function () {
+  // ---------- 程式碼區塊：從 <script type="text/plain"> 轉成上色後的 <pre> ----------
+  const WORDS = {
+    cpp: {
+      ty: "int long double float char bool void auto size_t string vector map set multiset multimap unordered_map unordered_set pair tuple queue stack deque priority_queue function greater less stringstream ListNode TreeNode DSU",
+      kw: "const return if else for while do break continue class struct public private true false nullptr new delete using namespace template typename sizeof static unsigned decltype"
+    },
+    java: {
+      ty: "int long double float char boolean byte short void var String Integer Long Character Boolean Double Object List ArrayList Map HashMap TreeMap Set HashSet TreeSet Deque ArrayDeque Queue PriorityQueue Arrays Collections Math StringBuilder Scanner BufferedReader InputStreamReader PrintWriter BufferedWriter OutputStreamWriter StringTokenizer Comparator IntPredicate IntBinaryOperator IntUnaryOperator System ListNode TreeNode DSU Point",
+      kw: "public private protected static final class record new return if else for while do break continue true false null import throws throw try catch this extends implements interface switch case default instanceof super"
+    }
+  };
+  const SETS = {};
+  for (const k in WORDS) SETS[k] = { ty: new Set(WORDS[k].ty.split(" ")), kw: new Set(WORDS[k].kw.split(" ")) };
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  function highlight(src, lang, wrap) {
+    if (wrap === "shell") return esc(src);
+    const S = SETS[lang];
+    const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[^\n]*)|(\b0[xX][0-9a-fA-F_]+(?:LL|ll|L)?\b|\b\d[\d_.]*(?:e\d+)?(?:LL|ll|ULL|L|u|U)?\b)|([A-Za-z_]\w*)/gm;
+    let out = "", last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      const t = esc(m[0]);
+      if (m[1]) out += '<span class="com">' + t + "</span>";
+      else if (m[2]) out += '<span class="str">' + t + "</span>";
+      else if (m[3]) out += '<span class="pp">' + t + "</span>";
+      else if (m[4]) out += '<span class="num">' + t + "</span>";
+      else if (S.ty.has(m[0])) out += '<span class="ty">' + t + "</span>";
+      else if (S.kw.has(m[0])) out += '<span class="kw">' + t + "</span>";
+      else out += t;
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
+  document.querySelectorAll('script[type="text/plain"].cpp, script[type="text/plain"].java').forEach(node => {
+    const lang = node.classList.contains("java") ? "java" : "cpp";
+    const src = node.textContent.replace(/^\n+|\s+$/g, "");
+    const box = document.createElement("div");
+    box.className = "codebox";
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    code.innerHTML = highlight(src, lang, node.dataset.wrap);
+    pre.appendChild(code);
+    const btn = document.createElement("button");
+    btn.textContent = "複製";
+    btn.addEventListener("click", () => {
+      const show = msg => { btn.textContent = msg; setTimeout(() => (btn.textContent = "複製"), 1200); };
+      const done = () => show("已複製"), fail = () => show("複製失敗");
+      if (navigator.clipboard) navigator.clipboard.writeText(src).then(done, () => fallback(src, done, fail));
+      else fallback(src, done, fail);
+    });
+    box.append(pre, btn);
+    node.replaceWith(box);
+  });
+  function fallback(text, done, fail) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    ok ? done() : fail();
+  }
+
+  // ---------- 跨頁連結帶上語言 ----------
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !/^[\w-]+\.html(#|$)/.test(a.getAttribute("href"))) return;
+    const u = new URL(a.getAttribute("href"), location.href);
+    u.searchParams.set("lang", document.body.classList.contains("lang-java") ? "java" : "cpp");
+    a.href = u.href;
+  }, true);
+
+  // ---------- 語言切換、目錄、閱讀進度(各語言分開記錄) ----------
+  const LANG_KEY = "leetcode-handbook-lang";
+  const DONE_KEY = { cpp: "cpp-leetcode-done", java: "java-leetcode-done" };
+  const NAME = { cpp: "C++", java: "Java" };
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const qs = new URLSearchParams(location.search).get("lang");
+  let lang = (qs === "java" || qs === "cpp") ? qs : (store.get(LANG_KEY) === "java" ? "java" : "cpp");
+  let done = {};
+
+  const sections = [...document.querySelectorAll("main section")];
+  const toc = document.getElementById("toc");
+  const links = {};
+  sections.forEach(sec => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + sec.id;
+    a.innerHTML = '<span class="dot"></span><span class="t"></span>';
+    li.appendChild(a); toc.appendChild(li);
+    links[sec.id] = a;
+  });
+  const boxes = [...document.querySelectorAll("input[data-done]")];
+
+  function refresh() {
+    let n = 0;
+    sections.forEach(sec => {
+      const on = !!done[sec.id];
+      links[sec.id].classList.toggle("done", on);
+      if (on) n++;
+    });
+    document.getElementById("progText").textContent = NAME[lang] + " 已讀 " + n + " / " + sections.length;
+    document.getElementById("progBar").style.width = (100 * n / sections.length) + "%";
+  }
+
+  function applyLang(next) {
+    lang = next;
+    store.set(LANG_KEY, lang);
+    document.body.classList.toggle("lang-java", lang === "java");
+    document.documentElement.dataset.lang = lang;
+    document.getElementById("navTitle").textContent = NAME[lang] + " 刷題語法手冊";
+    document.title = NAME[lang] + " 刷題語法手冊";
+    document.querySelectorAll(".switch button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+    sections.forEach(sec => {
+      links[sec.id].querySelector(".t").textContent =
+        (lang === "java" && sec.dataset.titleJava) ? sec.dataset.titleJava : sec.dataset.title;
+    });
+    try { done = JSON.parse(store.get(DONE_KEY[lang]) || "{}"); } catch (e) { done = {}; }
+    boxes.forEach(cb => (cb.checked = !!done[cb.dataset.done]));
+    refresh();
+  }
+
+  boxes.forEach(cb => cb.addEventListener("change", () => {
+    done[cb.dataset.done] = cb.checked;
+    store.set(DONE_KEY[lang], JSON.stringify(done));
+    refresh();
+  }));
+  document.querySelectorAll(".switch button").forEach(b =>
+    b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  applyLang(lang);
+
+  // 捲動時標示目前章節
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        Object.values(links).forEach(l => l.classList.remove("active"));
+        links[en.target.id].classList.add("active");
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

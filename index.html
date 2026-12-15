@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刷題學習地圖(C++ / Java)</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1f2328;--muted:#5b636d;--card:#fff;--line:#d9dce0;--accent:#2f6fde}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e8eb;--muted:#9aa3ad;--card:#1f2227;--line:#30353c;--accent:#6ea0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:20px;margin:36px 0 12px}
+.sub{color:var(--muted);margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:inherit;text-decoration:none;transition:border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--accent)}
+.card .k{font-size:13px;color:var(--muted)}
+.card h3{margin:4px 0 6px;font-size:17px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.tk{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>刷題學習地圖</h1>
+<p class="sub">每頁都可以一鍵切換 C++ / Java,語言設定共用；進度只記在你自己瀏覽器的 localStorage。建議順序：先把「共用基礎」看完，再依目標平台選 LeetCode 或 HackerRank。</p>
+
+<h2>共用基礎</h2>
+<div class="cards">
+  <a class="card" href="leetcode-handbook.html">
+    <div class="k">第 1 步 · 20 章</div>
+    <h3>刷題語法手冊</h3>
+    <p>型別與溢位、輸入輸出、STL／集合框架、題型模板、常見地雷、自我測驗。</p>
+    <span class="tk">C++</span><span class="tk">Java</span>
+  </a>
+  <a class="card" href="syntax-drills.html">
+    <div class="k">第 2 步 · 56 題</div>
+    <h3>語法練習本</h3>
+    <p>每題一個小語法任務和預期輸出，先自己寫再看答案；附 C++ ⇄ Java 對照速查表。</p>
+    <span class="tk">C++</span><span class="tk">Java</span>
+  </a>
+</div>
+
+<h2>LeetCode</h2>
+<div class="cards">
+  <a class="card" href="leetcode-top100.html">
+    <div class="k">熱題 100 · 100 題</div>
+    <h3>LeetCode 熱題 100 解析</h3>
+    <p>17 個分類，只寫函式。每題有大意、思路、複雜度、易錯點與解答；標出用到的資料型態。</p>
+    <span class="tk">C++</span><span class="tk">Java</span>
+  </a>
+</div>
+
+<h2>HackerRank</h2>
+<div class="cards">
+  <a class="card" href="hackerrank-kit.html">
+    <div class="k">Interview Preparation Kit · 69 題</div>
+    <h3>HackerRank 面試準備 69 題解析</h3>
+    <p>14 個主題，完整程式含讀輸入。每題有輸入輸出格式、自製範例、思路與解答。</p>
+    <span class="tk">C++</span><span class="tk">Java</span>
+  </a>
+</div>
+</main>
+</body>
+</html>
