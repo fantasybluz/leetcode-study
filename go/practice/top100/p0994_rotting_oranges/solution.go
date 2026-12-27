@@ -1,4 +1,4 @@
-// 994. 腐爛的橘子 Rotting Oranges（中等）
+// 994. Rotting Oranges(腐爛的橘子)（中等）
 // 題目：https://leetcode.com/problems/rotting-oranges/
 // 測試：go test ./practice/top100/p0994_rotting_oranges
 

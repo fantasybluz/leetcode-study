@@ -1,4 +1,4 @@
-// 152. 乘積最大子陣列 Maximum Product Subarray（中等）
+// 152. Maximum Product Subarray(乘積最大子陣列)（中等）
 // 題目：https://leetcode.com/problems/maximum-product-subarray/
 // 測試：go test ./practice/top100/p0152_maximum_product_subarray
 

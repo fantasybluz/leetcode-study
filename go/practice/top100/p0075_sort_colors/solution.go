@@ -1,4 +1,4 @@
-// 75. 顏色分類 Sort Colors（中等）
+// 75. Sort Colors(顏色分類)（中等）
 // 題目：https://leetcode.com/problems/sort-colors/
 // 測試：go test ./practice/top100/p0075_sort_colors
 

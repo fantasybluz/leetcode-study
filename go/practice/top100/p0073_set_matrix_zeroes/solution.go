@@ -1,4 +1,4 @@
-// 73. 矩陣置零 Set Matrix Zeroes（中等）
+// 73. Set Matrix Zeroes(矩陣置零)（中等）
 // 題目：https://leetcode.com/problems/set-matrix-zeroes/
 // 測試：go test ./practice/top100/p0073_set_matrix_zeroes
 

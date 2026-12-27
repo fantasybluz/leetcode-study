@@ -1,4 +1,4 @@
-// 4. 尋找兩個正序陣列的中位數 Median of Two Sorted Arrays（困難）
+// 4. Median of Two Sorted Arrays(尋找兩個正序陣列的中位數)（困難）
 // 題目：https://leetcode.com/problems/median-of-two-sorted-arrays/
 // 測試：go test ./practice/top100/p0004_median_of_two_sorted_arrays
 

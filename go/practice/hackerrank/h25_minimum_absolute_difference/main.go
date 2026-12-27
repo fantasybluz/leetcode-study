@@ -1,4 +1,4 @@
-// 25. 陣列中的最小絕對差 Minimum Absolute Difference in an Array（簡單）
+// 25. Minimum Absolute Difference in an Array(陣列中的最小絕對差)（簡單）
 // 題目：https://www.hackerrank.com/challenges/minimum-absolute-difference-in-an-array/problem
 // 測試：go test ./practice/hackerrank/h25_minimum_absolute_difference
 

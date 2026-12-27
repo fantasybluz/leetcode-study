@@ -1,4 +1,4 @@
-// 4. 重複字串 Repeated String（簡單）
+// 4. Repeated String(重複字串)（簡單）
 // 題目：https://www.hackerrank.com/challenges/repeated-string/problem
 // 測試：go test ./practice/hackerrank/h04_repeated_string
 

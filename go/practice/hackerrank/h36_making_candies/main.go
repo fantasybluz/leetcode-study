@@ -1,4 +1,4 @@
-// 36. 做糖果 Making Candies（困難）
+// 36. Making Candies(做糖果)（困難）
 // 題目：https://www.hackerrank.com/challenges/making-candies/problem
 // 測試：go test ./practice/hackerrank/h36_making_candies
 

@@ -1,4 +1,4 @@
-// 47. 道路與圖書館 Roads and Libraries（中等）
+// 47. Roads and Libraries(道路與圖書館)（中等）
 // 題目：https://www.hackerrank.com/challenges/torque-and-development/problem
 // 測試：go test ./practice/hackerrank/h47_roads_and_libraries
 

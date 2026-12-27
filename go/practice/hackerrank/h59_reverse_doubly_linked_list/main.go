@@ -1,4 +1,4 @@
-// 59. 反轉雙向鏈結串列 Reverse a doubly linked list（簡單）
+// 59. Reverse a doubly linked list(反轉雙向鏈結串列)（簡單）
 // 題目：https://www.hackerrank.com/challenges/reverse-a-doubly-linked-list/problem
 // 測試：go test ./practice/hackerrank/h59_reverse_doubly_linked_list
 

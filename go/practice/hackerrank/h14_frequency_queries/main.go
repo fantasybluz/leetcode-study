@@ -1,4 +1,4 @@
-// 14. 頻率查詢 Frequency Queries（中等）
+// 14. Frequency Queries(頻率查詢)（中等）
 // 題目：https://www.hackerrank.com/challenges/frequency-queries/problem
 // 測試：go test ./practice/hackerrank/h14_frequency_queries
 

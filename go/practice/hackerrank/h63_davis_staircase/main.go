@@ -1,4 +1,4 @@
-// 63. 遞迴：Davis 的樓梯 Recursion: Davis' Staircase（中等）
+// 63. Recursion: Davis' Staircase(遞迴：Davis 的樓梯)（中等）
 // 題目：https://www.hackerrank.com/challenges/ctci-recursive-staircase/problem
 // 測試：go test ./practice/hackerrank/h63_davis_staircase
 

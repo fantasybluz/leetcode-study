@@ -1,4 +1,4 @@
-// 78. 子集合 Subsets（中等）
+// 78. Subsets(子集合)（中等）
 // 題目：https://leetcode.com/problems/subsets/
 // 測試：go test ./practice/top100/p0078_subsets
 

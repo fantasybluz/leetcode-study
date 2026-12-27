@@ -1,4 +1,4 @@
-// 31. 下一個排列 Next Permutation（中等）
+// 31. Next Permutation(下一個排列)（中等）
 // 題目：https://leetcode.com/problems/next-permutation/
 // 測試：go test ./practice/top100/p0031_next_permutation
 

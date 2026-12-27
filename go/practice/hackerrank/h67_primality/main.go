@@ -1,4 +1,4 @@
-// 67. 時間複雜度：質數判定 Time Complexity: Primality（中等）
+// 67. Time Complexity: Primality(時間複雜度：質數判定)（中等）
 // 題目：https://www.hackerrank.com/challenges/ctci-big-o/problem
 // 測試：go test ./practice/hackerrank/h67_primality
 

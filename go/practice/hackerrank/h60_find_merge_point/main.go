@@ -1,4 +1,4 @@
-// 60. 找出兩條串列的合併點 Find Merge Point of Two Lists（簡單）
+// 60. Find Merge Point of Two Lists(找出兩條串列的合併點)（簡單）
 // 題目：https://www.hackerrank.com/challenges/find-the-merge-point-of-two-joined-linked-lists/problem
 // 測試：go test ./practice/hackerrank/h60_find_merge_point
 

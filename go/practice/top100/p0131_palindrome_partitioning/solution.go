@@ -1,4 +1,4 @@
-// 131. 分割回文字串 Palindrome Partitioning（中等）
+// 131. Palindrome Partitioning(分割回文字串)（中等）
 // 題目：https://leetcode.com/problems/palindrome-partitioning/
 // 測試：go test ./practice/top100/p0131_palindrome_partitioning
 

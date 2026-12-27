@@ -1,0 +1,1824 @@
+=== 1
+- Sorting(排序後兩兩配對) | O(n log n) | O(1) | 會過
+排好後同色的會在一起，相鄰相同就配成一雙，一次跳兩格。
+```
+func sockMerchant(n int, ar []int) int {
+	sort.Ints(ar)
+	pairs := 0
+	for i := 0; i+1 < len(ar); i++ {
+		if ar[i] == ar[i+1] {
+			pairs++
+			i++
+		}
+	}
+	return pairs
+}
+```
+- Hash Set(用集合記「落單的襪子」) | O(n) | O(顏色數) | 會過
+遇到落單的同色襪子就配成一雙並移除，否則先放著。只走一趟就有答案。
+```
+func sockMerchant(n int, ar []int) int {
+	single := make(map[int]bool)
+	pairs := 0
+	for _, x := range ar {
+		if single[x] {
+			pairs++
+			delete(single, x)
+		} else {
+			single[x] = true
+		}
+	}
+	return pairs
+}
+```
+* Hash Map(數每種顏色有幾隻) | 數完除以 2 就是幾雙。想法最直接，「先數次數」也是最常用的招。
+=== 2
+* Simulation(記住目前高度) | 只有一個合理的解法：走一趟，從海平面下回到海平面就是走完一個山谷，已經是最快的 O(n)、O(1)。
+=== 3
+- Dynamic Programming(動態規劃) | O(n) | O(n) | 會過
+steps[i] 是跳到第 i 朵最少幾次，從前一朵或前兩朵過來。遇到更複雜的跳法時，這版比較好改。
+```
+func jumpingOnClouds(c []int) int {
+	steps := make([]int, len(c))
+	for i := 1; i < len(c); i++ {
+		steps[i] = len(c)
+		if c[i] == 1 {
+			continue
+		}
+		steps[i] = steps[i-1] + 1
+		if i >= 2 && steps[i-2]+1 < steps[i] {
+			steps[i] = steps[i-2] + 1
+		}
+	}
+	return steps[len(c)-1]
+}
+```
+* Greedy(貪婪，能跳兩格就跳兩格) | 跳遠一點永遠不吃虧，所以不用比較各種走法，也不用陣列。
+=== 4
+- Brute Force(真的數 n 個字) | O(n) | O(1) | 會超時
+用 i%len(s) 模擬無限重複。n 最大是 10¹²，走不完。
+```
+func repeatedString(s string, n int) int {
+	count := 0
+	for i := 0; i < n; i++ {
+		if s[i%len(s)] == 'a' {
+			count++
+		}
+	}
+	return count
+}
+```
+* Math(用除法算) | 完整重複幾次用除法，剩下的零頭用餘數。只要看 s 一兩遍，和 n 多大沒有關係。
+=== 5
+* Enumeration(16 個沙漏全部算) | 只有一個合理的解法：盤面固定 6×6，只有 16 個位置，全部加一遍就好。注意有負數，最大值不能從 0 開始。
+=== 6
+- Brute Force(一次轉一格，轉 d 次) | O(n·d) | O(1) | 可能超時
+照題意做：把第一個拿到最後面，重複 d 次。
+```
+func rotLeft(a []int, d int) []int {
+	for ; d > 0; d-- {
+		first := a[0]
+		copy(a, a[1:])
+		a[len(a)-1] = first
+	}
+	return a
+}
+```
+- Modular Index(算出每一格要放誰) | O(n) | O(n) | 會過
+左轉 d 格後，第 i 格是原本的第 (i+d)%n 個。學會用 % 繞回開頭。
+```
+func rotLeft(a []int, d int) []int {
+	res := make([]int, len(a))
+	for i := range res {
+		res[i] = a[(i+d)%len(a)]
+	}
+	return res
+}
+```
+* Slicing(切成兩段對調) | Go 的切片一行就能切，後段接前段，不用算索引。
+=== 7
+- Brute Force(看每個人前面有幾個號碼比他大) | O(n²) | O(1) | 會超時
+被賄賂幾次 = 有幾個號碼更大的人跑到他前面。全部看一遍。
+```
+func minimumBribes(q []int) string {
+	bribes := 0
+	for i, v := range q {
+		if v-(i+1) > 2 {
+			return "Too chaotic"
+		}
+		for _, x := range q[:i] {
+			if x > v {
+				bribes++
+			}
+		}
+	}
+	return strconv.Itoa(bribes)
+}
+```
+- Reverse Simulation(從後面還原排隊) | O(n) | O(1) | 會過
+從最後面開始，號碼 i 一定在第 i、i−1 或 i−2 格，把它搬回原位，搬幾格就是賄賂幾次。
+```
+func minimumBribes(q []int) string {
+	bribes := 0
+	for i := len(q) - 1; i >= 0; i-- {
+		pos := i
+		for pos >= 0 && pos >= i-2 && q[pos] != i+1 {
+			pos--
+		}
+		if pos < 0 || pos < i-2 {
+			return "Too chaotic"
+		}
+		bribes += i - pos
+		copy(q[pos:i], q[pos+1:i+1])
+		q[i] = i + 1
+	}
+	return strconv.Itoa(bribes)
+}
+```
+* Bounded Scan(只往前看幾格) | 每人最多賄賂兩次，所以會跑到我前面的人，最多只會到我原位的前一格，不必從頭看。
+=== 8
+- Selection Sort(每格找正確的數來換) | O(n²) | O(1) | 會超時
+第 i 格該放 i+1，去後面找到它再換過來。交換次數是對的，但「找」很慢。
+```
+func minimumSwaps(arr []int) int {
+	swaps := 0
+	for i := range arr {
+		if arr[i] == i+1 {
+			continue
+		}
+		for j := i + 1; j < len(arr); j++ {
+			if arr[j] == i+1 {
+				arr[i], arr[j] = arr[j], arr[i]
+				swaps++
+				break
+			}
+		}
+	}
+	return swaps
+}
+```
+- Cycle Decomposition(數有幾個環) | O(n) | O(n) | 會過
+順著「這裡的數該去哪」一直走會繞成環。長度 L 的環要換 L−1 次。不用真的交換，適合拿來證明答案是最少的。
+```
+func minimumSwaps(arr []int) int {
+	seen := make([]bool, len(arr))
+	swaps := 0
+	for i := range arr {
+		for j := i; !seen[j]; j = arr[j] - 1 {
+			seen[j] = true
+			if arr[j]-1 != i {
+				swaps++
+			}
+		}
+	}
+	return swaps
+}
+```
+* Cyclic Sort(直接換到正確位置) | 數字 x 該去第 x−1 格，根本不用找。每次交換至少讓一個數歸位，所以是 O(n)。
+=== 9
+- Brute Force(真的一格一格加) | O(n·m) | O(n) | 會超時
+每筆查詢都從 a 加到 b。n 最大一千萬、m 最大 20 萬，跑不完。
+```
+func arrayManipulation(n int, queries [][]int) int {
+	arr := make([]int, n+1)
+	for _, q := range queries {
+		for i := q[0]; i <= q[1]; i++ {
+			arr[i] += q[2]
+		}
+	}
+	best := 0
+	for _, x := range arr {
+		best = max(best, x)
+	}
+	return best
+}
+```
+* Difference Array(差分陣列) | 只記「從 a 開始多 k」和「b 之後少 k」兩個變化，每筆查詢 O(1)，最後累加一次就還原。
+=== 10
+- Brute Force(每個單字去雜誌裡找，找到就劃掉) | O(m·n) | O(m) | 可能超時
+和真的剪雜誌一樣，用過的要做記號，才不會重複用。
+```
+func checkMagazine(magazine, note []string) string {
+	used := make([]bool, len(magazine))
+	for _, w := range note {
+		found := false
+		for i, m := range magazine {
+			if m == w && !used[i] {
+				used[i], found = true, true
+				break
+			}
+		}
+		if !found {
+			return "No"
+		}
+	}
+	return "Yes"
+}
+```
+- Sorting + Two Pointers(兩邊排序後一起走) | O(m log m + n log n) | O(1) | 會過
+排好後，雜誌的字比較小就跳過，相同就用掉，比較大就代表找不到了。
+```
+func checkMagazine(magazine, note []string) string {
+	sort.Strings(magazine)
+	sort.Strings(note)
+	i := 0
+	for _, w := range note {
+		for i < len(magazine) && magazine[i] < w {
+			i++
+		}
+		if i == len(magazine) || magazine[i] != w {
+			return "No"
+		}
+		i++
+	}
+	return "Yes"
+}
+```
+* Hash Map(用 map 數次數) | 先數雜誌每個字有幾個，用一個扣一個，每次查都很快。
+=== 11
+- Brute Force(兩層迴圈比每個字母) | O(\|s1\|·\|s2\|) | O(1) | 會超時
+只要有一個字母相同，就有共同子字串。兩個字串各 10 萬字，全部比太慢。
+```
+func twoStrings(s1, s2 string) string {
+	for i := range s1 {
+		for j := range s2 {
+			if s1[i] == s2[j] {
+				return "YES"
+			}
+		}
+	}
+	return "NO"
+}
+```
+- Letter Set(記住 s1 有哪些字母) | O(\|s1\|+\|s2\|) | O(1) | 會過
+只有 26 個字母，用一個 bool 陣列記起來，再走一次 s2。面試寫這個，最能看出你懂。
+```
+func twoStrings(s1, s2 string) string {
+	var has [26]bool
+	for _, c := range s1 {
+		has[c-'a'] = true
+	}
+	for _, c := range s2 {
+		if has[c-'a'] {
+			return "YES"
+		}
+	}
+	return "NO"
+}
+```
+* Standard Library(標準函式庫 strings.ContainsAny) | 做的事和上一版一樣，Go 已經幫你寫好了，一行就完成。
+=== 12
+- Sorted Key(子字串排序後當 key) | O(n³ log n) | O(n³) | 會過，但慢
+排序後相同就是變位詞。同樣的 key 已經出現過 k 次，就能多配 k 對。
+```
+func sherlockAndAnagrams(s string) int {
+	count := make(map[string]int)
+	pairs := 0
+	for i := range s {
+		for j := i + 1; j <= len(s); j++ {
+			b := []byte(s[i:j])
+			sort.Slice(b, func(x, y int) bool { return b[x] < b[y] })
+			pairs += count[string(b)]
+			count[string(b)]++
+		}
+	}
+	return pairs
+}
+```
+* Counting Key(26 格計數當 key) | 子字串多一個字，只要加一格，不用重新排序。Go 的陣列可以直接當 map 的 key。
+=== 13
+- Brute Force(三層迴圈) | O(n³) | O(1) | 會超時
+試每一組 i < j < k，檢查是不是等比。
+```
+func countTriplets(arr []int, r int) int {
+	ans := 0
+	for i := range arr {
+		for j := i + 1; j < len(arr); j++ {
+			if arr[j] != arr[i]*r {
+				continue
+			}
+			for k := j + 1; k < len(arr); k++ {
+				if arr[k] == arr[j]*r {
+					ans++
+				}
+			}
+		}
+	}
+	return ans
+}
+```
+- Two Hash Maps(固定中間那個) | O(n) | O(n) | 會過
+中間是 x，那就要左邊有幾個 x/r、右邊有幾個 x·r，相乘就是組數。想法清楚，容易說明。
+```
+func countTriplets(arr []int, r int) int {
+	left, right := make(map[int]int), make(map[int]int)
+	for _, x := range arr {
+		right[x]++
+	}
+	ans := 0
+	for _, x := range arr {
+		right[x]--
+		if x%r == 0 {
+			ans += left[x/r] * right[x*r]
+		}
+		left[x]++
+	}
+	return ans
+}
+```
+* One-pass Counting(邊走邊記「單個」和「成對」) | 走到 x 時，直接問前面有幾對以 x/r 結尾。只走一趟，而且可以推廣到四個、五個。
+=== 14
+- Linear Scan(查詢時掃過所有次數) | O(q²) | O(q) | 會超時
+只記每個數出現幾次，問「有沒有剛好 v 次」時全部看一遍。
+```
+func freqQuery(queries [][]int) []int {
+	cnt := make(map[int]int)
+	res := []int{}
+	for _, q := range queries {
+		v := q[1]
+		switch q[0] {
+		case 1:
+			cnt[v]++
+		case 2:
+			if cnt[v] > 0 {
+				cnt[v]--
+			}
+		default:
+			found := 0
+			for _, c := range cnt {
+				if c == v {
+					found = 1
+					break
+				}
+			}
+			res = append(res, found)
+		}
+	}
+	return res
+}
+```
+* Two Hash Maps(多一個 map 記「次數的次數」) | 問的是次數，就直接用次數當 key。每次增減同步更新兩個 map，查詢就是 O(1)。
+=== 15
+* Bubble Sort(照題目做泡沫排序) | 題目就是要你做泡沫排序並數交換次數，照寫即可。
+- Bubble Sort with Early Exit(沒有交換就提早停) | 最差 O(n²)，已排好時 O(n) | O(1) | 會過
+某一輪完全沒交換，就代表排好了。而且每一輪最大的會到最後，範圍可以一直縮小。
+```
+func countSwaps(a []int) int {
+	swaps := 0
+	for end := len(a) - 1; end > 0; end-- {
+		swapped := false
+		for j := 0; j < end; j++ {
+			if a[j] > a[j+1] {
+				a[j], a[j+1] = a[j+1], a[j]
+				swaps++
+				swapped = true
+			}
+		}
+		if !swapped {
+			break
+		}
+	}
+	return swaps
+}
+```
+=== 16
+- Selection Sort(每次找最便宜的買) | O(n²) | O(1) | 可能超時
+每次把剩下最便宜的換到前面，買得起就買。這其實就是選擇排序，做到錢用完為止。
+```
+func maximumToys(prices []int, k int) int {
+	for i := range prices {
+		cheapest := i
+		for j := i + 1; j < len(prices); j++ {
+			if prices[j] < prices[cheapest] {
+				cheapest = j
+			}
+		}
+		prices[i], prices[cheapest] = prices[cheapest], prices[i]
+		if prices[i] > k {
+			return i
+		}
+		k -= prices[i]
+	}
+	return len(prices)
+}
+```
+* Sorting + Greedy(先排序再從便宜的買) | 反正都要照便宜的順序買，一次排好就不用每次重找。
+=== 17
+* Comparator(先比分數，再比名字) | 只有一個合理的解法：比較規則是題目給定的，重點是學會「第一個條件相同才看第二個」的寫法。
+=== 18
+- Sorting per Window(每天都把前 d 天排序) | O(n·d log d) | O(d) | 會超時
+照題意直接算中位數。用「兩倍中位數」比較，就不用處理小數。
+```
+func activityNotifications(expenditure []int, d int) int {
+	notices := 0
+	for i := d; i < len(expenditure); i++ {
+		window := append([]int{}, expenditure[i-d:i]...)
+		sort.Ints(window)
+		if expenditure[i] >= window[(d-1)/2]+window[d/2] {
+			notices++
+		}
+	}
+	return notices
+}
+```
+- Sorted Window(一直維持排好的視窗) | O(n·d) | O(d) | 可能超時
+每天只有一個數離開、一個數進來，用二分找到位置再刪除和插入，不用整個重排。
+```
+func activityNotifications(expenditure []int, d int) int {
+	window := append([]int{}, expenditure[:d]...)
+	sort.Ints(window)
+	notices := 0
+	for i := d; i < len(expenditure); i++ {
+		x := expenditure[i]
+		if x >= window[(d-1)/2]+window[d/2] {
+			notices++
+		}
+		out := sort.SearchInts(window, expenditure[i-d])
+		window = append(window[:out], window[out+1:]...)
+		in := sort.SearchInts(window, x)
+		window = append(window, 0)
+		copy(window[in+1:], window[in:])
+		window[in] = x
+	}
+	return notices
+}
+```
+* Counting Sort(計數) | 金額最大只有 200，用 201 格記每種金額有幾筆，找中位數最多看 201 格，和 d 多大無關。
+=== 19
+- Brute Force(每一對都比) | O(n²) | O(1) | 會超時
+前面比後面大就是一個逆序對，全部比一遍。
+```
+func countInversions(arr []int) int {
+	inv := 0
+	for i := range arr {
+		for j := i + 1; j < len(arr); j++ {
+			if arr[i] > arr[j] {
+				inv++
+			}
+		}
+	}
+	return inv
+}
+```
+* Merge Sort(合併排序時順便數) | 合併時，右邊的先放下去，就代表左邊剩下的全部比它大，可以一次加很多個。
+- Fenwick Tree(樹狀陣列) | O(n log n) | O(n) | 會過
+由左到右走，每次問「前面有幾個比我大」。先把數字換成排名，再用樹狀陣列快速加總。適合想多學一種工具時看。
+```
+func countInversions(arr []int) int {
+	sorted := append([]int{}, arr...)
+	sort.Ints(sorted)
+	tree := make([]int, len(arr)+1)
+	inv := 0
+	for i, x := range arr {
+		rank := sort.SearchInts(sorted, x+1)
+		notBigger := 0
+		for r := rank; r > 0; r -= r & -r {
+			notBigger += tree[r]
+		}
+		inv += i - notBigger
+		for r := rank; r < len(tree); r += r & -r {
+			tree[r]++
+		}
+	}
+	return inv
+}
+```
+=== 20
+- Sorting + Two Pointers(排序後兩邊一起走) | O(n log n) | O(n) | 會過
+兩邊都排好，字母相同就一起留下，不同就刪掉比較小的那個。
+```
+func makeAnagram(a, b string) int {
+	x, y := []byte(a), []byte(b)
+	sort.Slice(x, func(i, j int) bool { return x[i] < x[j] })
+	sort.Slice(y, func(i, j int) bool { return y[i] < y[j] })
+	i, j, same := 0, 0, 0
+	for i < len(x) && j < len(y) {
+		switch {
+		case x[i] == y[j]:
+			same++
+			i++
+			j++
+		case x[i] < y[j]:
+			i++
+		default:
+			j++
+		}
+	}
+	return len(a) + len(b) - 2*same
+}
+```
+* Letter Count(數每個字母差幾個) | 順序不重要，只看數量。每個字母差幾個，就要刪幾個。
+=== 21
+- Build Result(真的把結果拼出來) | O(n) | O(n) | 會過
+和結果的最後一個字不同才接上去，刪掉幾個 = 原長度 − 結果長度。
+```
+func alternatingCharacters(s string) int {
+	kept := []byte{}
+	for i := 0; i < len(s); i++ {
+		if len(kept) == 0 || kept[len(kept)-1] != s[i] {
+			kept = append(kept, s[i])
+		}
+	}
+	return len(s) - len(kept)
+}
+```
+* Adjacent Comparison(數有幾個和前一個相同) | 題目只問刪幾個，不用真的拼出來。和前一個相同就一定要刪。
+=== 22
+- Try Each Removal(試著刪掉每種字母一個) | O(n + 26²) | O(1) | 會過
+先看不刪行不行，再試著把每種字母減一個，看其他的次數是不是都一樣。不用分情況討論，不容易漏。
+```
+func isValid(s string) string {
+	var cnt [26]int
+	for _, c := range s {
+		cnt[c-'a']++
+	}
+	allSame := func() bool {
+		want := 0
+		for _, x := range cnt {
+			if x == 0 {
+				continue
+			}
+			if want == 0 {
+				want = x
+			}
+			if x != want {
+				return false
+			}
+		}
+		return true
+	}
+	if allSame() {
+		return "YES"
+	}
+	for i := range cnt {
+		if cnt[i] == 0 {
+			continue
+		}
+		cnt[i]--
+		if allSame() {
+			return "YES"
+		}
+		cnt[i]++
+	}
+	return "NO"
+}
+```
+* Frequency Analysis(看次數有幾種) | 直接分析：只有一種就可以；有兩種時，要嘛某個字母只出現一次，要嘛最大的剛好多一。面試時上一版更好說明。
+=== 23
+- Brute Force(每一段都檢查) | O(n³) | O(1) | 會超時
+列出所有子字串，除了正中間，其他字母都要一樣。
+```
+func substrCount(n int, s string) int {
+	special := func(t string) bool {
+		for i := range t {
+			if i != len(t)/2 && t[i] != t[0] {
+				return false
+			}
+		}
+		return len(t)%2 == 1 || t[len(t)/2] == t[0]
+	}
+	ans := 0
+	for i := 0; i < n; i++ {
+		for j := i + 1; j <= n; j++ {
+			if special(s[i:j]) {
+				ans++
+			}
+		}
+	}
+	return ans
+}
+```
+- Expand Around Center(從中心往外擴) | 最差 O(n²) | O(1) | 可能超時
+和找回文一樣從中心往外走，但兩邊的字母都要和第一個向外的字母相同。
+```
+func substrCount(n int, s string) int {
+	expand := func(l, r int) int {
+		count := 0
+		for start := l; l >= 0 && r < n && s[l] == s[r] && s[l] == s[start]; l, r = l-1, r+1 {
+			count++
+		}
+		return count
+	}
+	ans := n
+	for i := 0; i < n; i++ {
+		ans += expand(i-1, i+1)
+		if i+1 < n {
+			ans += expand(i, i+1)
+		}
+	}
+	return ans
+}
+```
+* Run-length Encoding(把連續相同的字母壓成一段) | 一段 k 個相同字母有 k(k+1)/2 個子字串，用公式算就不用一個一個數。
+=== 24
+- Plain Recursion(單純遞迴) | O(2^(n+m)) | O(n+m) | 會超時
+頭相同就一起拿；不同就試著丟掉其中一邊的頭。
+```
+func commonChild(s1, s2 string) int {
+	if s1 == "" || s2 == "" {
+		return 0
+	}
+	if s1[0] == s2[0] {
+		return 1 + commonChild(s1[1:], s2[1:])
+	}
+	return max(commonChild(s1[1:], s2), commonChild(s1, s2[1:]))
+}
+```
+- 2D DP(二維表格) | O(n·m) | O(n·m) | 會過，但記憶體用很多
+每個 (i, j) 只算一次。字串長 5000 時，表格有 2500 萬格。
+```
+func commonChild(s1, s2 string) int {
+	dp := make([][]int, len(s1)+1)
+	for i := range dp {
+		dp[i] = make([]int, len(s2)+1)
+	}
+	for i := 1; i <= len(s1); i++ {
+		for j := 1; j <= len(s2); j++ {
+			if s1[i-1] == s2[j-1] {
+				dp[i][j] = dp[i-1][j-1] + 1
+			} else {
+				dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+			}
+		}
+	}
+	return dp[len(s1)][len(s2)]
+}
+```
+* Rolling Rows(只留兩列) | 每一列只用到上一列，兩列輪流用就好，記憶體從 2500 萬格變成一萬格。
+=== 25
+- Brute Force(每一對都比) | O(n²) | O(1) | 會超時
+算出每兩個數的差，取最小。
+```
+func minimumAbsoluteDifference(arr []int) int {
+	best := math.MaxInt
+	for i := range arr {
+		for j := i + 1; j < len(arr); j++ {
+			diff := arr[i] - arr[j]
+			if diff < 0 {
+				diff = -diff
+			}
+			best = min(best, diff)
+		}
+	}
+	return best
+}
+```
+* Sorting(排序後只比相鄰) | 排好之後，差最小的兩個一定是鄰居，不用比其他的。
+=== 26
+- Selection(每次找最重要的一場來輸) | O(n·k) | O(1) | 會過（n 最大只有 100）
+先假設重要的比賽全部要贏，再挑 k 次運氣最大的改成輸。
+```
+func luckBalance(k int, contests [][]int) int {
+	total := 0
+	for _, c := range contests {
+		if c[1] == 0 {
+			total += c[0]
+		} else {
+			total -= c[0]
+		}
+	}
+	used := make([]bool, len(contests))
+	for ; k > 0; k-- {
+		pick := -1
+		for i, c := range contests {
+			if c[1] == 1 && !used[i] && (pick == -1 || c[0] > contests[pick][0]) {
+				pick = i
+			}
+		}
+		if pick == -1 {
+			break
+		}
+		used[pick] = true
+		total += 2 * contests[pick][0]
+	}
+	return total
+}
+```
+* Sorting + Greedy(重要的比賽由大到小排) | 一次排好，前 k 個輸掉、其他贏，不用每次重新找最大的。
+=== 27
+* Sorting + Greedy(貴的先買) | 只有一個合理的解法：越晚買倍數越高，所以貴的要排前面。排序後第 i 朵的倍數就是 i/k+1。
+=== 28
+* Sorting + Sliding Window(排序後看連續 k 個) | 只有一個合理的解法：要讓最大和最小靠近，選的一定是排序後相鄰的 k 個。試所有組合是指數級，跑不動。
+=== 29
+- Greedy Scan(一個字一個字選最小的) | O(n²) | O(1) | 會過，但慢
+從反轉後的字串，每次在「再不選就不夠了」之前，挑最小的字母（一樣小就選最前面）。
+```
+func reverseShuffleMerge(s string) string {
+	var need [26]int
+	rev := make([]byte, 0, len(s))
+	for i := len(s) - 1; i >= 0; i-- {
+		rev = append(rev, s[i])
+		need[s[i]-'a']++
+	}
+	for i := range need {
+		need[i] /= 2
+	}
+	var left [26]int
+	for _, c := range rev {
+		left[c-'a']++
+	}
+	res := []byte{}
+	pos := 0
+	for len(res) < len(s)/2 {
+		remain := left
+		best := -1
+		for i := pos; i < len(rev); i++ {
+			c := rev[i] - 'a'
+			if need[c] > 0 && (best == -1 || rev[i] < rev[best]) {
+				best = i
+			}
+			if remain[c] == need[c] && need[c] > 0 {
+				break
+			}
+			remain[c]--
+		}
+		for ; pos <= best; pos++ {
+			left[rev[pos]-'a']--
+		}
+		res = append(res, rev[best])
+		need[rev[best]-'a']--
+	}
+	return string(res)
+}
+```
+* Monotonic Stack(單調堆疊) | 先放進去再說，之後來了更小的、而且前面的字後面還有得補，就把它彈出來。每個字進出一次，O(n)。
+=== 30
+- Brute Force(每一對都試) | O(n²) | O(1) | 會超時
+兩層迴圈，找到加起來剛好的就回傳。編號從 1 開始。
+```
+func whatFlavors(cost []int, money int) (int, int) {
+	for i := range cost {
+		for j := i + 1; j < len(cost); j++ {
+			if cost[i]+cost[j] == money {
+				return i + 1, j + 1
+			}
+		}
+	}
+	return 0, 0
+}
+```
+- Sorting + Two Pointers(排序＋雙指標) | O(n log n) | O(n) | 會過
+排的是編號，才不會弄丟原本的位置。太便宜移左邊，太貴移右邊。
+```
+func whatFlavors(cost []int, money int) (int, int) {
+	idx := make([]int, len(cost))
+	for i := range idx {
+		idx[i] = i
+	}
+	sort.Slice(idx, func(a, b int) bool { return cost[idx[a]] < cost[idx[b]] })
+	l, r := 0, len(idx)-1
+	for l < r {
+		sum := cost[idx[l]] + cost[idx[r]]
+		if sum == money {
+			a, b := idx[l]+1, idx[r]+1
+			if a > b {
+				a, b = b, a
+			}
+			return a, b
+		}
+		if sum < money {
+			l++
+		} else {
+			r--
+		}
+	}
+	return 0, 0
+}
+```
+* Hash Map(雜湊表) | 就是「兩數之和」：走到每個口味時，問前面有沒有剛好補足的那個。
+=== 31
+* BFS Depth + Inorder(先算好每個節點的深度) | 深度不會變，算一次就好，每次查詢只要檢查深度能不能被 k 整除。
+- Single DFS(走訪時順便交換) | O(n·t) | O(n) | 會過
+走訪時把深度一路帶下去，遇到該換的就先對調再往下走。少一個 BFS，程式比較短。
+```
+func swapNodes(indexes [][]int, queries []int) [][]int {
+	result := [][]int{}
+	for _, k := range queries {
+		order := []int{}
+		var walk func(u, depth int)
+		walk = func(u, depth int) {
+			if u == -1 {
+				return
+			}
+			child := indexes[u-1]
+			if depth%k == 0 {
+				child[0], child[1] = child[1], child[0]
+			}
+			walk(child[0], depth+1)
+			order = append(order, u)
+			walk(child[1], depth+1)
+		}
+		walk(1, 1)
+		result = append(result, order)
+	}
+	return result
+}
+```
+=== 32
+- Brute Force(每一對都比) | O(n²) | O(1) | 會超時
+兩個數的差是 k 或 −k 就算一對。
+```
+func pairs(k int, arr []int) int {
+	cnt := 0
+	for i := range arr {
+		for j := i + 1; j < len(arr); j++ {
+			if d := arr[i] - arr[j]; d == k || d == -k {
+				cnt++
+			}
+		}
+	}
+	return cnt
+}
+```
+- Sorting + Two Pointers(排序＋雙指標) | O(n log n) | O(1) | 會過
+排好後，差太小就移右邊，差太大就移左邊。不用額外的 map。
+```
+func pairs(k int, arr []int) int {
+	sort.Ints(arr)
+	cnt, l := 0, 0
+	for _, x := range arr {
+		for x-arr[l] > k {
+			l++
+		}
+		if x-arr[l] == k {
+			cnt++
+		}
+	}
+	return cnt
+}
+```
+* Hash Set(集合) | 數字都不重複，所以對每個 x 問「x+k 在不在」就好，不用排序。
+=== 33
+- Brute Force(三層迴圈) | O(a·b·c) | O(n) | 會超時
+先去掉重複，再對每個 q，試所有 p 和 r。
+```
+func triplets(a, b, c []int) int {
+	seen := make(map[[3]int]bool)
+	for _, p := range a {
+		for _, q := range b {
+			if p > q {
+				continue
+			}
+			for _, r := range c {
+				if r <= q {
+					seen[[3]int{p, q, r}] = true
+				}
+			}
+		}
+	}
+	return len(seen)
+}
+```
+- Binary Search(對每個 q 做二分) | O(n log n) | O(n) | 會過
+p 和 r 互不影響：a 裡小於等於 q 的個數 × c 裡小於等於 q 的個數。個數用二分找。
+```
+func distinct(v []int) []int {
+	sort.Ints(v)
+	res := []int{}
+	for i, x := range v {
+		if i == 0 || x != v[i-1] {
+			res = append(res, x)
+		}
+	}
+	return res
+}
+
+func triplets(a, b, c []int) int {
+	a, c = distinct(a), distinct(c)
+	ans := 0
+	for _, q := range distinct(b) {
+		ans += sort.SearchInts(a, q+1) * sort.SearchInts(c, q+1)
+	}
+	return ans
+}
+```
+* Two Pointers(三個指標一起往前) | q 越來越大，個數只會增加，所以指標不用回頭，連二分都省了。
+=== 34
+- Simulation(一天一天過) | O(天數·n) | O(1) | 會超時
+每過一天，看哪些機器剛好做完一個。天數可能非常大。
+```
+func minTime(machines []int, goal int) int {
+	made := 0
+	for day := 1; ; day++ {
+		for _, m := range machines {
+			if day%m == 0 {
+				made++
+			}
+		}
+		if made >= goal {
+			return day
+		}
+	}
+}
+```
+* Binary Search on Answer(對「天數」做二分) | 天數越多做得越多，所以可以猜一個天數，算夠不夠，再砍一半。看到「最少幾天」就想到這招。
+=== 35
+- Brute Force(列出所有子陣列) | O(n²) | O(1) | 會超時
+固定起點往右累加，每次取餘數。
+```
+func maximumSum(a []int, m int) int {
+	best := 0
+	for i := range a {
+		sum := 0
+		for _, x := range a[i:] {
+			sum = (sum + x%m) % m
+			best = max(best, sum)
+		}
+	}
+	return best
+}
+```
+* Prefix Sum + Sorting(前綴和排序，只看相鄰) | 取餘數後，最好的是找一個「前面、而且剛好比我大一點」的前綴和。排序後那個就在隔壁。
+=== 36
+- Simulation(一天一天模擬) | O(天數) | O(1) | 可能超時
+每天生產，買得起就全部買機器或工人，並且讓兩邊一樣多。存錢存很久時會跑很多天。
+```
+func minimumPasses(m, w, p, n int) int {
+	best, candy := math.MaxInt, 0
+	for day := 0; day < best; day++ {
+		prod := n
+		if m < (n+w-1)/w {
+			prod = m * w
+		}
+		best = min(best, day+(n-candy+prod-1)/prod)
+		candy += prod
+		if candy >= n {
+			break
+		}
+		buy := candy / p
+		candy %= p
+		for buy > 0 {
+			if m > w {
+				m, w = w, m
+			}
+			add := min(buy, w-m)
+			if add == 0 {
+				add = (buy + 1) / 2
+			}
+			m += add
+			buy -= add
+		}
+	}
+	return best
+}
+```
+* Greedy Simulation with Skips(模擬＋跳過存錢的日子) | 存錢的那幾天什麼都不會變，用除法一次跳過去，就不怕單價很高的測資。
+=== 37
+- Plain Recursion(單純遞迴) | O(2ⁿ) | O(n) | 會超時
+拿這個就跳過下一個，不拿就看下一個。空的算 0，所以全是負數時會回傳 0，這裡另外處理。
+```
+func maxSubsetSum(arr []int) int {
+	var best func(i int) int
+	best = func(i int) int {
+		if i >= len(arr) {
+			return 0
+		}
+		return max(arr[i]+best(i+2), best(i+1))
+	}
+	if ans := best(0); ans > 0 {
+		return ans
+	}
+	top := arr[0]
+	for _, x := range arr {
+		top = max(top, x)
+	}
+	return top
+}
+```
+- DP Array(用陣列記) | O(n) | O(n) | 會過
+dp[i] 是前 i+1 個數的最好結果：不拿、只拿自己、或接在 dp[i−2] 後面。
+```
+func maxSubsetSum(arr []int) int {
+	dp := make([]int, len(arr))
+	for i, x := range arr {
+		dp[i] = x
+		if i >= 1 {
+			dp[i] = max(dp[i], dp[i-1])
+		}
+		if i >= 2 {
+			dp[i] = max(dp[i], dp[i-2]+x)
+		}
+	}
+	return dp[len(arr)-1]
+}
+```
+* Rolling Variables(只留最後兩個數) | 和「打家劫舍」一樣，只用到前兩格，空間降到 O(1)。
+=== 38
+- Memoization(遞迴＋記住答案) | O(n·m) | O(n·m) | 會過
+大寫只能配對；小寫可以轉大寫來配對，也可以刪掉。同樣的 (i, j) 只算一次。
+```
+func abbreviation(a, b string) string {
+	memo := make(map[[2]int]bool)
+	var ok func(i, j int) bool
+	ok = func(i, j int) bool {
+		if i == len(a) {
+			return j == len(b)
+		}
+		key := [2]int{i, j}
+		if v, done := memo[key]; done {
+			return v
+		}
+		lower := a[i] >= 'a'
+		res := lower && ok(i+1, j)
+		if !res && j < len(b) && strings.ToUpper(a[i:i+1]) == b[j:j+1] {
+			res = ok(i+1, j+1)
+		}
+		memo[key] = res
+		return res
+	}
+	if ok(0, 0) {
+		return "YES"
+	}
+	return "NO"
+}
+```
+* 2D DP(二維表格) | 同樣的規則改成填表，不用 map 也不會遞迴太深，快很多。
+- 1D DP(壓成一列) | O(n·m) | O(m) | 會過
+每一列只用到上一列。j 從大到小，才會讀到上一列的值。
+```
+func abbreviation(a, b string) string {
+	dp := make([]bool, len(b)+1)
+	dp[0] = true
+	for i := 0; i < len(a); i++ {
+		lower := a[i] >= 'a'
+		upper := strings.ToUpper(a[i : i+1])
+		for j := len(b); j >= 0; j-- {
+			dp[j] = (lower && dp[j]) || (j > 0 && dp[j-1] && upper == b[j-1:j])
+		}
+	}
+	if dp[len(b)] {
+		return "YES"
+	}
+	return "NO"
+}
+```
+=== 39
+- Repeated Relaxation(不對就補，補到都對為止) | O(n²) | O(n) | 可能超時
+大家先一顆。只要分數比鄰居高卻沒比較多，就補一顆以上，一直重複到沒有人要補。
+```
+func candies(n int, arr []int) int {
+	c := make([]int, n)
+	for i := range c {
+		c[i] = 1
+	}
+	for changed := true; changed; {
+		changed = false
+		for i := range arr {
+			for _, j := range []int{i - 1, i + 1} {
+				if j >= 0 && j < n && arr[i] > arr[j] && c[i] <= c[j] {
+					c[i] = c[j] + 1
+					changed = true
+				}
+			}
+		}
+	}
+	sum := 0
+	for _, x := range c {
+		sum += x
+	}
+	return sum
+}
+```
+* Two Passes(左右各走一趟) | 左邊的規則和右邊的規則分開處理，各走一趟，取比較大的那個就同時滿足。
+- Slope Counting(數上坡和下坡) | O(n) | O(1) | 會過
+上坡越來越多；下坡每多一個人，前面整段都要多一顆。最高點要讓比較長的那邊決定。不用陣列，但比較難想。
+```
+func candies(n int, arr []int) int {
+	sum, up, down, peak := 1, 1, 0, 1
+	for i := 1; i < n; i++ {
+		switch {
+		case arr[i] > arr[i-1]:
+			up++
+			peak, down = up, 0
+			sum += up
+		case arr[i] == arr[i-1]:
+			up, down, peak = 1, 0, 1
+			sum++
+		default:
+			up = 1
+			down++
+			sum += down
+			if down >= peak {
+				sum++
+			}
+		}
+	}
+	return sum
+}
+```
+=== 40
+* Digit DP(數位 DP＋逐位決定) | 只有一個合理的解法：編號最大到 10¹⁶，不可能列出來排序，只能先算「有幾個」，再一位一位決定。這題很難，可以先跳過。
+=== 41
+- String Replacement(一直消掉成對的括號) | O(n²) | O(n) | 可能超時
+只要還有 ()、[]、{} 就刪掉，最後變空字串就是平衡。
+```
+func isBalanced(s string) string {
+	r := strings.NewReplacer("()", "", "[]", "", "{}", "")
+	for {
+		next := r.Replace(s)
+		if next == s {
+			break
+		}
+		s = next
+	}
+	if s == "" {
+		return "YES"
+	}
+	return "NO"
+}
+```
+* Stack(堆疊) | 最後打開的要最先關，走一趟就好，不用重掃。
+=== 42
+- Slice Queue(一個切片就當佇列) | 每個操作 O(1) | O(n) | 會過
+Go 的切片往後切就能丟掉最前面的，工作上會這樣寫。但題目想練的是「兩個堆疊」。
+```
+type myQueue struct{ items []int }
+
+func (q *myQueue) enqueue(x int) { q.items = append(q.items, x) }
+
+func (q *myQueue) peek() int { return q.items[0] }
+
+func (q *myQueue) dequeue() int {
+	x := q.items[0]
+	q.items = q.items[1:]
+	return x
+}
+```
+* Two Stacks(兩個堆疊) | 一個收、一個出。出的空了才整批倒過去，順序就反過來了。每個元素只搬一次，平均還是 O(1)。
+=== 43
+- Brute Force(每棟樓往兩邊擴) | O(n²) | O(1) | 可能超時
+以這棟樓當高度，往左右走到比它矮為止。
+```
+func largestRectangle(h []int) int {
+	best := 0
+	for i, x := range h {
+		l, r := i, i
+		for l > 0 && h[l-1] >= x {
+			l--
+		}
+		for r+1 < len(h) && h[r+1] >= x {
+			r++
+		}
+		best = max(best, x*(r-l+1))
+	}
+	return best
+}
+```
+* Monotonic Stack(單調堆疊) | 樓被彈出時，左右邊界同時確定，一趟就好。和 Hot 100 的「柱狀圖中最大的矩形」是同一題。
+=== 44
+- Brute Force(每種視窗大小都試) | O(n²) | O(n) | 會超時
+視窗長度加一，最小值只要多看一個數，所以可以從上一次的結果更新。
+```
+func riddle(arr []int) []int {
+	n := len(arr)
+	mins := append([]int{}, arr...)
+	ans := []int{}
+	for w := 1; w <= n; w++ {
+		best := 0
+		for i := 0; i+w <= n; i++ {
+			mins[i] = min(mins[i], arr[i+w-1])
+			best = max(best, mins[i])
+		}
+		ans = append(ans, best)
+	}
+	return ans
+}
+```
+* Monotonic Stack(單調堆疊找每個數的管轄範圍) | 反過來想：每個數最多能當多長視窗的最小值？算出來填進答案，再由長到短補上。
+=== 45
+* BFS(BFS，一次滑到底) | 只有一個合理的解法：問「最少幾步」就用 BFS。重點是一步可以滑很多格，所以同方向的格子步數都一樣。
+=== 46
+- Simulation(一天一天模擬) | O(n·天數) | O(n) | 會超時
+每天找出農藥比左邊多的植物，一起拿掉，直到沒有植物死掉。
+```
+func poisonousPlants(p []int) int {
+	for days := 0; ; days++ {
+		alive := []int{p[0]}
+		for i := 1; i < len(p); i++ {
+			if p[i] <= p[i-1] {
+				alive = append(alive, p[i])
+			}
+		}
+		if len(alive) == len(p) {
+			return days
+		}
+		p = alive
+	}
+}
+```
+* Monotonic Stack(單調堆疊記死亡日) | 每株植物都是被左邊某一株「農藥更少的」害死的，要等中間的先死光。用堆疊直接算出第幾天，不用模擬。
+=== 47
+- DFS(DFS 數有幾群城市) | O(n+m) | O(n+m) | 會過
+每一群城市蓋一間圖書館，其他用道路連。用 DFS 走一次，就知道有幾群。圖的題目先會這個。
+```
+func roadsAndLibraries(n, cLib, cRoad int, cities [][]int) int {
+	if cLib <= cRoad {
+		return n * cLib
+	}
+	adj := make([][]int, n+1)
+	for _, e := range cities {
+		adj[e[0]] = append(adj[e[0]], e[1])
+		adj[e[1]] = append(adj[e[1]], e[0])
+	}
+	seen := make([]bool, n+1)
+	var visit func(u int)
+	visit = func(u int) {
+		seen[u] = true
+		for _, v := range adj[u] {
+			if !seen[v] {
+				visit(v)
+			}
+		}
+	}
+	groups := 0
+	for u := 1; u <= n; u++ {
+		if !seen[u] {
+			groups++
+			visit(u)
+		}
+	}
+	return groups*cLib + (n-groups)*cRoad
+}
+```
+* Union-Find(併查集) | 不用建整張圖，讀一條路就合併一次，成功合併就少一群。兩種都對，選你熟的。
+=== 48
+- Repeated BFS(從每個同色節點各做一次 BFS) | O(k·(n+m)) | O(n+m) | 可能超時
+k 是同色節點數。每個都往外找最近的同色夥伴，取最短的。
+```
+func findShortest(graphNodes int, graphFrom, graphTo, ids []int, val int) int {
+	adj := make([][]int, graphNodes+1)
+	for i, u := range graphFrom {
+		v := graphTo[i]
+		adj[u] = append(adj[u], v)
+		adj[v] = append(adj[v], u)
+	}
+	nearest := func(start int) int {
+		dist := map[int]int{start: 0}
+		for q := []int{start}; len(q) > 0; q = q[1:] {
+			u := q[0]
+			if u != start && ids[u-1] == val {
+				return dist[u]
+			}
+			for _, v := range adj[u] {
+				if _, seen := dist[v]; !seen {
+					dist[v] = dist[u] + 1
+					q = append(q, v)
+				}
+			}
+		}
+		return -1
+	}
+	best := -1
+	for u := 1; u <= graphNodes; u++ {
+		if ids[u-1] != val {
+			continue
+		}
+		if d := nearest(u); d != -1 && (best == -1 || d < best) {
+			best = d
+		}
+	}
+	return best
+}
+```
+* Multi-source BFS(所有同色節點一起出發) | 只做一次 BFS，並記住每個節點是誰先走到的。兩個不同來源碰頭，就是一條候選路線。
+=== 49
+* BFS(廣度優先搜尋) | 只有一個合理的解法：每條邊一樣長，第一次走到就是最短。DFS 可能先走到繞遠的路，答案會錯。
+=== 50
+* DFS(DFS 把走過的清成 0) | 程式最短。網格很小，不用擔心遞迴太深。
+- BFS(用佇列擴散) | O(n·m) | O(n·m) | 會過
+想法一樣，改用佇列。注意放進佇列時就要清成 0，不然同一格會被算兩次。
+```
+func maxRegion(grid [][]int) int {
+	best := 0
+	for r := range grid {
+		for c := range grid[r] {
+			if grid[r][c] == 0 {
+				continue
+			}
+			grid[r][c] = 0
+			size := 0
+			for q := [][2]int{{r, c}}; len(q) > 0; q = q[1:] {
+				size++
+				for x := q[0][0] - 1; x <= q[0][0]+1; x++ {
+					for y := q[0][1] - 1; y <= q[0][1]+1; y++ {
+						if x >= 0 && x < len(grid) && y >= 0 && y < len(grid[0]) && grid[x][y] == 1 {
+							grid[x][y] = 0
+							q = append(q, [2]int{x, y})
+						}
+					}
+				}
+			}
+			best = max(best, size)
+		}
+	}
+	return best
+}
+```
+=== 51
+* Reverse Kruskal + Union-Find(由大到小加入道路：併查集) | 反過來想：先保留最貴的路，只有會讓兩台機器連在一起時才拆掉。
+- Tree DFS(樹上 DFS) | O(n) | O(n) | 會過
+每個子樹往上回報「連到機器的那條路上，最便宜的一段」。兩個子樹都有機器，就拆掉比較便宜的。不用排序，但比較難想。
+```
+func minTime(roads [][]int, machines []int) int {
+	n := len(roads) + 1
+	adj := make([][][2]int, n)
+	for _, r := range roads {
+		adj[r[0]] = append(adj[r[0]], [2]int{r[1], r[2]})
+		adj[r[1]] = append(adj[r[1]], [2]int{r[0], r[2]})
+	}
+	const none, inf = 0, 1 << 60
+	hasMachine := make([]bool, n)
+	for _, m := range machines {
+		hasMachine[m] = true
+	}
+	total := 0
+	var dfs func(u, parent int) int
+	dfs = func(u, parent int) int {
+		keep := none
+		if hasMachine[u] {
+			keep = inf
+		}
+		for _, e := range adj[u] {
+			if e[0] == parent {
+				continue
+			}
+			cost := min(dfs(e[0], u), e[1])
+			total += min(keep, cost)
+			keep = max(keep, cost)
+		}
+		return keep
+	}
+	dfs(0, -1)
+	return total
+}
+```
+=== 52
+- BFS(一層一層數) | O(n) | O(n) | 會過
+數有幾層，再減一，因為這題的高度算的是「邊」不是節點。
+```
+func height(root *node) int {
+	h := -1
+	for level := []*node{root}; len(level) > 0; h++ {
+		next := []*node{}
+		for _, n := range level {
+			if n.left != nil {
+				next = append(next, n.left)
+			}
+			if n.right != nil {
+				next = append(next, n.right)
+			}
+		}
+		level = next
+	}
+	return h
+}
+```
+* Recursion(遞迴) | 高度 = 1 + 比較高的孩子。空的回傳 −1，單一節點剛好是 0。
+=== 53
+- General Tree Recursion(不管大小，用一般二元樹的做法) | O(n) | O(h) | 會過，但沒用到搜尋樹
+左右各找，兩邊都找到就是自己。任何二元樹都能用，但要走很多不必要的節點。
+```
+func lca(root *node, v1, v2 int) *node {
+	if root == nil || root.data == v1 || root.data == v2 {
+		return root
+	}
+	l, r := lca(root.left, v1, v2), lca(root.right, v1, v2)
+	if l != nil && r != nil {
+		return root
+	}
+	if l != nil {
+		return l
+	}
+	return r
+}
+```
+- BST Recursion(用大小判斷，遞迴) | O(h) | O(h) | 會過
+兩個都比我小就去左邊，都比我大就去右邊，否則就是我。
+```
+func lca(root *node, v1, v2 int) *node {
+	if v1 < root.data && v2 < root.data {
+		return lca(root.left, v1, v2)
+	}
+	if v1 > root.data && v2 > root.data {
+		return lca(root.right, v1, v2)
+	}
+	return root
+}
+```
+* BST Iteration(用大小判斷，迴圈) | 遞迴只有往一邊走，直接改成迴圈，空間變成 O(1)。
+=== 54
+- Inorder Array(中序走訪存成陣列再檢查) | O(n) | O(n) | 會過
+搜尋樹的中序一定嚴格遞增。注意相等也不行。
+```
+func checkBST(root *node) bool {
+	vals := []int{}
+	var walk func(n *node)
+	walk = func(n *node) {
+		if n == nil {
+			return
+		}
+		walk(n.left)
+		vals = append(vals, n.data)
+		walk(n.right)
+	}
+	walk(root)
+	for i := 1; i < len(vals); i++ {
+		if vals[i] <= vals[i-1] {
+			return false
+		}
+	}
+	return true
+}
+```
+* DFS with Bounds(帶著上下界往下走) | 不用存陣列，發現不對就能馬上停。
+=== 55
+- Code Table(先做出「編碼 → 字母」的對照表) | O(編碼長度·最長編碼) | O(字母數) | 會過
+走一次樹，把每個字母的編碼記進 map，再一個一個位元拼，查得到就是一個字母。
+```
+func decode(s string, root *node) string {
+	table := make(map[string]byte)
+	var walk func(n *node, code string)
+	walk = func(n *node, code string) {
+		if n == nil {
+			return
+		}
+		if n.left == nil && n.right == nil {
+			table[code] = n.data
+		}
+		walk(n.left, code+"0")
+		walk(n.right, code+"1")
+	}
+	walk(root, "")
+	res := []byte{}
+	start := 0
+	for end := 1; end <= len(s); end++ {
+		if c, ok := table[s[start:end]]; ok {
+			res = append(res, c)
+			start = end
+		}
+	}
+	return string(res)
+}
+```
+* Tree Walk(直接在樹上走) | 0 往左、1 往右，走到葉子就是一個字母，再回到根。樹本身就是對照表，不用另外做。
+=== 56
+- Brute Force(試每兩條邊) | O(n²) | O(n) | 會超時
+剪兩條邊會分成三棵樹。先算好每個子樹的和，再試每一對邊，檢查有沒有兩棵一樣大、第三棵不超過它們。
+```
+func balancedForest(c []int, edges [][]int) int {
+	n := len(c)
+	adj := make([][]int, n)
+	for _, e := range edges {
+		u, v := e[0]-1, e[1]-1
+		adj[u] = append(adj[u], v)
+		adj[v] = append(adj[v], u)
+	}
+	sub, in, out := make([]int, n), make([]int, n), make([]int, n)
+	clock := 0
+	var walk func(u, parent int)
+	walk = func(u, parent int) {
+		in[u] = clock
+		clock++
+		sub[u] = c[u]
+		for _, v := range adj[u] {
+			if v != parent {
+				walk(v, u)
+				sub[u] += sub[v]
+			}
+		}
+		out[u] = clock
+	}
+	walk(0, -1)
+	best := -1
+	try := func(x, y, z int) {
+		for _, t := range [][3]int{{x, y, z}, {x, z, y}, {y, z, x}} {
+			if add := t[0] - t[2]; t[0] == t[1] && add >= 0 && (best == -1 || add < best) {
+				best = add
+			}
+		}
+	}
+	// 每個非根節點 u 代表「u 和父節點之間的邊」
+	for u := 1; u < n; u++ {
+		try(sub[u], sub[0]-sub[u], 0)
+		for v := 1; v < n; v++ {
+			if in[u] < in[v] && in[v] < out[u] {
+				try(sub[v], sub[u]-sub[v], sub[0]-sub[u])
+			} else if in[v] >= out[u] {
+				try(sub[u], sub[v], sub[0]-sub[u]-sub[v])
+			}
+		}
+	}
+	return best
+}
+```
+* DFS + Hash Map(一次 DFS＋雜湊表) | 知道一棵的大小，另一棵該多大就確定了，所以不用試每一對，直接查有沒有那個大小的子樹。
+=== 57
+- Recursion(遞迴) | O(position) | O(position) | 會過
+位置每往下走一個就減一，到 0 就放在這裡。
+```
+func insertNodeAtPosition(head *node, data, position int) *node {
+	if position == 0 {
+		return &node{data, head}
+	}
+	head.next = insertNodeAtPosition(head.next, data, position-1)
+	return head
+}
+```
+- Dummy Node(假頭節點) | O(position) | O(1) | 會過
+前面多放一個假節點，插在最前面時就不用另外處理。
+```
+func insertNodeAtPosition(head *node, data, position int) *node {
+	dummy := &node{next: head}
+	prev := dummy
+	for ; position > 0; position-- {
+		prev = prev.next
+	}
+	prev.next = &node{data, prev.next}
+	return dummy.next
+}
+```
+* Iteration(走到前一個再接) | 最直接的寫法。只要記得位置 0 要特別處理，而且要先接新節點的後面。
+=== 58
+- Recursion(遞迴) | O(n) | O(n) | 會過
+比開頭小就放最前面，否則交給後面處理。記得把 prev 也接回來。
+```
+func sortedInsert(head *node, data int) *node {
+	if head == nil {
+		return &node{data: data}
+	}
+	if data <= head.data {
+		n := &node{data: data, next: head}
+		head.prev = n
+		return n
+	}
+	rest := sortedInsert(head.next, data)
+	head.next = rest
+	rest.prev = head
+	return head
+}
+```
+* Iteration(找到位置再接四條線) | 用迴圈不吃堆疊。動手前先畫圖，四個指標都要改到，少一個就錯。
+=== 59
+- Extra Array(把節點放進切片再重接) | O(n) | O(n) | 會過
+全部存起來，再倒著接。好懂，但要多一份空間。
+```
+func reverse(head *node) *node {
+	nodes := []*node{}
+	for p := head; p != nil; p = p.next {
+		nodes = append(nodes, p)
+	}
+	var prev *node
+	var newHead *node
+	for i := len(nodes) - 1; i >= 0; i-- {
+		nodes[i].prev, nodes[i].next = prev, nil
+		if prev == nil {
+			newHead = nodes[i]
+		} else {
+			prev.next = nodes[i]
+		}
+		prev = nodes[i]
+	}
+	return newHead
+}
+```
+* Swap Pointers(每個節點對調 next 和 prev) | 雙向串列反轉就是兩個方向互換。換完後，要往 prev 走才是原本的下一個。
+=== 60
+- Brute Force(兩層迴圈比對節點) | O(n·m) | O(1) | 會過，但慢
+第一條的每個節點都去第二條找。比的是同一個節點，不是值。
+```
+func findMergeNode(head1, head2 *node) int {
+	for a := head1; a != nil; a = a.next {
+		for b := head2; b != nil; b = b.next {
+			if a == b {
+				return a.data
+			}
+		}
+	}
+	return -1
+}
+```
+- Hash Set(集合記住走過的節點) | O(n+m) | O(n) | 會過
+先記住第一條的全部節點，再走第二條，第一個記過的就是。
+```
+func findMergeNode(head1, head2 *node) int {
+	seen := make(map[*node]bool)
+	for a := head1; a != nil; a = a.next {
+		seen[a] = true
+	}
+	for b := head2; b != nil; b = b.next {
+		if seen[b] {
+			return b.data
+		}
+	}
+	return -1
+}
+```
+* Two Pointers(兩個指標交換走) | 兩人走的總長一樣，會同時到合併點，不用額外空間。
+=== 61
+- Hash Set(集合記住走過的節點) | O(n) | O(n) | 會過
+又走到來過的節點，就代表有環。
+```
+func hasCycle(head *node) bool {
+	seen := make(map[*node]bool)
+	for p := head; p != nil; p = p.next {
+		if seen[p] {
+			return true
+		}
+		seen[p] = true
+	}
+	return false
+}
+```
+* Floyd's Cycle Detection(快慢指標) | 有環的話，快的一定會追上慢的，不用記任何節點。
+=== 62
+- Plain Recursion(單純遞迴) | O(2ⁿ) | O(n) | 會過（n 最大只有 30）
+照定義寫，但同樣的數會重複算很多次。n 是 30 時還要算上百萬次。
+```
+func fibonacci(n int) int {
+	if n < 2 {
+		return n
+	}
+	return fibonacci(n-1) + fibonacci(n-2)
+}
+```
+* Memoization(遞迴＋記住答案) | 題目主題是遞迴，加上記憶就不會重複算。這是所有動態規劃的起點。
+- Rolling Variables(迴圈，只留兩個數) | O(n) | O(1) | 會過
+從小往大算，只需要前兩個數。最省空間，工作上會這樣寫。
+```
+func fibonacci(n int) int {
+	a, b := 0, 1
+	for ; n > 0; n-- {
+		a, b = b, a+b
+	}
+	return a
+}
+```
+=== 63
+- Plain Recursion(單純遞迴) | O(3ⁿ) | O(n) | 會超時
+最後一步走 1、2 或 3 階。
+```
+func stepPerms(n int) int {
+	if n < 0 {
+		return 0
+	}
+	if n == 0 {
+		return 1
+	}
+	return (stepPerms(n-1) + stepPerms(n-2) + stepPerms(n-3)) % 10000000007
+}
+```
+- Memoization(遞迴＋記住答案) | O(n) | O(n) | 會過
+算過的存起來。map 放在函式外面，不同查詢也能共用。
+```
+var stepMemo = map[int]int{0: 1}
+
+func stepPerms(n int) int {
+	if n < 0 {
+		return 0
+	}
+	if v, ok := stepMemo[n]; ok {
+		return v
+	}
+	stepMemo[n] = (stepPerms(n-1) + stepPerms(n-2) + stepPerms(n-3)) % 10000000007
+	return stepMemo[n]
+}
+```
+* Rolling Variables(迴圈，只留三個數) | 只用到前三個，三個變數輪流換就好。
+=== 64
+* Backtracking(回溯填每個空格) | 只有一個合理的解法：先找出所有橫的、直的空格，再一個一個試著填，填不下去就擦掉重來。
+=== 65
+- Brute Force(真的把字串重複 k 次) | O(n·k) | O(n·k) | 會超時
+先拼出整個大數，再一直加到剩一位。k 最大 10 萬，字串會太長。
+```
+func superDigit(n string, k int) int {
+	s := strings.Repeat(n, k)
+	for len(s) > 1 {
+		sum := 0
+		for _, c := range s {
+			sum += int(c - '0')
+		}
+		s = strconv.Itoa(sum)
+	}
+	return int(s[0] - '0')
+}
+```
+* Digit Sum Math(位數和直接乘 k) | 重複 k 次，位數和就是 k 倍，用乘法代替拼字串。
+- Digital Root(除以 9 的餘數) | O(len(n)) | O(1) | 會過
+一個數和它的位數和，除以 9 的餘數相同。所以答案就是餘數，餘 0 時是 9。知道這個性質就能一次算完。
+```
+func superDigit(n string, k int) int {
+	mod := 0
+	for _, c := range n {
+		mod = (mod + int(c-'0')) % 9
+	}
+	mod = mod * (k % 9) % 9
+	if mod == 0 && strings.Trim(n, "0") != "" {
+		return 9
+	}
+	return mod
+}
+```
+=== 66
+- Bit by Bit(一個位元一個位元翻) | O(32) | O(1) | 會過
+看每一位是 0 還是 1，是 0 就在結果裡加上那一位。先用這版搞懂「翻轉」是什麼意思。
+```
+func flippingBits(n int) int {
+	res := 0
+	for i := 0; i < 32; i++ {
+		if n>>i&1 == 0 {
+			res |= 1 << i
+		}
+	}
+	return res
+}
+```
+- Subtraction(用全部是 1 的數去減) | O(1) | O(1) | 會過
+n 和翻轉後的 n 加起來，剛好是 32 個 1。
+```
+func flippingBits(n int) int {
+	return math.MaxUint32 - n
+}
+```
+* XOR(XOR 全部是 1 的數) | 和 1 做 XOR 就是翻轉。Go 的 int 是 64 位，直接用 ^n 會連前面 32 位一起翻，答案會變負的。
+=== 67
+- Trial Division(每個數都除除看) | O(n) | O(1) | 可能超時
+從 2 試到 n−1，能整除就不是質數。
+```
+func primality(n int) string {
+	if n < 2 {
+		return "Not prime"
+	}
+	for i := 2; i < n; i++ {
+		if n%i == 0 {
+			return "Not prime"
+		}
+	}
+	return "Prime"
+}
+```
+* Trial Division to √n(只試到根號 n) | 因數一定成對，小的那個不會超過根號 n，所以後面不用試。20 億只要試四萬多次。
+- Odd Trial Division(只試奇數) | O(√n) | O(1) | 會過
+2 以外的偶數都不用試，再快一倍。次數等級一樣，屬於小優化。
+```
+func primality(n int) string {
+	if n == 2 {
+		return "Prime"
+	}
+	if n < 2 || n%2 == 0 {
+		return "Not prime"
+	}
+	for i := 3; i*i <= n; i += 2 {
+		if n%i == 0 {
+			return "Not prime"
+		}
+	}
+	return "Prime"
+}
+```
+=== 68
+- Relabeling(記住每個人在哪一群，合併時全部改) | O(q²) | O(q) | 可能超時
+每群存一份名單，合併時把其中一群的人全部搬過去。每次都搬第二群，運氣不好會搬很多次。
+```
+func maxCircle(queries [][]int) []int {
+	group := make(map[int]int)
+	members := make(map[int][]int)
+	join := func(x int) int {
+		if _, ok := group[x]; !ok {
+			group[x] = x
+			members[x] = []int{x}
+		}
+		return group[x]
+	}
+	res := []int{}
+	best := 0
+	for _, q := range queries {
+		a, b := join(q[0]), join(q[1])
+		if a != b {
+			for _, x := range members[b] {
+				group[x] = a
+			}
+			members[a] = append(members[a], members[b]...)
+			delete(members, b)
+		}
+		best = max(best, len(members[a]))
+		res = append(res, best)
+	}
+	return res
+}
+```
+* Union-Find(併查集) | 不搬人，只改「這群的代表是誰」。小的接到大的，再加上路徑壓縮，幾乎是 O(1)。
+=== 69
+- Brute Force(每個都 XOR 看看) | O(n·m) | O(1) | 會超時
+每筆查詢都和全部的數 XOR，取最大。
+```
+func maxXor(arr, queries []int) []int {
+	res := make([]int, len(queries))
+	for i, q := range queries {
+		for _, x := range arr {
+			res[i] = max(res[i], x^q)
+		}
+	}
+	return res
+}
+```
+* Binary Trie(二進位 Trie) | 從最高位開始，盡量走和自己相反的那一邊，每筆查詢最多走 31 步，和有幾個數無關。

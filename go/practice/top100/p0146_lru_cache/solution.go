@@ -1,4 +1,4 @@
-// 146. LRU 快取 LRU Cache（中等）
+// 146. LRU Cache(LRU 快取)（中等）
 // 題目：https://leetcode.com/problems/lru-cache/
 // 測試：go test ./practice/top100/p0146_lru_cache
 

@@ -1,4 +1,4 @@
-// 6. 陣列左旋 Arrays: Left Rotation（簡單）
+// 6. Arrays: Left Rotation(陣列左旋)（簡單）
 // 題目：https://www.hackerrank.com/challenges/ctci-array-left-rotation/problem
 // 測試：go test ./practice/hackerrank/h06_left_rotation
 

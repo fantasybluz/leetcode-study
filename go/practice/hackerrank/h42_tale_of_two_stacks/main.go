@@ -1,4 +1,4 @@
-// 42. 用兩個堆疊做佇列 Queues: A Tale of Two Stacks（中等）
+// 42. Queues: A Tale of Two Stacks(用兩個堆疊做佇列)（中等）
 // 題目：https://www.hackerrank.com/challenges/ctci-queue-using-two-stacks/problem
 // 測試：go test ./practice/hackerrank/h42_tale_of_two_stacks
 

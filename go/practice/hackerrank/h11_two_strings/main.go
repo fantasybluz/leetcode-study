@@ -1,4 +1,4 @@
-// 11. 兩個字串 Two Strings（簡單）
+// 11. Two Strings(兩個字串)（簡單）
 // 題目：https://www.hackerrank.com/challenges/two-strings/problem
 // 測試：go test ./practice/hackerrank/h11_two_strings
 

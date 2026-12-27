@@ -1,4 +1,4 @@
-// 739. 每日溫度 Daily Temperatures（中等）
+// 739. Daily Temperatures(每日溫度)（中等）
 // 題目：https://leetcode.com/problems/daily-temperatures/
 // 測試：go test ./practice/top100/p0739_daily_temperatures
 

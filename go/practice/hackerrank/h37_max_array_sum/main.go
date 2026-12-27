@@ -1,4 +1,4 @@
-// 37. 不相鄰元素最大和 Max Array Sum（中等）
+// 37. Max Array Sum(不相鄰元素最大和)（中等）
 // 題目：https://www.hackerrank.com/challenges/max-array-sum/problem
 // 測試：go test ./practice/hackerrank/h37_max_array_sum
 

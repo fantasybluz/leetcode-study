@@ -1,4 +1,4 @@
-// 38. 縮寫轉換 Abbreviation（中等）
+// 38. Abbreviation(縮寫轉換)（中等）
 // 題目：https://www.hackerrank.com/challenges/abbr/problem
 // 測試：go test ./practice/hackerrank/h38_abbreviation
 

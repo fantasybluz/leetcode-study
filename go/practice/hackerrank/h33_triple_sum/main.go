@@ -1,4 +1,4 @@
-// 33. 三元組和 Triple sum（中等）
+// 33. Triple sum(三元組和)（中等）
 // 題目：https://www.hackerrank.com/challenges/triple-sum/problem
 // 測試：go test ./practice/hackerrank/h33_triple_sum
 

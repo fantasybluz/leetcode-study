@@ -1,4 +1,4 @@
-// 61. 偵測鏈結串列中的環 Linked Lists: Detect a Cycle（簡單）
+// 61. Linked Lists: Detect a Cycle(偵測鏈結串列中的環)（簡單）
 // 題目：https://www.hackerrank.com/challenges/ctci-linked-list-cycle/problem
 // 測試：go test ./practice/hackerrank/h61_detect_a_cycle
 

@@ -1,4 +1,4 @@
-// 62. 不同路徑 Unique Paths（中等）
+// 62. Unique Paths(不同路徑)（中等）
 // 題目：https://leetcode.com/problems/unique-paths/
 // 測試：go test ./practice/top100/p0062_unique_paths
 

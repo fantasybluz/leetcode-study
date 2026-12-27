@@ -1,4 +1,4 @@
-// 22. 夏洛克與有效字串 Sherlock and the Valid String（中等）
+// 22. Sherlock and the Valid String(夏洛克與有效字串)（中等）
 // 題目：https://www.hackerrank.com/challenges/sherlock-and-valid-string/problem
 // 測試：go test ./practice/hackerrank/h22_sherlock_and_the_valid_string
 

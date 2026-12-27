@@ -1,4 +1,4 @@
-// 1. 兩數之和 Two Sum（簡單）
+// 1. Two Sum(兩數之和)（簡單）
 // 題目：https://leetcode.com/problems/two-sum/
 // 測試：go test ./practice/top100/p0001_two_sum
 

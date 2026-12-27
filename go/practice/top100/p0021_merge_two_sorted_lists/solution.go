@@ -1,4 +1,4 @@
-// 21. 合併兩個有序鏈結串列 Merge Two Sorted Lists（簡單）
+// 21. Merge Two Sorted Lists(合併兩個有序鏈結串列)（簡單）
 // 題目：https://leetcode.com/problems/merge-two-sorted-lists/
 // 測試：go test ./practice/top100/p0021_merge_two_sorted_lists
 

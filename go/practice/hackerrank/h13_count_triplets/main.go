@@ -1,4 +1,4 @@
-// 13. 等比三元組計數 Count Triplets（中等）
+// 13. Count Triplets(等比三元組計數)（中等）
 // 題目：https://www.hackerrank.com/challenges/count-triplets-1/problem
 // 測試：go test ./practice/hackerrank/h13_count_triplets
 

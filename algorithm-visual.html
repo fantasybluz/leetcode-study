@@ -135,11 +135,11 @@ main{min-width:0}
 <p class="key">顏色：<span style="background:var(--accent);border-color:var(--accent)"></span>正在處理<span style="background:var(--tip-bg);border-color:var(--accent)"></span>範圍內、等待中<span style="background:var(--ok);border-color:var(--ok)"></span>已確定、答案<span style="background:var(--pp);border-color:var(--pp)"></span>衝突、要扣掉</p>
 </section>
 
-<section id="two" data-title="1. 雙指標">
-<h2>1. 雙指標</h2>
+<section id="two" data-title="1. Two Pointers(雙指標)">
+<h2>1. Two Pointers(雙指標)</h2>
 <p>在排序好的陣列上，兩個指標從兩端往中間夾。每比較一次就能排除一個數，不用試所有配對。</p>
 <div class="viz" data-viz="two"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>陣列已排序（或可以先排序）、要找一對或一組數；原地搬移元素</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p11" style="color:var(--accent)">11. 盛最多水的容器</a>、<a href="leetcode-top100.html#p15" style="color:var(--accent)">15. 三數之和</a>、<a href="leetcode-top100.html#p283" style="color:var(--accent)">283. 移動零</a>、<a href="leetcode-top100.html#p42" style="color:var(--accent)">42. 接雨水</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>陣列已排序（或可以先排序）、要找一對或一組數；原地搬移元素</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p11" style="color:var(--accent)">11. Container With Most Water(盛最多水的容器)</a>、<a href="leetcode-top100.html#p15" style="color:var(--accent)">15. 3Sum(三數之和)</a>、<a href="leetcode-top100.html#p283" style="color:var(--accent)">283. Move Zeroes(移動零)</a>、<a href="leetcode-top100.html#p42" style="color:var(--accent)">42. Trapping Rain Water(接雨水)</a></dd></dl>
 <div class="warn"><b>易錯點</b>沒有排序就不能這樣移動指標；三數之和還要記得跳過重複值。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.1-->
@@ -192,11 +192,11 @@ func twoSumSorted(a []int, target int) bool {
 <div class="done-row"><label><input type="checkbox" data-done="two">看懂了</label></div>
 </section>
 
-<section id="win" data-title="2. 滑動視窗">
-<h2>2. 滑動視窗</h2>
+<section id="win" data-title="2. Sliding Window(滑動視窗)">
+<h2>2. Sliding Window(滑動視窗)</h2>
 <p>用左右兩個指標框住一段連續區間。右邊負責擴張，不合法時左邊負責縮小。</p>
 <div class="viz" data-viz="win"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>題目問「連續」子陣列或子字串的最長、最短、個數，而且區間變長時只會更容易（或更難）合法</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(字元種類)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p3" style="color:var(--accent)">3. 無重複字元的最長子字串</a>、<a href="leetcode-top100.html#p438" style="color:var(--accent)">438. 找到字串中所有字母異位詞</a>、<a href="leetcode-top100.html#p76" style="color:var(--accent)">76. 最小覆蓋子字串</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>題目問「連續」子陣列或子字串的最長、最短、個數，而且區間變長時只會更容易（或更難）合法</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(字元種類)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p3" style="color:var(--accent)">3. Longest Substring Without Repeating Characters(無重複字元的最長子字串)</a>、<a href="leetcode-top100.html#p438" style="color:var(--accent)">438. Find All Anagrams in a String(找到字串中所有字母異位詞)</a>、<a href="leetcode-top100.html#p76" style="color:var(--accent)">76. Minimum Window Substring(最小覆蓋子字串)</a></dd></dl>
 <div class="warn"><b>易錯點</b>縮小要用 while 不是 if；含負數的「和為 K」不能用視窗，要用前綴和。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.2-->
@@ -254,11 +254,11 @@ func lengthOfLongestSubstring(s string) int {
 <div class="done-row"><label><input type="checkbox" data-done="win">看懂了</label></div>
 </section>
 
-<section id="bin" data-title="3. 二分搜尋">
-<h2>3. 二分搜尋</h2>
+<section id="bin" data-title="3. Binary Search(二分搜尋)">
+<h2>3. Binary Search(二分搜尋)</h2>
 <p>把「條件成立」想成一條分界線：左邊都不成立、右邊都成立。每次看中間，就能丟掉一半。</p>
 <div class="viz" data-viz="bin"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>資料已排序，或答案有單調性（「最少要多少才夠」）</dd><dt>複雜度</dt><dd>時間 O(log n)，空間 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p35" style="color:var(--accent)">35. 搜尋插入位置</a>、<a href="leetcode-top100.html#p34" style="color:var(--accent)">34. 在排序陣列中尋找元素的第一個和最後一個位置</a>、<a href="leetcode-top100.html#p74" style="color:var(--accent)">74. 搜尋二維矩陣</a>、<a href="leetcode-top100.html#p33" style="color:var(--accent)">33. 搜尋旋轉排序陣列</a>、<a href="leetcode-top100.html#p153" style="color:var(--accent)">153. 尋找旋轉排序陣列中的最小值</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>資料已排序，或答案有單調性（「最少要多少才夠」）</dd><dt>複雜度</dt><dd>時間 O(log n)，空間 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p35" style="color:var(--accent)">35. Search Insert Position(搜尋插入位置)</a>、<a href="leetcode-top100.html#p34" style="color:var(--accent)">34. Find First and Last Position of Element in Sorted Array(在排序陣列中尋找元素的第一個和最後一個位置)</a>、<a href="leetcode-top100.html#p74" style="color:var(--accent)">74. Search a 2D Matrix(搜尋二維矩陣)</a>、<a href="leetcode-top100.html#p33" style="color:var(--accent)">33. Search in Rotated Sorted Array(搜尋旋轉排序陣列)</a>、<a href="leetcode-top100.html#p153" style="color:var(--accent)">153. Find Minimum in Rotated Sorted Array(尋找旋轉排序陣列中的最小值)</a></dd></dl>
 <div class="warn"><b>易錯點</b>左閉右開 [lo, hi) 配 lo < hi、hi = mid、lo = mid + 1，三個要成套；混用會無窮迴圈。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.3-->
@@ -312,11 +312,11 @@ func firstTrue(lo, hi int, ok func(int) bool) int {
 <div class="done-row"><label><input type="checkbox" data-done="bin">看懂了</label></div>
 </section>
 
-<section id="prefix" data-title="4. 前綴和">
-<h2>4. 前綴和</h2>
+<section id="prefix" data-title="4. Prefix Sum(前綴和)">
+<h2>4. Prefix Sum(前綴和)</h2>
 <p>先算好「前 i 個的和」，任何一段區間的和就變成兩個數相減。</p>
 <div class="viz" data-viz="prefix"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>同一個陣列要查很多次區間和；和為 K 的子陣列（搭配雜湊表）</dd><dt>複雜度</dt><dd>建表 O(n)，每次查詢 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p560" style="color:var(--accent)">560. 和為 K 的子陣列</a>、<a href="leetcode-top100.html#p238" style="color:var(--accent)">238. 除自身以外陣列的乘積</a>、<a href="leetcode-top100.html#p437" style="color:var(--accent)">437. 路徑總和 III</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>同一個陣列要查很多次區間和；和為 K 的子陣列（搭配雜湊表）</dd><dt>複雜度</dt><dd>建表 O(n)，每次查詢 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p560" style="color:var(--accent)">560. Subarray Sum Equals K(和為 K 的子陣列)</a>、<a href="leetcode-top100.html#p238" style="color:var(--accent)">238. Product of Array Except Self(除自身以外陣列的乘積)</a>、<a href="leetcode-top100.html#p437" style="color:var(--accent)">437. Path Sum III(路徑總和 III)</a></dd></dl>
 <div class="warn"><b>易錯點</b>pre 要多一格，pre[0] = 0；區間 [l, r] 的和是 pre[r+1] - pre[l]。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.4-->
@@ -350,11 +350,11 @@ fmt.Println(pre[r+1] - pre[l]) // → 8：區間 [l, r]（含兩端）的和
 <div class="done-row"><label><input type="checkbox" data-done="prefix">看懂了</label></div>
 </section>
 
-<section id="mono" data-title="5. 單調堆疊">
-<h2>5. 單調堆疊</h2>
+<section id="mono" data-title="5. Monotonic Stack(單調堆疊)">
+<h2>5. Monotonic Stack(單調堆疊)</h2>
 <p>堆疊裡放「還在等答案」的元素。新元素一來，把比它小的都結算掉。</p>
 <div class="viz" data-viz="mono"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>找每個元素左邊或右邊第一個更大（更小）的值；柱狀圖、接雨水</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(n)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p739" style="color:var(--accent)">739. 每日溫度</a>、<a href="leetcode-top100.html#p84" style="color:var(--accent)">84. 柱狀圖中最大的矩形</a>、<a href="leetcode-top100.html#p42" style="color:var(--accent)">42. 接雨水</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>找每個元素左邊或右邊第一個更大（更小）的值；柱狀圖、接雨水</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(n)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p739" style="color:var(--accent)">739. Daily Temperatures(每日溫度)</a>、<a href="leetcode-top100.html#p84" style="color:var(--accent)">84. Largest Rectangle in Histogram(柱狀圖中最大的矩形)</a>、<a href="leetcode-top100.html#p42" style="color:var(--accent)">42. Trapping Rain Water(接雨水)</a></dd></dl>
 <div class="warn"><b>易錯點</b>通常存索引而不是值，才能算距離；相等的元素要想清楚留還是彈。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.11-->
@@ -411,11 +411,11 @@ func nextGreater(a []int) []int {
 <div class="done-row"><label><input type="checkbox" data-done="mono">看懂了</label></div>
 </section>
 
-<section id="merge" data-title="6. 合併排序">
-<h2>6. 合併排序</h2>
+<section id="merge" data-title="6. Merge Sort(合併排序)">
+<h2>6. Merge Sort(合併排序)</h2>
 <p>對半切到剩一個，再把兩段排好的合併起來。分治法最經典的例子。</p>
 <div class="viz" data-viz="merge"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>需要穩定排序；排序鏈結串列；順便計算逆序對</dd><dt>複雜度</dt><dd>時間 O(n log n)，空間 O(n)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p148" style="color:var(--accent)">148. 排序鏈結串列</a>、<a href="leetcode-top100.html#p23" style="color:var(--accent)">23. 合併 K 個升序鏈結串列</a>、<a href="leetcode-top100.html#p21" style="color:var(--accent)">21. 合併兩個有序鏈結串列</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>需要穩定排序；排序鏈結串列；順便計算逆序對</dd><dt>複雜度</dt><dd>時間 O(n log n)，空間 O(n)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p148" style="color:var(--accent)">148. Sort List(排序鏈結串列)</a>、<a href="leetcode-top100.html#p23" style="color:var(--accent)">23. Merge k Sorted Lists(合併 K 個升序鏈結串列)</a>、<a href="leetcode-top100.html#p21" style="color:var(--accent)">21. Merge Two Sorted Lists(合併兩個有序鏈結串列)</a></dd></dl>
 <div class="warn"><b>易錯點</b>合併時相等要先拿左邊的，才是穩定排序。</div>
 <details><summary>模板程式碼</summary>
 <!--code:merge-->
@@ -477,11 +477,11 @@ func mergeSort(a, tmp []int) { // tmp 和 a 一樣長
 <div class="done-row"><label><input type="checkbox" data-done="merge">看懂了</label></div>
 </section>
 
-<section id="rev" data-title="7. 反轉鏈結串列">
-<h2>7. 反轉鏈結串列</h2>
+<section id="rev" data-title="7. Reverse Linked List(反轉鏈結串列)">
+<h2>7. Reverse Linked List(反轉鏈結串列)</h2>
 <p>三個指標 prev、cur、nxt 一路往前走，邊走邊把箭頭轉向。</p>
 <div class="viz" data-viz="rev"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>反轉整條或其中一段串列；判斷回文串列</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p206" style="color:var(--accent)">206. 反轉鏈結串列</a>、<a href="leetcode-top100.html#p234" style="color:var(--accent)">234. 回文鏈結串列</a>、<a href="leetcode-top100.html#p25" style="color:var(--accent)">25. K 個一組翻轉鏈結串列</a>、<a href="leetcode-top100.html#p24" style="color:var(--accent)">24. 兩兩交換鏈結串列中的節點</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>反轉整條或其中一段串列；判斷回文串列</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p206" style="color:var(--accent)">206. Reverse Linked List(反轉鏈結串列)</a>、<a href="leetcode-top100.html#p234" style="color:var(--accent)">234. Palindrome Linked List(回文鏈結串列)</a>、<a href="leetcode-top100.html#p25" style="color:var(--accent)">25. Reverse Nodes in k-Group(K 個一組翻轉鏈結串列)</a>、<a href="leetcode-top100.html#p24" style="color:var(--accent)">24. Swap Nodes in Pairs(兩兩交換鏈結串列中的節點)</a></dd></dl>
 <div class="warn"><b>易錯點</b>改 next 之前一定要先存下一個節點；回傳的是 prev，不是 cur。</div>
 <details><summary>模板程式碼</summary>
 <!--code:p206-->
@@ -533,11 +533,11 @@ func reverseList(head *ListNode) *ListNode {
 <div class="done-row"><label><input type="checkbox" data-done="rev">看懂了</label></div>
 </section>
 
-<section id="cyc" data-title="8. 快慢指標找環">
-<h2>8. 快慢指標找環</h2>
+<section id="cyc" data-title="8. Floyd's Cycle Detection(快慢指標找環)">
+<h2>8. Floyd's Cycle Detection(快慢指標找環)</h2>
 <p>快的走兩步、慢的走一步。有環就會相遇；再從頭同速走一次，會在入口碰面。</p>
 <div class="viz" data-viz="cyc"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>判斷有沒有環、找環的入口；找中點；找重複的數</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p141" style="color:var(--accent)">141. 環形鏈結串列</a>、<a href="leetcode-top100.html#p142" style="color:var(--accent)">142. 環形鏈結串列 II</a>、<a href="leetcode-top100.html#p287" style="color:var(--accent)">287. 尋找重複數</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>判斷有沒有環、找環的入口；找中點；找重複的數</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p141" style="color:var(--accent)">141. Linked List Cycle(環形鏈結串列)</a>、<a href="leetcode-top100.html#p142" style="color:var(--accent)">142. Linked List Cycle II(環形鏈結串列 II)</a>、<a href="leetcode-top100.html#p287" style="color:var(--accent)">287. Find the Duplicate Number(尋找重複數)</a></dd></dl>
 <div class="warn"><b>易錯點</b>移動前要先檢查 fast 和 fast.next 不是空的。為什麼會在入口相遇：設頭到入口 a 步、入口到相遇點 b 步、環長 c，快的比慢的多走整數圈，所以 a + b 是 c 的倍數，從相遇點再走 a 步剛好回到入口。</div>
 <details><summary>模板程式碼</summary>
 <!--code:p142-->
@@ -608,11 +608,11 @@ func detectCycle(head *ListNode) *ListNode {
 <div class="done-row"><label><input type="checkbox" data-done="cyc">看懂了</label></div>
 </section>
 
-<section id="heap" data-title="9. 堆積（優先佇列）">
-<h2>9. 堆積（優先佇列）</h2>
+<section id="heap" data-title="9. Heap(堆積：優先佇列)">
+<h2>9. Heap(堆積：優先佇列)</h2>
 <p>用陣列存的完整二元樹，父節點永遠不大於子節點，所以最小值隨時在頂端。</p>
 <div class="viz" data-viz="heap"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>反覆取出最大或最小；前 K 大；合併多個有序序列；Dijkstra</dd><dt>複雜度</dt><dd>放入、取出 O(log n)，看頂端 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p215" style="color:var(--accent)">215. 陣列中的第 K 個最大元素</a>、<a href="leetcode-top100.html#p347" style="color:var(--accent)">347. 前 K 個高頻元素</a>、<a href="leetcode-top100.html#p295" style="color:var(--accent)">295. 資料流的中位數</a>、<a href="leetcode-top100.html#p23" style="color:var(--accent)">23. 合併 K 個升序鏈結串列</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>反覆取出最大或最小；前 K 大；合併多個有序序列；Dijkstra</dd><dt>複雜度</dt><dd>放入、取出 O(log n)，看頂端 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p215" style="color:var(--accent)">215. Kth Largest Element in an Array(陣列中的第 K 個最大元素)</a>、<a href="leetcode-top100.html#p347" style="color:var(--accent)">347. Top K Frequent Elements(前 K 個高頻元素)</a>、<a href="leetcode-top100.html#p295" style="color:var(--accent)">295. Find Median from Data Stream(資料流的中位數)</a>、<a href="leetcode-top100.html#p23" style="color:var(--accent)">23. Merge k Sorted Lists(合併 K 個升序鏈結串列)</a></dd></dl>
 <div class="warn"><b>易錯點</b>整個陣列並沒有排好序，只保證頂端最小；找前 K 大要用「最小」堆積。</div>
 <details><summary>模板程式碼</summary>
 <!--code:h11-->
@@ -696,11 +696,11 @@ func main() {
 <div class="done-row"><label><input type="checkbox" data-done="heap">看懂了</label></div>
 </section>
 
-<section id="tree" data-title="10. 二元樹走訪">
-<h2>10. 二元樹走訪</h2>
+<section id="tree" data-title="10. Binary Tree Traversal(二元樹走訪)">
+<h2>10. Binary Tree Traversal(二元樹走訪)</h2>
 <p>前、中、後序只差在「什麼時候處理根節點」；層序改用佇列，一層一層來。</p>
 <div class="viz" data-viz="tree" data-modes="pre=前序|in=中序|post=後序|level=層序"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>前序：複製、序列化；中序：二元搜尋樹會得到排序結果；後序：要先知道子樹答案（深度、直徑）；層序：和「層」有關</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(樹高) 或 O(最寬的一層)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p94" style="color:var(--accent)">94. 二元樹的中序走訪</a>、<a href="leetcode-top100.html#p102" style="color:var(--accent)">102. 二元樹的層序走訪</a>、<a href="leetcode-top100.html#p104" style="color:var(--accent)">104. 二元樹的最大深度</a>、<a href="leetcode-top100.html#p543" style="color:var(--accent)">543. 二元樹的直徑</a>、<a href="leetcode-top100.html#p199" style="color:var(--accent)">199. 二元樹的右視圖</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>前序：複製、序列化；中序：二元搜尋樹會得到排序結果；後序：要先知道子樹答案（深度、直徑）；層序：和「層」有關</dd><dt>複雜度</dt><dd>時間 O(n)，空間 O(樹高) 或 O(最寬的一層)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p94" style="color:var(--accent)">94. Binary Tree Inorder Traversal(二元樹的中序走訪)</a>、<a href="leetcode-top100.html#p102" style="color:var(--accent)">102. Binary Tree Level Order Traversal(二元樹的層序走訪)</a>、<a href="leetcode-top100.html#p104" style="color:var(--accent)">104. Maximum Depth of Binary Tree(二元樹的最大深度)</a>、<a href="leetcode-top100.html#p543" style="color:var(--accent)">543. Diameter of Binary Tree(二元樹的直徑)</a>、<a href="leetcode-top100.html#p199" style="color:var(--accent)">199. Binary Tree Right Side View(二元樹的右視圖)</a></dd></dl>
 <div class="warn"><b>易錯點</b>遞迴一定要先處理空節點；樹歪成一條時，遞迴深度是 n。</div>
 <details><summary>模板程式碼</summary>
 <!--code:p102-->
@@ -780,11 +780,11 @@ func levelOrder(root *TreeNode) [][]int {
 <div class="done-row"><label><input type="checkbox" data-done="tree">看懂了</label></div>
 </section>
 
-<section id="bfs" data-title="11. BFS 廣度優先搜尋">
-<h2>11. BFS 廣度優先搜尋</h2>
+<section id="bfs" data-title="11. BFS(廣度優先搜尋)">
+<h2>11. BFS(廣度優先搜尋)</h2>
 <p>像水波一樣一圈一圈往外擴。第一次碰到某一格時，走的一定是最短路。</p>
 <div class="viz" data-viz="bfs"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>每一步代價相同的最短路徑；一層一層擴散（腐爛的橘子）</dd><dt>複雜度</dt><dd>時間 O(格子數)，空間 O(格子數)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p994" style="color:var(--accent)">994. 腐爛的橘子</a>、<a href="leetcode-top100.html#p200" style="color:var(--accent)">200. 島嶼數量</a>、<a href="leetcode-top100.html#p102" style="color:var(--accent)">102. 二元樹的層序走訪</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>每一步代價相同的最短路徑；一層一層擴散（腐爛的橘子）</dd><dt>複雜度</dt><dd>時間 O(格子數)，空間 O(格子數)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p994" style="color:var(--accent)">994. Rotting Oranges(腐爛的橘子)</a>、<a href="leetcode-top100.html#p200" style="color:var(--accent)">200. Number of Islands(島嶼數量)</a>、<a href="leetcode-top100.html#p102" style="color:var(--accent)">102. Binary Tree Level Order Traversal(二元樹的層序走訪)</a></dd></dl>
 <div class="warn"><b>易錯點</b>放進佇列的當下就要標記走過，等取出才標記會重複放入。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.5-->
@@ -869,11 +869,11 @@ func shortestPath(grid [][]int) int {
 <div class="done-row"><label><input type="checkbox" data-done="bfs">看懂了</label></div>
 </section>
 
-<section id="back" data-title="12. 回溯">
-<h2>12. 回溯</h2>
+<section id="back" data-title="12. Backtracking(回溯)">
+<h2>12. Backtracking(回溯)</h2>
 <p>把所有選擇畫成一棵樹，用 DFS 走一遍：做選擇 → 往下走 → 撤銷選擇。</p>
 <div class="viz" data-viz="back" data-rnd="off"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>列出所有組合、排列、子集合、切割方式；n 通常很小（≤ 20）</dd><dt>複雜度</dt><dd>子集合 O(n × 2ⁿ)，全排列 O(n × n!)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p78" style="color:var(--accent)">78. 子集合</a>、<a href="leetcode-top100.html#p46" style="color:var(--accent)">46. 全排列</a>、<a href="leetcode-top100.html#p39" style="color:var(--accent)">39. 組合總和</a>、<a href="leetcode-top100.html#p22" style="color:var(--accent)">22. 括號產生</a>、<a href="leetcode-top100.html#p131" style="color:var(--accent)">131. 分割回文字串</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>列出所有組合、排列、子集合、切割方式；n 通常很小（≤ 20）</dd><dt>複雜度</dt><dd>子集合 O(n × 2ⁿ)，全排列 O(n × n!)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p78" style="color:var(--accent)">78. Subsets(子集合)</a>、<a href="leetcode-top100.html#p46" style="color:var(--accent)">46. Permutations(全排列)</a>、<a href="leetcode-top100.html#p39" style="color:var(--accent)">39. Combination Sum(組合總和)</a>、<a href="leetcode-top100.html#p22" style="color:var(--accent)">22. Generate Parentheses(括號產生)</a>、<a href="leetcode-top100.html#p131" style="color:var(--accent)">131. Palindrome Partitioning(分割回文字串)</a></dd></dl>
 <div class="warn"><b>易錯點</b>存答案時要複製一份 path；撤銷要和做選擇完全對稱。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.6-->
@@ -925,11 +925,11 @@ func subsets(nums []int) [][]int {
 <div class="done-row"><label><input type="checkbox" data-done="back">看懂了</label></div>
 </section>
 
-<section id="coin" data-title="13. 動態規劃（一維）：零錢兌換">
-<h2>13. 動態規劃（一維）：零錢兌換</h2>
+<section id="coin" data-title="13. 1D DP: Coin Change(一維動態規劃：零錢兌換)">
+<h2>13. 1D DP: Coin Change(一維動態規劃：零錢兌換)</h2>
 <p>先算小金額的答案並記下來，大金額直接查表。每一格都在問「最後一枚硬幣是哪一個」。</p>
 <div class="viz" data-viz="coin"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>問最少、最多、幾種方法，而且大問題能用小問題的答案組出來</dd><dt>複雜度</dt><dd>時間 O(金額 × 硬幣種類)，空間 O(金額)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p322" style="color:var(--accent)">322. 零錢兌換</a>、<a href="leetcode-top100.html#p279" style="color:var(--accent)">279. 完全平方數</a>、<a href="leetcode-top100.html#p70" style="color:var(--accent)">70. 爬樓梯</a>、<a href="leetcode-top100.html#p198" style="color:var(--accent)">198. 打家劫舍</a>、<a href="leetcode-top100.html#p139" style="color:var(--accent)">139. 單字拆分</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>問最少、最多、幾種方法，而且大問題能用小問題的答案組出來</dd><dt>複雜度</dt><dd>時間 O(金額 × 硬幣種類)，空間 O(金額)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p322" style="color:var(--accent)">322. Coin Change(零錢兌換)</a>、<a href="leetcode-top100.html#p279" style="color:var(--accent)">279. Perfect Squares(完全平方數)</a>、<a href="leetcode-top100.html#p70" style="color:var(--accent)">70. Climbing Stairs(爬樓梯)</a>、<a href="leetcode-top100.html#p198" style="color:var(--accent)">198. House Robber(打家劫舍)</a>、<a href="leetcode-top100.html#p139" style="color:var(--accent)">139. Word Break(單字拆分)</a></dd></dl>
 <div class="warn"><b>易錯點</b>這題不能貪婪：硬幣 1、3、4 湊 6，先拿最大的要 3 枚，最佳是 3 + 3 只要 2 枚。</div>
 <details><summary>模板程式碼</summary>
 <!--code:p322-->
@@ -981,11 +981,11 @@ func coinChange(coins []int, amount int) int {
 <div class="done-row"><label><input type="checkbox" data-done="coin">看懂了</label></div>
 </section>
 
-<section id="lcs" data-title="14. 動態規劃（二維）：最長共同子序列">
-<h2>14. 動態規劃（二維）：最長共同子序列</h2>
+<section id="lcs" data-title="14. 2D DP: Longest Common Subsequence(二維動態規劃：最長共同子序列)">
+<h2>14. 2D DP: Longest Common Subsequence(二維動態規劃：最長共同子序列)</h2>
 <p>兩個字串各取前綴，填一張表。每格只看左上、上面、左邊三格。</p>
 <div class="viz" data-viz="lcs"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>比較兩個序列；編輯距離；網格路徑</dd><dt>複雜度</dt><dd>時間 O(m × n)，空間 O(m × n)，可壓成一列</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p1143" style="color:var(--accent)">1143. 最長共同子序列</a>、<a href="leetcode-top100.html#p72" style="color:var(--accent)">72. 編輯距離</a>、<a href="leetcode-top100.html#p62" style="color:var(--accent)">62. 不同路徑</a>、<a href="leetcode-top100.html#p64" style="color:var(--accent)">64. 最小路徑和</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>比較兩個序列；編輯距離；網格路徑</dd><dt>複雜度</dt><dd>時間 O(m × n)，空間 O(m × n)，可壓成一列</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p1143" style="color:var(--accent)">1143. Longest Common Subsequence(最長共同子序列)</a>、<a href="leetcode-top100.html#p72" style="color:var(--accent)">72. Edit Distance(編輯距離)</a>、<a href="leetcode-top100.html#p62" style="color:var(--accent)">62. Unique Paths(不同路徑)</a>、<a href="leetcode-top100.html#p64" style="color:var(--accent)">64. Minimum Path Sum(最小路徑和)</a></dd></dl>
 <div class="warn"><b>易錯點</b>表格多開一列一行代表空字串，字元索引是 i - 1、j - 1。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.7:lcs-->
@@ -1037,11 +1037,11 @@ func lcs(a, b string) int {
 <div class="done-row"><label><input type="checkbox" data-done="lcs">看懂了</label></div>
 </section>
 
-<section id="dsu" data-title="15. 併查集">
-<h2>15. 併查集</h2>
+<section id="dsu" data-title="15. Union-Find(併查集)">
+<h2>15. Union-Find(併查集)</h2>
 <p>每一組選一個代表，合併就是把一個代表掛到另一個底下。兩人代表相同就是同一組。</p>
 <div class="viz" data-viz="dsu"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>動態合併群組、問兩點是否相連、數有幾組；無向圖判斷有沒有環</dd><dt>複雜度</dt><dd>每次操作幾乎 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p200" style="color:var(--accent)">200. 島嶼數量</a>、<a href="leetcode-top100.html#p128" style="color:var(--accent)">128. 最長連續序列</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>動態合併群組、問兩點是否相連、數有幾組；無向圖判斷有沒有環</dd><dt>複雜度</dt><dd>每次操作幾乎 O(1)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p200" style="color:var(--accent)">200. Number of Islands(島嶼數量)</a>、<a href="leetcode-top100.html#p128" style="color:var(--accent)">128. Longest Consecutive Sequence(最長連續序列)</a></dd></dl>
 <div class="warn"><b>易錯點</b>合併的是「代表」，不是兩個元素本身；忘記路徑壓縮或依大小合併會變慢。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.8-->
@@ -1130,8 +1130,8 @@ func (d *DSU) Union(a, b int) bool {
 <div class="done-row"><label><input type="checkbox" data-done="dsu">看懂了</label></div>
 </section>
 
-<section id="dij" data-title="16. Dijkstra 最短路徑">
-<h2>16. Dijkstra 最短路徑</h2>
+<section id="dij" data-title="16. Dijkstra(最短路徑)">
+<h2>16. Dijkstra(最短路徑)</h2>
 <p>每次從還沒確定的節點裡挑距離最小的，確定它，再用它更新鄰居。</p>
 <div class="viz" data-viz="dij"></div>
 <dl class="facts"><dt>什麼時候用</dt><dd>邊有不同的權重，而且都不是負數</dd><dt>複雜度</dt><dd>時間 O(E log E)，空間 O(V + E)</dd><dt>練習題目</dt><dd>熱題 100 沒有直接對應的題目；可以練 LeetCode 743 Network Delay Time</dd></dl>
@@ -1229,11 +1229,11 @@ func dijkstra(n int, edges [][]int, src int) []int {
 <div class="done-row"><label><input type="checkbox" data-done="dij">看懂了</label></div>
 </section>
 
-<section id="topo" data-title="17. 拓撲排序">
-<h2>17. 拓撲排序</h2>
+<section id="topo" data-title="17. Topological Sort(拓撲排序)">
+<h2>17. Topological Sort(拓撲排序)</h2>
 <p>一直做「前置都完成了」的事，做完就把後面的前置數減一。做不完就表示有環。</p>
 <div class="viz" data-viz="topo" data-modes="ok=沒有環|cycle=有環"></div>
-<dl class="facts"><dt>什麼時候用</dt><dd>有先後順序限制：修課、編譯順序、任務排程；有向圖判斷有沒有環</dd><dt>複雜度</dt><dd>時間 O(V + E)，空間 O(V + E)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p207" style="color:var(--accent)">207. 課程表</a></dd></dl>
+<dl class="facts"><dt>什麼時候用</dt><dd>有先後順序限制：修課、編譯順序、任務排程；有向圖判斷有沒有環</dd><dt>複雜度</dt><dd>時間 O(V + E)，空間 O(V + E)</dd><dt>練習題目</dt><dd><a href="leetcode-top100.html#p207" style="color:var(--accent)">207. Course Schedule(課程表)</a></dd></dl>
 <div class="warn"><b>易錯點</b>最後一定要檢查輸出的節點數是不是 n。</div>
 <details><summary>模板程式碼</summary>
 <!--code:16.10-->

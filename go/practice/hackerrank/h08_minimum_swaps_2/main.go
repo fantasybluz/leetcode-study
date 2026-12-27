@@ -1,4 +1,4 @@
-// 8. 最少交換次數 2 Minimum Swaps 2（中等）
+// 8. Minimum Swaps 2(最少交換次數 2)（中等）
 // 題目：https://www.hackerrank.com/challenges/minimum-swaps-2/problem
 // 測試：go test ./practice/hackerrank/h08_minimum_swaps_2
 

@@ -1,4 +1,4 @@
-// 437. 路徑總和 III Path Sum III（中等）
+// 437. Path Sum III(路徑總和 III)（中等）
 // 題目：https://leetcode.com/problems/path-sum-iii/
 // 測試：go test ./practice/top100/p0437_path_sum_iii
 

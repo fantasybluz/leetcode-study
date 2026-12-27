@@ -1,4 +1,4 @@
-// 72. 編輯距離 Edit Distance（中等）
+// 72. Edit Distance(編輯距離)（中等）
 // 題目：https://leetcode.com/problems/edit-distance/
 // 測試：go test ./practice/top100/p0072_edit_distance
 

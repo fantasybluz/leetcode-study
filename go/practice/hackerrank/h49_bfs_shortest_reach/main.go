@@ -1,4 +1,4 @@
-// 49. BFS 最短距離 BFS: Shortest Reach in a Graph（困難）
+// 49. BFS: Shortest Reach in a Graph(BFS 最短距離)（困難）
 // 題目：https://www.hackerrank.com/challenges/ctci-bfs-shortest-reach/problem
 // 測試：go test ./practice/hackerrank/h49_bfs_shortest_reach
 

@@ -1,4 +1,4 @@
-// 21. 交錯字元 Alternating Characters（簡單）
+// 21. Alternating Characters(交錯字元)（簡單）
 // 題目：https://www.hackerrank.com/challenges/alternating-characters/problem
 // 測試：go test ./practice/hackerrank/h21_alternating_characters
 

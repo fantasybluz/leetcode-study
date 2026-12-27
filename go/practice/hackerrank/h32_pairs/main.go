@@ -1,4 +1,4 @@
-// 32. 差為 k 的數對 Pairs（中等）
+// 32. Pairs(差為 k 的數對)（中等）
 // 題目：https://www.hackerrank.com/challenges/pairs/problem
 // 測試：go test ./practice/hackerrank/h32_pairs
 

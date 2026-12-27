@@ -1,4 +1,4 @@
-// 28. 最大最小差 Max Min（中等）
+// 28. Max Min(最大最小差)（中等）
 // 題目：https://www.hackerrank.com/challenges/angry-children/problem
 // 測試：go test ./practice/hackerrank/h28_max_min
 

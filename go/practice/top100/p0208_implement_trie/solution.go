@@ -1,4 +1,4 @@
-// 208. 實作 Trie(前綴樹) Implement Trie (Prefix Tree)（中等）
+// 208. Implement Trie (Prefix Tree)(實作 Trie(前綴樹))（中等）
 // 題目：https://leetcode.com/problems/implement-trie-prefix-tree/
 // 測試：go test ./practice/top100/p0208_implement_trie
 

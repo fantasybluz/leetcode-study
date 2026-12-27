@@ -1,4 +1,4 @@
-// 322. 零錢兌換 Coin Change（中等）
+// 322. Coin Change(零錢兌換)（中等）
 // 題目：https://leetcode.com/problems/coin-change/
 // 測試：go test ./practice/top100/p0322_coin_change
 

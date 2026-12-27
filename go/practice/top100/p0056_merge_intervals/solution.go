@@ -1,4 +1,4 @@
-// 56. 合併區間 Merge Intervals（中等）
+// 56. Merge Intervals(合併區間)（中等）
 // 題目：https://leetcode.com/problems/merge-intervals/
 // 測試：go test ./practice/top100/p0056_merge_intervals
 

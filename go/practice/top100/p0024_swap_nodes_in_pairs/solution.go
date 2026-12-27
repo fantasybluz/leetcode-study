@@ -1,4 +1,4 @@
-// 24. 兩兩交換鏈結串列中的節點 Swap Nodes in Pairs（中等）
+// 24. Swap Nodes in Pairs(兩兩交換鏈結串列中的節點)（中等）
 // 題目：https://leetcode.com/problems/swap-nodes-in-pairs/
 // 測試：go test ./practice/top100/p0024_swap_nodes_in_pairs
 

@@ -1,4 +1,4 @@
-// 19. 合併排序：逆序對計數 Merge Sort: Counting Inversions（困難）
+// 19. Merge Sort: Counting Inversions(合併排序：逆序對計數)（困難）
 // 題目：https://www.hackerrank.com/challenges/ctci-merge-sort/problem
 // 測試：go test ./practice/hackerrank/h19_counting_inversions
 

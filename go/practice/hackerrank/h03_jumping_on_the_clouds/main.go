@@ -1,4 +1,4 @@
-// 3. 跳雲朵 Jumping on the Clouds（簡單）
+// 3. Jumping on the Clouds(跳雲朵)（簡單）
 // 題目：https://www.hackerrank.com/challenges/jumping-on-the-clouds/problem
 // 測試：go test ./practice/hackerrank/h03_jumping_on_the_clouds
 

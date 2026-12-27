@@ -1,4 +1,4 @@
-// 1. 配對襪子 Sales by Match（簡單）
+// 1. Sales by Match(配對襪子)（簡單）
 // 題目：https://www.hackerrank.com/challenges/sock-merchant/problem
 // 測試：go test ./practice/hackerrank/h01_sales_by_match
 

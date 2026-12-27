@@ -1,4 +1,4 @@
-// 45. 城堡棋盤最少步數 Castle on the Grid（中等）
+// 45. Castle on the Grid(城堡棋盤最少步數)（中等）
 // 題目：https://www.hackerrank.com/challenges/castle-on-the-grid/problem
 // 測試：go test ./practice/hackerrank/h45_castle_on_the_grid
 

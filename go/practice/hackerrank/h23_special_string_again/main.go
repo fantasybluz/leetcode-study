@@ -1,4 +1,4 @@
-// 23. 特殊子字串計數 Special String Again（中等）
+// 23. Special String Again(特殊子字串計數)（中等）
 // 題目：https://www.hackerrank.com/challenges/special-palindrome-again/problem
 // 測試：go test ./practice/hackerrank/h23_special_string_again
 

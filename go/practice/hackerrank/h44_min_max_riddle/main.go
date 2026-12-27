@@ -1,4 +1,4 @@
-// 44. 最小值中的最大值 Min Max Riddle（中等）
+// 44. Min Max Riddle(最小值中的最大值)（中等）
 // 題目：https://www.hackerrank.com/challenges/min-max-riddle/problem
 // 測試：go test ./practice/hackerrank/h44_min_max_riddle
 

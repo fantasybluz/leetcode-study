@@ -1216,9 +1216,9 @@ func modify(a [3]int) { a[0] = 100 }
 </section>
 
 <!-- ============================================================ -->
-<section id="s8" data-title="8. 雜湊表 unordered_map / set" data-title-java="8. 雜湊表 HashMap / HashSet" data-title-go="8. map 與集合">
+<section id="s8" data-title="8. Hash Table(雜湊表) unordered_map / set" data-title-java="8. 雜湊表 HashMap / HashSet" data-title-go="8. map 與集合">
 <div class="L cpp">
-<h2>8. 雜湊表:unordered_map、unordered_set</h2>
+<h2>8. Hash Table(雜湊表):unordered_map、unordered_set</h2>
 <p>平均 O(1) 的查詢、插入、刪除，對應 Python 的 <code>dict</code> 和 <code>set</code>。</p>
 <script type="text/plain" class="cpp" data-wrap="body">
 unordered_map<string, int> cnt;
@@ -1247,7 +1247,7 @@ unordered_set<int> uniq(nums.begin(), nums.end()); // 直接用 vector 建立 se
 <div class="warn"><b>地雷</b><code>unordered_map</code> 不能直接用 <code>pair</code> 當 key(沒有內建的雜湊函式)。可以改用 <code>map&lt;pair&lt;int,int&gt;, int&gt;</code>,或把兩個數編碼成一個 <code>long long</code>,例如 <code>(long long)r * 100000 + c</code>。</div>
 </div>
 <div class="L java">
-<h2>8. 雜湊表:HashMap、HashSet</h2>
+<h2>8. Hash Table(雜湊表):HashMap、HashSet</h2>
 <p>平均 O(1) 的查詢、插入、刪除。注意 Java 的集合只能放物件，所以要寫 <code>Integer</code>,不能寫 <code>int</code>。</p>
 <script type="text/plain" class="java" data-wrap="jbody">
 Map<String, Integer> cnt = new HashMap<>();
@@ -1278,7 +1278,7 @@ Set<Integer> uniq = new HashSet<>(nums);              // 直接用 List 建立 s
 <div class="warn"><b>地雷</b><code>int x = map.get(key);</code> 在 key 不存在時，會因為把 <code>null</code> 轉成 <code>int</code> 而丟出 <code>NullPointerException</code>。不確定 key 存不存在時，要用 <code>getOrDefault</code>。</div>
 </div>
 <!--go--><div class="L go">
-<h2>8. 雜湊表：map（集合也用它）</h2>
+<h2>8. Hash Table(雜湊表)：map（集合也用它）</h2>
 <p>平均 O(1) 的查詢、插入、刪除。<b>讀不存在的 key 會得到零值，而且不會插入</b>，所以計數和分組特別好寫。</p>
 <script type="text/plain" class="go" data-wrap="body">
 cnt := map[string]int{"pear": 3}
@@ -1882,9 +1882,9 @@ fmt.Println(apply([]int{1, 2, 3}, func(x int) int { return x * x })) // → [1 4
 </section>
 
 <!-- ============================================================ -->
-<section id="s14" data-title="14. 鏈結串列與二元樹" data-title-java="14. 鏈結串列與二元樹" data-title-go="14. 鏈結串列與二元樹">
+<section id="s14" data-title="14. Linked List(鏈結串列)、Binary Tree(二元樹)" data-title-java="14. 鏈結串列與二元樹" data-title-go="14. 鏈結串列與二元樹">
 <div class="L cpp">
-<h2>14. 鏈結串列與二元樹</h2>
+<h2>14. Linked List(鏈結串列)與 Binary Tree(二元樹)</h2>
 <p>LeetCode 已經幫你定義好這兩個結構，長相大致如下。<code>-&gt;</code> 是「透過指標存取成員」,<code>nullptr</code> 代表空指標。</p>
 <script type="text/plain" class="cpp" data-wrap="defs">
 struct ListNode {
@@ -1974,7 +1974,7 @@ vector<vector<int>> levelOrder(TreeNode* root) {
 </script>
 </div>
 <div class="L java">
-<h2>14. 鏈結串列與二元樹</h2>
+<h2>14. Linked List(鏈結串列)與 Binary Tree(二元樹)</h2>
 <p>LeetCode 已經幫你定義好這兩個類別，長相大致如下。Java 用 <code>.</code> 存取成員(不是 C++ 的 <code>-&gt;</code>),空指標是 <code>null</code>。</p>
 <script type="text/plain" class="java" data-wrap="jdefs">
 class ListNode {
@@ -2064,7 +2064,7 @@ List<List<Integer>> levelOrder(TreeNode root) {
 <div class="warn"><b>地雷</b>Java 的 <code>if</code> 條件必須是 <code>boolean</code>。C++ 可以寫 <code>if (root)</code>、<code>while (head)</code>,Java 一定要寫 <code>root != null</code>。</div>
 </div>
 <!--go--><div class="L go">
-<h2>14. 鏈結串列與二元樹</h2>
+<h2>14. Linked List(鏈結串列)與 Binary Tree(二元樹)</h2>
 <p>LeetCode 已經定義好這兩個型別。Go 的指標和欄位都用 <code>.</code> 存取，空指標是 <code>nil</code>，欄位名稱是<b>大寫開頭</b>。</p>
 <script type="text/plain" class="go" data-wrap="defs">
 type ListNode struct {
@@ -2173,9 +2173,9 @@ func levelOrder(root *TreeNode) [][]int {
 </section>
 
 <!-- ============================================================ -->
-<section id="s15" data-title="15. 位元運算" data-title-java="15. 位元運算" data-title-go="15. 位元運算">
+<section id="s15" data-title="15. Bit Manipulation(位元運算)" data-title-java="15. 位元運算" data-title-go="15. 位元運算">
 <div class="L cpp">
-<h2>15. 位元運算</h2>
+<h2>15. Bit Manipulation(位元運算)</h2>
 <script type="text/plain" class="cpp" data-wrap="body">
 int x = 13;                     // 二進位 1101
 int odd = x & 1;                // 1:最低位是 1,代表奇數
@@ -2201,7 +2201,7 @@ for (int mask = 0; mask < (1 << n); mask++) {
 </script>
 </div>
 <div class="L java">
-<h2>15. 位元運算</h2>
+<h2>15. Bit Manipulation(位元運算)</h2>
 <script type="text/plain" class="java" data-wrap="jbody">
 int x = 13;                     // 二進位 1101
 int odd = x & 1;                // 1:最低位是 1,代表奇數
@@ -2230,7 +2230,7 @@ for (int mask = 0; mask < (1 << n); mask++) {
 <div class="warn"><b>地雷</b>Java 的 <code>1 &lt;&lt; 40</code> 不會報錯，因為 int 的位移量只看最低 5 位，實際上等於 <code>1 &lt;&lt; 8</code> = 256。要寫 <code>1L &lt;&lt; 40</code>。</div>
 </div>
 <!--go--><div class="L go">
-<h2>15. 位元運算</h2>
+<h2>15. Bit Manipulation(位元運算)</h2>
 <script type="text/plain" class="go" data-wrap="body">
 x := 13                              // 二進位 1101
 fmt.Println(x&1, x>>1, x<<1)         // → 1 6 26
@@ -2271,7 +2271,7 @@ fmt.Println(total) // → 12
 <h2>16. 常見題型模板</h2>
 <p class="lead">每個模板都是最精簡的寫法，實際題目再依需求修改。建議先理解每一行在做什麼，再自己默寫一次。</p>
 
-<h3>16.1 雙指標</h3>
+<h3>16.1 Two Pointers(雙指標)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 // 在已排序的陣列中，找有沒有兩個數加起來等於 target
 bool twoSumSorted(const vector<int>& a, int target) {
@@ -2286,7 +2286,7 @@ bool twoSumSorted(const vector<int>& a, int target) {
 }
 </script>
 
-<h3>16.2 滑動視窗</h3>
+<h3>16.2 Sliding Window(滑動視窗)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 // 最長的「不含重複字元」子字串長度
 int lengthOfLongestSubstring(const string& s) {
@@ -2304,7 +2304,7 @@ int lengthOfLongestSubstring(const string& s) {
 }
 </script>
 
-<h3>16.3 二分搜尋(找第一個成立的位置)</h3>
+<h3>16.3 Binary Search(二分搜尋：找第一個成立的位置)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 // 前提:ok(x) 呈現「前面都 false、後面都 true」
 // 回傳第一個讓 ok(x) 為 true 的 x;若全部都是 false,會回傳 hi
@@ -2321,7 +2321,7 @@ int firstTrue(int lo, int hi, const function<bool(int)>& ok) {
 </script>
 <div class="tip"><b>提示</b>「二分答案」是很常見的套路：題目問「最小的最大值」或「最少要多少」時，先猜一個答案 mid,寫 <code>ok(mid)</code> 檢查這個答案做不做得到，再用二分縮小範圍。</div>
 
-<h3>16.4 前綴和</h3>
+<h3>16.4 Prefix Sum(前綴和)</h3>
 <script type="text/plain" class="cpp" data-wrap="body">
 vector<int> nums = {2, 4, 1, 3};
 int n = nums.size();
@@ -2331,7 +2331,7 @@ for (int i = 0; i < n; i++) pre[i + 1] = pre[i] + nums[i];
 long long sum13 = pre[4] - pre[1];      // nums[1..3] = 4 + 1 + 3 = 8
 </script>
 
-<h3>16.5 網格 BFS(最短路徑)</h3>
+<h3>16.5 Grid BFS(網格 BFS：最短路徑)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 // 0 可以走、1 是牆，從左上走到右下的最少步數；走不到回傳 -1
 int shortestPath(vector<vector<int>>& grid) {
@@ -2356,7 +2356,7 @@ int shortestPath(vector<vector<int>>& grid) {
 }
 </script>
 
-<h3>16.6 回溯(DFS 列舉)</h3>
+<h3>16.6 Backtracking(回溯：DFS 列舉)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 // 列出所有子集合
 void backtrack(const vector<int>& nums, int start,
@@ -2371,7 +2371,7 @@ void backtrack(const vector<int>& nums, int start,
 // 呼叫:vector<int> path; vector<vector<int>> res; backtrack(nums, 0, path, res);
 </script>
 
-<h3>16.7 動態規劃</h3>
+<h3>16.7 Dynamic Programming(動態規劃)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 // 一維 DP:爬樓梯，一次走 1 或 2 階，共有幾種走法
 int climbStairs(int n) {
@@ -2405,7 +2405,7 @@ long long ways(int n) {
 // 每次呼叫前都要重設:memo.assign(n + 1, -1);
 </script>
 
-<h3>16.8 併查集(Union-Find)</h3>
+<h3>16.8 Union-Find(併查集)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 struct DSU {
     vector<int> parent, sz;
@@ -2456,7 +2456,7 @@ vector<long long> dijkstra(int n, const vector<vector<int>>& edges, int src) {
 }
 </script>
 
-<h3>16.10 拓撲排序</h3>
+<h3>16.10 Topological Sort(拓撲排序)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 // Kahn 演算法:edges[i] = {u, v} 代表 u 要在 v 之前；回傳空陣列代表有環
 vector<int> topoSort(int n, const vector<vector<int>>& edges) {
@@ -2476,7 +2476,7 @@ vector<int> topoSort(int n, const vector<vector<int>>& edges) {
 }
 </script>
 
-<h3>16.11 單調堆疊</h3>
+<h3>16.11 Monotonic Stack(單調堆疊)</h3>
 <script type="text/plain" class="cpp" data-wrap="top">
 // 每個元素右邊第一個比它大的值，沒有就是 -1
 vector<int> nextGreater(const vector<int>& a) {
@@ -2498,7 +2498,7 @@ vector<int> nextGreater(const vector<int>& a) {
 <h2>16. 常見題型模板</h2>
 <p class="lead">每個模板都是最精簡的寫法，實際題目再依需求修改。在 LeetCode 上這些都是 <code>class Solution</code> 裡的方法。</p>
 
-<h3>16.1 雙指標</h3>
+<h3>16.1 Two Pointers(雙指標)</h3>
 <script type="text/plain" class="java" data-wrap="jtop">
 // 在已排序的陣列中，找有沒有兩個數加起來等於 target
 boolean twoSumSorted(int[] a, int target) {
@@ -2513,7 +2513,7 @@ boolean twoSumSorted(int[] a, int target) {
 }
 </script>
 
-<h3>16.2 滑動視窗</h3>
+<h3>16.2 Sliding Window(滑動視窗)</h3>
 <script type="text/plain" class="java" data-wrap="jtop">
 // 最長的「不含重複字元」子字串長度
 int lengthOfLongestSubstring(String s) {
@@ -2532,7 +2532,7 @@ int lengthOfLongestSubstring(String s) {
 }
 </script>
 
-<h3>16.3 二分搜尋(找第一個成立的位置)</h3>
+<h3>16.3 Binary Search(二分搜尋：找第一個成立的位置)</h3>
 <script type="text/plain" class="java" data-wrap="jtop">
 // 前提:ok(x) 呈現「前面都 false、後面都 true」
 // 回傳第一個讓 ok(x) 為 true 的 x;若全部都是 false,會回傳 hi
@@ -2549,7 +2549,7 @@ int firstTrue(int lo, int hi, IntPredicate ok) {   // 需要 import java.util.fu
 </script>
 <div class="tip"><b>提示</b>「二分答案」是很常見的套路：題目問「最小的最大值」或「最少要多少」時，先猜一個答案 mid,寫 <code>ok(mid)</code> 檢查做不做得到，再用二分縮小範圍。</div>
 
-<h3>16.4 前綴和</h3>
+<h3>16.4 Prefix Sum(前綴和)</h3>
 <script type="text/plain" class="java" data-wrap="jbody">
 int[] nums = {2, 4, 1, 3};
 int n = nums.length;
@@ -2559,7 +2559,7 @@ for (int i = 0; i < n; i++) pre[i + 1] = pre[i] + nums[i];
 long sum13 = pre[4] - pre[1];           // nums[1..3] = 4 + 1 + 3 = 8
 </script>
 
-<h3>16.5 網格 BFS(最短路徑)</h3>
+<h3>16.5 Grid BFS(網格 BFS：最短路徑)</h3>
 <script type="text/plain" class="java" data-wrap="jtop">
 // 0 可以走、1 是牆，從左上走到右下的最少步數；走不到回傳 -1
 int shortestPath(int[][] grid) {
@@ -2586,7 +2586,7 @@ int shortestPath(int[][] grid) {
 }
 </script>
 
-<h3>16.6 回溯(DFS 列舉)</h3>
+<h3>16.6 Backtracking(回溯：DFS 列舉)</h3>
 <script type="text/plain" class="java" data-wrap="jtop">
 // 列出所有子集合
 void backtrack(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {
@@ -2601,7 +2601,7 @@ void backtrack(int[] nums, int start, List<Integer> path, List<List<Integer>> re
 </script>
 <div class="warn"><b>地雷</b>直接寫 <code>res.add(path)</code> 的話,<code>res</code> 裡存的全都是同一個 <code>path</code> 物件。回溯結束時 <code>path</code> 已經被清空，最後會得到一堆空的 List。</div>
 
-<h3>16.7 動態規劃</h3>
+<h3>16.7 Dynamic Programming(動態規劃)</h3>
 <script type="text/plain" class="java" data-wrap="jtop">
 // 一維 DP:爬樓梯，一次走 1 或 2 階，共有幾種走法
 int climbStairs(int n) {
@@ -2635,7 +2635,7 @@ long ways(int n) {
 // 每次呼叫前都要重設:memo = new long[n + 1]; Arrays.fill(memo, -1);
 </script>
 
-<h3>16.8 併查集(Union-Find)</h3>
+<h3>16.8 Union-Find(併查集)</h3>
 <script type="text/plain" class="java" data-wrap="jfile">
 class DSU {
     int[] parent, sz;
@@ -2695,7 +2695,7 @@ long[] dijkstra(int n, int[][] edges, int src) {
 }
 </script>
 
-<h3>16.10 拓撲排序</h3>
+<h3>16.10 Topological Sort(拓撲排序)</h3>
 <script type="text/plain" class="java" data-wrap="jtop">
 // Kahn 演算法:edges[i] = {u, v} 代表 u 要在 v 之前；回傳空陣列代表有環
 int[] topoSort(int n, int[][] edges) {
@@ -2716,7 +2716,7 @@ int[] topoSort(int n, int[][] edges) {
 }
 </script>
 
-<h3>16.11 單調堆疊</h3>
+<h3>16.11 Monotonic Stack(單調堆疊)</h3>
 <script type="text/plain" class="java" data-wrap="jtop">
 // 每個元素右邊第一個比它大的值，沒有就是 -1
 int[] nextGreater(int[] a) {
@@ -2737,7 +2737,7 @@ int[] nextGreater(int[] a) {
 <!--go--><div class="L go">
 <h2>16. 常見題型模板</h2>
 <p class="lead">每個模板都是最精簡的寫法，實際題目再依需求修改。</p>
-<h3>16.1 雙指標</h3>
+<h3>16.1 Two Pointers(雙指標)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 // 在已排序的陣列中，找有沒有兩個數加起來等於 target
 func twoSumSorted(a []int, target int) bool {
@@ -2756,7 +2756,7 @@ func twoSumSorted(a []int, target int) bool {
 	return false
 }
 </script>
-<h3>16.2 滑動視窗</h3>
+<h3>16.2 Sliding Window(滑動視窗)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 // 最長的「不含重複字元」子字串長度
 func lengthOfLongestSubstring(s string) int {
@@ -2773,7 +2773,7 @@ func lengthOfLongestSubstring(s string) int {
 	return best
 }
 </script>
-<h3>16.3 二分搜尋（找第一個成立的位置）</h3>
+<h3>16.3 Binary Search(二分搜尋：找第一個成立的位置)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 // 前提：ok(x) 呈現「前面都 false、後面都 true」
 // 回傳 [lo, hi) 中第一個讓 ok(x) 為 true 的 x；若全部都是 false，會回傳 hi
@@ -2792,7 +2792,7 @@ func firstTrue(lo, hi int, ok func(int) bool) int {
 // 等同標準函式庫的 lo + sort.Search(hi-lo, func(i int) bool { return ok(lo + i) })
 </script>
 <div class="tip"><b>提示</b>「二分答案」是很常見的套路：題目問「最小的最大值」或「最少要多少」時，先猜一個答案 mid，寫 <code>ok(mid)</code> 檢查做不做得到，再用二分縮小範圍。</div>
-<h3>16.4 前綴和</h3>
+<h3>16.4 Prefix Sum(前綴和)</h3>
 <script type="text/plain" class="go" data-wrap="body">
 nums := []int{2, 4, 1, 3}
 pre := make([]int, len(nums)+1) // pre[i] = 前 i 個元素的和
@@ -2802,7 +2802,7 @@ for i, x := range nums {
 l, r := 1, 3
 fmt.Println(pre[r+1] - pre[l]) // → 8：區間 [l, r]（含兩端）的和
 </script>
-<h3>16.5 網格 BFS（最短路徑）</h3>
+<h3>16.5 Grid BFS(網格 BFS：最短路徑)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 // 0 可以走、1 是牆，從左上走到右下的最少步數；走不到回傳 -1
 func shortestPath(grid [][]int) int {
@@ -2831,7 +2831,7 @@ func shortestPath(grid [][]int) int {
 	return -1
 }
 </script>
-<h3>16.6 回溯（DFS 列舉）</h3>
+<h3>16.6 Backtracking(回溯：DFS 列舉)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 // 列出所有子集合
 func subsets(nums []int) [][]int {
@@ -2851,7 +2851,7 @@ func subsets(nums []int) [][]int {
 }
 </script>
 <div class="warn"><b>地雷</b>直接寫 <code>res = append(res, path)</code>，存進去的 slice 都共用同一個底層陣列，之後會被覆寫。<b>麻煩的是小測資常常剛好是對的</b>，大一點才錯。</div>
-<h3>16.7 動態規劃</h3>
+<h3>16.7 Dynamic Programming(動態規劃)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 // 一維 DP：爬樓梯，一次走 1 或 2 階，共有幾種走法
 func climbStairs(n int) int {
@@ -2902,7 +2902,7 @@ func uniquePaths(m, n int) int {
 	return dfs(m-1, n-1)
 }
 </script>
-<h3>16.8 併查集（Union-Find）</h3>
+<h3>16.8 Union-Find(併查集)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 type DSU struct{ parent, size []int }
 
@@ -2935,7 +2935,7 @@ func (d *DSU) Union(a, b int) bool {
 	return true
 }
 </script>
-<h3>16.9 Dijkstra（加權最短路徑）</h3>
+<h3>16.9 Dijkstra(加權最短路徑)</h3>
 <script type="text/plain" class="go" data-wrap="heap">
 // 用到第 11 章的 item{dist, node} 和 minHeap
 // n 個節點，edges[i] = {u, v, w}，權重不能是負的；走不到的點會是 math.MaxInt
@@ -2967,7 +2967,7 @@ func dijkstra(n int, edges [][]int, src int) []int {
 	return dist
 }
 </script>
-<h3>16.10 拓撲排序</h3>
+<h3>16.10 Topological Sort(拓撲排序)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 // Kahn 演算法：edges[i] = {u, v} 代表 u 要在 v 之前；回傳 nil 代表有環
 func topoSort(n int, edges [][]int) []int {
@@ -2996,7 +2996,7 @@ func topoSort(n int, edges [][]int) []int {
 	return order
 }
 </script>
-<h3>16.11 單調堆疊</h3>
+<h3>16.11 Monotonic Stack(單調堆疊)</h3>
 <script type="text/plain" class="go" data-wrap="top">
 // 每個元素右邊第一個比它大的值，沒有就是 -1
 func nextGreater(a []int) []int {
@@ -3196,17 +3196,17 @@ fmt.Println(nilMap["x"], len(nilMap)) // → 0 0：讀 nil map 沒事，寫才�
 <p class="lead">以下是 LeetCode 上的經典題目，依題型由淺到深排列。每題做完後，對照本手冊的模板看看能不能寫得更精簡。</p>
 <table>
 <tr><th>題型</th><th>對應章節</th><th>建議題目(LeetCode 題名)</th></tr>
-<tr><td>陣列、雜湊</td><td>5、8</td><td>Two Sum、Contains Duplicate、Valid Anagram、Group Anagrams、Top K Frequent Elements</td></tr>
-<tr><td>雙指標</td><td>16.1</td><td>Valid Palindrome、Two Sum II、3Sum、Container With Most Water</td></tr>
-<tr><td>滑動視窗</td><td>16.2</td><td>Best Time to Buy and Sell Stock、Longest Substring Without Repeating Characters、Minimum Window Substring</td></tr>
-<tr><td>堆疊</td><td>10、16.11</td><td>Valid Parentheses、Min Stack、Daily Temperatures</td></tr>
-<tr><td>二分搜尋</td><td>12、16.3</td><td>Binary Search、Search in Rotated Sorted Array、Koko Eating Bananas</td></tr>
-<tr><td>鏈結串列</td><td>14</td><td>Reverse Linked List、Merge Two Sorted Lists、Linked List Cycle、Remove Nth Node From End of List</td></tr>
-<tr><td>樹</td><td>14</td><td>Maximum Depth of Binary Tree、Invert Binary Tree、Binary Tree Level Order Traversal、Validate Binary Search Tree</td></tr>
-<tr><td>堆積</td><td>11</td><td>Kth Largest Element in an Array、Merge k Sorted Lists、Find Median from Data Stream</td></tr>
-<tr><td>回溯</td><td>16.6</td><td>Subsets、Permutations、Combination Sum</td></tr>
-<tr><td>圖</td><td>16.5、16.8～16.10</td><td>Number of Islands、Course Schedule、Network Delay Time、Number of Provinces</td></tr>
-<tr><td>動態規劃</td><td>16.7</td><td>Climbing Stairs、House Robber、Coin Change、Longest Common Subsequence、Longest Increasing Subsequence</td></tr>
+<tr><td>Array &amp; Hashing(陣列、雜湊)</td><td>5、8</td><td>Two Sum(兩數之和)、Contains Duplicate(存在重複元素)、Valid Anagram(有效的字母異位詞)、Group Anagrams(字母異位詞分組)、Top K Frequent Elements(前 K 個高頻元素)</td></tr>
+<tr><td>Two Pointers(雙指標)</td><td>16.1</td><td>Valid Palindrome(驗證回文串)、Two Sum II(兩數之和 II)、3Sum(三數之和)、Container With Most Water(盛最多水的容器)</td></tr>
+<tr><td>Sliding Window(滑動視窗)</td><td>16.2</td><td>Best Time to Buy and Sell Stock(買賣股票的最佳時機)、Longest Substring Without Repeating Characters(無重複字元的最長子字串)、Minimum Window Substring(最小覆蓋子字串)</td></tr>
+<tr><td>Stack(堆疊)</td><td>10、16.11</td><td>Valid Parentheses(有效的括號)、Min Stack(最小堆疊)、Daily Temperatures(每日溫度)</td></tr>
+<tr><td>Binary Search(二分搜尋)</td><td>12、16.3</td><td>Binary Search(二分搜尋)、Search in Rotated Sorted Array(搜尋旋轉排序陣列)、Koko Eating Bananas(愛吃香蕉的珂珂)</td></tr>
+<tr><td>Linked List(鏈結串列)</td><td>14</td><td>Reverse Linked List(反轉鏈結串列)、Merge Two Sorted Lists(合併兩個有序鏈結串列)、Linked List Cycle(環形鏈結串列)、Remove Nth Node From End of List(刪除鏈結串列的倒數第 N 個節點)</td></tr>
+<tr><td>Tree(樹)</td><td>14</td><td>Maximum Depth of Binary Tree(二元樹的最大深度)、Invert Binary Tree(翻轉二元樹)、Binary Tree Level Order Traversal(二元樹的層序走訪)、Validate Binary Search Tree(驗證二元搜尋樹)</td></tr>
+<tr><td>Heap(堆積)</td><td>11</td><td>Kth Largest Element in an Array(陣列中的第 K 個最大元素)、Merge k Sorted Lists(合併 K 個升序鏈結串列)、Find Median from Data Stream(資料流的中位數)</td></tr>
+<tr><td>Backtracking(回溯)</td><td>16.6</td><td>Subsets(子集合)、Permutations(全排列)、Combination Sum(組合總和)</td></tr>
+<tr><td>Graph(圖)</td><td>16.5、16.8～16.10</td><td>Number of Islands(島嶼數量)、Course Schedule(課程表)、Network Delay Time(網路延遲時間)、Number of Provinces(省份數量)</td></tr>
+<tr><td>Dynamic Programming(動態規劃)</td><td>16.7</td><td>Climbing Stairs(爬樓梯)、House Robber(打家劫舍)、Coin Change(零錢兌換)、Longest Common Subsequence(最長共同子序列)、Longest Increasing Subsequence(最長遞增子序列)</td></tr>
 </table>
 <div class="tip"><b>建議節奏</b>每天 1～2 題。一題卡超過 30 分鐘就去看解法，理解後隔兩三天再自己重寫一次。重寫比多刷新題更有效。</div>
 <div class="done-row"><label><input type="checkbox" data-done="s19">讀完了</label></div>

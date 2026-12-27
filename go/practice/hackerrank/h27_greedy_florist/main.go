@@ -1,4 +1,4 @@
-// 27. 貪心的花商 Greedy Florist（中等）
+// 27. Greedy Florist(貪心的花商)（中等）
 // 題目：https://www.hackerrank.com/challenges/greedy-florist/problem
 // 測試：go test ./practice/hackerrank/h27_greedy_florist
 

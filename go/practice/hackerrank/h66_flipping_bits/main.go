@@ -1,4 +1,4 @@
-// 66. 翻轉位元 Flipping bits（簡單）
+// 66. Flipping bits(翻轉位元)（簡單）
 // 題目：https://www.hackerrank.com/challenges/flipping-bits/problem
 // 測試：go test ./practice/hackerrank/h66_flipping_bits
 

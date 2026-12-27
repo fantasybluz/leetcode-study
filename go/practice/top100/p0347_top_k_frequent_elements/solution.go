@@ -1,4 +1,4 @@
-// 347. 前 K 個高頻元素 Top K Frequent Elements（中等）
+// 347. Top K Frequent Elements(前 K 個高頻元素)（中等）
 // 題目：https://leetcode.com/problems/top-k-frequent-elements/
 // 測試：go test ./practice/top100/p0347_top_k_frequent_elements
 

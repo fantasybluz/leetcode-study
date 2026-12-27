@@ -1,4 +1,4 @@
-// 35. 最大子陣列和(取餘數) Maximum Subarray Sum（困難）
+// 35. Maximum Subarray Sum(最大子陣列和(取餘數))（困難）
 // 題目：https://www.hackerrank.com/challenges/maximum-subarray-sum/problem
 // 測試：go test ./practice/hackerrank/h35_maximum_subarray_sum
 

@@ -1,4 +1,4 @@
-// 52. 二元樹的高度 Tree: Height of a Binary Tree（簡單）
+// 52. Tree: Height of a Binary Tree(二元樹的高度)（簡單）
 // 題目：https://www.hackerrank.com/challenges/tree-height-of-a-binary-tree/problem
 // 測試：go test ./practice/hackerrank/h52_height_of_a_binary_tree
 
@@ -15,9 +15,17 @@ type node struct {
 	left, right *node
 }
 
-// 依 HackerRank 的方式插入 BST：小於等於往左，大於往右
+// 依題目的方式插入 BST：小於等於往左，大於往右
 func insert(root *node, data int) *node {
-	panic("TODO: 在這裡寫你的解法")
+	if root == nil {
+		return &node{data: data}
+	}
+	if data <= root.data {
+		root.left = insert(root.left, data)
+	} else {
+		root.right = insert(root.right, data)
+	}
+	return root
 }
 
 // HackerRank 上只要實作這個函式

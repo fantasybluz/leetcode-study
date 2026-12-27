@@ -1,4 +1,4 @@
-// 56. 平衡森林 Balanced Forest（困難）
+// 56. Balanced Forest(平衡森林)（困難）
 // 題目：https://www.hackerrank.com/challenges/balanced-forest/problem
 // 測試：go test ./practice/hackerrank/h56_balanced_forest
 

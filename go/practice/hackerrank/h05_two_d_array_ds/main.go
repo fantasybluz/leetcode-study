@@ -1,4 +1,4 @@
-// 5. 二維陣列沙漏 2D Array - DS（簡單）
+// 5. 2D Array - DS(二維陣列沙漏)（簡單）
 // 題目：https://www.hackerrank.com/challenges/2d-array/problem
 // 測試：go test ./practice/hackerrank/h05_two_d_array_ds
 

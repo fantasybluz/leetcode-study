@@ -1,4 +1,4 @@
-// 234. 回文鏈結串列 Palindrome Linked List（簡單）
+// 234. Palindrome Linked List(回文鏈結串列)（簡單）
 // 題目：https://leetcode.com/problems/palindrome-linked-list/
 // 測試：go test ./practice/top100/p0234_palindrome_linked_list
 

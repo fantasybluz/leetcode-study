@@ -1,4 +1,4 @@
-// 68. 朋友圈查詢 Friend Circle Queries（中等）
+// 68. Friend Circle Queries(朋友圈查詢)（中等）
 // 題目：https://www.hackerrank.com/challenges/friend-circle-queries/problem
 // 測試：go test ./practice/hackerrank/h68_friend_circle_queries
 

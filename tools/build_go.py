@@ -2,7 +2,8 @@
 """把 Go 內容放進網頁，並把模板程式碼帶進圖解演算法頁。可以重複執行：每次先清掉上一次放進去的內容再重放。
 
 來源：
-  go/top100、go/hackerrank      解答（有測試）
+  go/top100、go/hackerrank      推薦的解答（有測試）
+  tools/content/alts-*.txt      其他解法（由 check_alts.py 測試）
   tools/content/handbook.html   語法手冊的 Go 章節
   tools/content/drills*.txt     語法練習本的 Go 答案、Go 專屬題
   tools/content/cheat.txt       速查表的 Go 欄
@@ -14,13 +15,15 @@ import html
 import os
 import re
 
+import alts
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "tools", "content")
 HB = "leetcode-handbook.html"
 
 PKGS = {
     "bufio": "bufio", "cmp": "cmp", "heap": "container/heap", "fmt": "fmt", "math": "math", "bits": "math/bits",
-    "os": "os", "slices": "slices", "sort": "sort", "strconv": "strconv", "strings": "strings",
+    "list": "container/list", "os": "os", "rand": "math/rand", "slices": "slices", "sort": "sort", "strconv": "strconv", "strings": "strings",
 }
 
 NODE = """type node struct {
@@ -81,7 +84,7 @@ def mark(s):
 
 def clean(t):
     t = re.sub(r"<!--go-->.*?<!--/go-->", "", t, flags=re.S)
-    return re.sub(r' data-(?:tags|title)-go="[^"]*"', "", t)
+    return re.sub(r' data-(?:tags|title|names)-go="[^"]*"', "", t)
 
 
 def strip_comments(code):
@@ -133,6 +136,31 @@ def guide(t):
     return t[:i] + tb + t[j:]
 
 
+def solutions(items, code, cx, whole):
+    """Go 的解答區：由簡單到推薦排列，每個解法各自收合。code 是推薦的解答，whole 表示它是含 main 的完整程式"""
+    esc = lambda x: html.escape(x, quote=False)
+    if len(items) == 1:
+        return f'\n<p class="altnote"><b>{esc(items[0]["name"])}</b>　{esc(items[0]["why"])}</p>{script(code)}\n'
+    out = f'\n<p class="altnote">{len(items)} 種解法，從簡單開始排。先自己想，再一個一個打開看為什麼要改進。</p>\n'
+    after = False
+    for k, it in enumerate(items, 1):
+        best = "code" not in it
+        star = '<span class="best">推薦</span>' if best else '<span class="more">補充</span>' if after else ""
+        after = after or best
+        cost = cx if best else f'時間 <code>{esc(it["time"])}</code>　空間 <code>{esc(it["space"])}</code>'
+        body = f'<p>{esc(it["why"])}</p>\n'
+        if best:
+            body += script(code)
+        else:
+            src = alts.with_helpers(it["code"]) if whole else it["code"]
+            body += f'<p class="cx">送出後：{esc(it["verdict"])}</p>\n' + script(src).replace('class="go"', 'class="go" data-alt="1"')
+            if whole:
+                pk = "、".join(f"<code>{p}</code>" for p in imports_of(src))
+                body += '\n<p class="note">只要換掉這部分，讀輸入和 main 照用推薦解法的' + (f"；會用到的 import：{pk}" if pk else "") + "。</p>"
+        out += f'<details class="alt"><summary>解法 {k}　{esc(it["name"])}{star}<span class="cost">{cost}</span></summary>\n{body}\n</details>\n'
+    return out
+
+
 def problems(page, folder, file, prefix):
     t = clean(read(ROOT, page))
     srcs = {}
@@ -142,6 +170,8 @@ def problems(page, folder, file, prefix):
             code = re.sub(r"\Apackage \w+\n+", "", code)
         srcs[int(re.search(r"\d+", os.path.basename(d)).group())] = code
     used = set()
+    more = alts.load(folder)
+    assert set(more) == set(srcs), set(more) ^ set(srcs)
 
     def one(m):
         a = m.group(0)
@@ -150,9 +180,11 @@ def problems(page, folder, file, prefix):
         code = srcs[pid]
         tags = tags_of(code)
         attr = html.escape("|".join(x[0] for x in tags))
-        a = re.sub(r'( data-tags-java="[^"]*")', lambda k: k.group(1) + f' data-tags-go="{attr}"', a, count=1)
+        names = html.escape("|".join(x["name"] for x in more[pid]).lower())  # 讓搜尋也找得到其他解法
+        a = re.sub(r'( data-tags-java="[^"]*")', lambda k: k.group(1) + f' data-tags-go="{attr}" data-names-go="{names}"', a, count=1)
         a = re.sub(r'(<div class="tags L java">.*?</div>)', lambda k: k.group(1) + mark(tag_html(tags)), a, count=1, flags=re.S)
-        a, n = re.subn(r'(<div class="L java"><script.*?</script></div>)', lambda k: k.group(1) + mark('\n<div class="L go">' + script(code) + "</div>"), a, flags=re.S)
+        cx = re.search(r'<p class="cx">(時間 .*?)</p>', a).group(1)
+        a, n = re.subn(r'(<div class="L java"><script.*?</script></div>)', lambda k: k.group(1) + mark('\n<div class="L go">' + solutions(more[pid], code, cx, folder == "hackerrank") + "</div>"), a, flags=re.S)
         assert n == 1, (pid, n)
         return a
 
@@ -261,7 +293,7 @@ def handbook():
 
 
 def visual(hb, top):
-    """圖解頁的模板程式碼：<!--code:來源--> 的來源是手冊小節 16.x、手冊第 11 章 h11、熱題 100 的 pNNN，或 merge"""
+    """圖解頁的模板程式碼：<!--code:來源--> 的來源是手冊小節 16.x、手冊第 11 章 h11、熱題 100 的 pNNN（只取推薦解法，其他解法有 data-alt），或 merge"""
     page = "algorithm-visual.html"
     codes = {}
 

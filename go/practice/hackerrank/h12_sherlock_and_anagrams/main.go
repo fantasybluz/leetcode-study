@@ -1,4 +1,4 @@
-// 12. 福爾摩斯與變位詞 Sherlock and Anagrams（中等）
+// 12. Sherlock and Anagrams(福爾摩斯與變位詞)（中等）
 // 題目：https://www.hackerrank.com/challenges/sherlock-and-anagrams/problem
 // 測試：go test ./practice/hackerrank/h12_sherlock_and_anagrams
 
