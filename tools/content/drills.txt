@@ -1,0 +1,669 @@
+=== 2-1 | Go 的 int 在 64 位元平台就是 64 位元，直接乘不會溢位；用 int32 才要先轉型。
+a := 100000
+fmt.Println(a * a) // int 是 64 位元，不用另外轉型
+=== 2-2 | 和 C++、Java 一樣向 0 取整。
+x, m := -7, 2
+fmt.Println(x / m)
+fmt.Println(x % m)
+fmt.Println((x%m + m) % m) // 非負餘數
+=== 2-3 | 極值在 <code>math</code> 套件：<code>math.MaxInt32</code>、<code>math.MaxInt64</code>。
+fmt.Println(1 << 40)
+fmt.Println(math.MaxInt32)
+fmt.Println(math.MaxInt64)
+=== 2-4 | 字元加整數得到 <code>rune</code>，印出來是數字；要印字元用 <code>string(c)</code> 或 <code>%c</code>。
+const MOD = 1_000_000_007
+a, b := int32(123456789), int32(987654321)
+fmt.Println(int(a) * int(b) % MOD) // 先轉成 64 位元再乘
+c := 'a' + 2
+fmt.Println(string(c), c)
+fmt.Println(10 / 3)
+fmt.Printf("%.3f\n", 10.0/3)
+=== 3-1 | 用 <code>fmt.Fscan</code> 從 reader 讀，變數前面要加 <code>&amp;</code>。
+in := strings.NewReader("3 5") // 實際刷題時換成 bufio.NewReader(os.Stdin)
+var a, b int
+fmt.Fscan(in, &a, &b)
+fmt.Println(a + b)
+=== 3-2 | 
+in := strings.NewReader("4\n3 9 2 7")
+var n int
+fmt.Fscan(in, &n)
+sum, mx := 0, math.MinInt
+for i := 0; i < n; i++ {
+	var x int
+	fmt.Fscan(in, &x)
+	sum += x
+	mx = max(mx, x)
+}
+fmt.Println(sum, mx)
+=== 3-3 | 有整行輸入時，全程用 <code>bufio.Scanner</code> 逐行讀，就沒有殘留換行的問題。
+sc := bufio.NewScanner(strings.NewReader("2\nhello world\nfoo bar baz"))
+sc.Scan()
+n, _ := strconv.Atoi(sc.Text())
+for i := 0; i < n; i++ {
+	sc.Scan()
+	fmt.Println(len(strings.Fields(sc.Text())))
+}
+=== 3-4 | <code>Fscan</code> 讀到結尾會回傳錯誤，用它當結束條件。
+in := bufio.NewReader(strings.NewReader("1 2\n3 4\n5 6"))
+out := bufio.NewWriter(os.Stdout)
+defer out.Flush() // 忘了 Flush 就不會輸出
+for {
+	var a, b int
+	if _, err := fmt.Fscan(in, &a, &b); err != nil {
+		break
+	}
+	fmt.Fprintln(out, a*b)
+}
+=== 4-1 | 切片 <code>s[l:r]</code> 是左閉右開。
+s := "hello world"
+fmt.Println(s[6:])
+fmt.Println(s[3:7]) // [3, 7)
+=== 4-2 | Go 的 <code>==</code>、<code>&lt;</code> 直接比較字串內容。
+a := "abc"
+b := "ab"
+b += "c"
+fmt.Println(a == b)
+fmt.Println("apple" < "banana")
+=== 4-3 | 沒有內建的字串反轉：轉成 <code>[]byte</code> 再 <code>slices.Reverse</code>。
+s := "Hello123"
+b := []byte(s)
+slices.Reverse(b)
+fmt.Println(string(b))
+fmt.Println(strings.ToUpper(s))
+d := 0
+for _, c := range s {
+	if c >= '0' && c <= '9' {
+		d++
+	}
+}
+fmt.Println(d)
+=== 4-4 | <code>strings.Split</code> 會保留空欄位；<code>strings.Fields</code> 則是依空白切並忽略空的。
+parts := strings.Split("10,20,,30", ",")
+fmt.Println(len(parts))
+sum := 0
+keep := []string{}
+for _, p := range parts {
+	if p == "" {
+		continue
+	}
+	x, _ := strconv.Atoi(p)
+	sum += x
+	keep = append(keep, p)
+}
+fmt.Println(sum)
+fmt.Println(strings.Join(keep, "-"))
+=== 5-1 | 印 slice 會帶中括號；要純空白分隔，刷題時可以逐個印。
+a := make([]int, 5)
+for i := range a {
+	a[i] = i * i
+}
+for i, x := range a {
+	if i > 0 {
+		fmt.Print(" ")
+	}
+	fmt.Print(x)
+}
+fmt.Println()
+=== 5-2 | 二維 slice 每一列都要自己 <code>make</code>。
+g := make([][]int, 3)
+for i := range g {
+	g[i] = make([]int, 4)
+	for j := range g[i] {
+		g[i][j] = -1
+	}
+}
+g[1][2] = 7
+for _, row := range g {
+	fmt.Println(strings.Trim(fmt.Sprint(row), "[]")) // 小技巧：去掉中括號就是空白分隔
+}
+=== 5-3 | <code>slices.Insert</code>、<code>slices.Delete</code> 都回傳新的 slice，要接回來。
+v := []int{1, 2, 3}
+v = append(v, 4)
+v = slices.Insert(v, 1, 9)
+v = slices.Delete(v, 2, 3) // 刪掉 [2, 3)
+v = v[:len(v)-1]
+fmt.Println(strings.Trim(fmt.Sprint(v), "[]"))
+v = slices.DeleteFunc(v, func(x int) bool { return x == 9 }) // 依值刪除
+fmt.Println(strings.Trim(fmt.Sprint(v), "[]"))
+=== 5-4 | <code>b := a</code> 會共用底層陣列，要用 <code>slices.Clone</code>。
+a := []int{5, 3, 8, 1, 9}
+fmt.Println(strings.Trim(fmt.Sprint(a[1:4]), "[]"))
+sum := 0
+for _, x := range a {
+	sum += x
+}
+fmt.Println(sum)
+b := slices.Clone(a)
+b[0] = 100
+fmt.Println(a[0])
+=== 6-1 | 降冪：<code>sort.Sort(sort.Reverse(sort.IntSlice(a)))</code>，或升冪後 <code>slices.Reverse</code>。
+a := []int{5, 2, 9, 1}
+slices.Sort(a)
+fmt.Println(strings.Trim(fmt.Sprint(a), "[]"))
+sort.Sort(sort.Reverse(sort.IntSlice(a)))
+fmt.Println(strings.Trim(fmt.Sprint(a), "[]"))
+=== 6-2 | <code>sort.Slice</code> 的參數是索引，回傳「i 是否排在 j 前面」。
+v := []string{"pear", "fig", "apple", "kiwi", "banana"}
+sort.Slice(v, func(i, j int) bool {
+	if len(v[i]) != len(v[j]) {
+		return len(v[i]) < len(v[j])
+	}
+	return v[i] < v[j]
+})
+fmt.Println(strings.Join(v, " "))
+=== 6-3 | 
+a := [][]int{{1, 5}, {2, 3}, {1, 7}, {2, 9}}
+sort.Slice(a, func(i, j int) bool {
+	if a[i][0] != a[j][0] {
+		return a[i][0] < a[j][0]
+	}
+	return a[i][1] > a[j][1]
+})
+for _, r := range a {
+	fmt.Println(r[0], r[1])
+}
+=== 6-4 | <code>sort.Slice</code> 不穩定；要保留原順序用 <code>sort.SliceStable</code>。
+v := []int{30, 10, 20, 10}
+idx := make([]int, len(v))
+for i := range idx {
+	idx[i] = i
+}
+sort.SliceStable(idx, func(i, j int) bool { return v[idx[i]] < v[idx[j]] })
+fmt.Println(strings.Trim(fmt.Sprint(idx), "[]"))
+=== 7-1 | 沒有 pair，直接宣告 struct。
+type person struct {
+	name  string
+	score int
+}
+p := person{"amy", 90}
+fmt.Println(p.name, p.score)
+=== 7-2 | 
+type point struct{ x, y int }
+v := []point{{3, 1}, {1, 2}, {3, 0}, {1, 1}}
+sort.Slice(v, func(i, j int) bool {
+	if v[i].x != v[j].x {
+		return v[i].x < v[j].x
+	}
+	return v[i].y < v[j].y
+})
+for _, p := range v {
+	fmt.Println(p.x, p.y)
+}
+=== 7-3 | map 走訪順序不固定，要先取出 key 排序。
+t := struct {
+	name string
+	cnt  int
+	w    float64
+}{"bob", 3, 1.5}
+fmt.Println(t.name, t.cnt, t.w)
+m := map[string]int{"b": 2, "a": 1}
+keys := []string{}
+for k := range m {
+	keys = append(keys, k)
+}
+sort.Strings(keys)
+for _, k := range keys {
+	fmt.Printf("%s=%d\n", k, m[k])
+}
+=== 7-4 | 陣列 <code>[2]int</code> 可以比較，所以能直接當 key；slice 不行。
+s := map[[2]int]bool{}
+s[[2]int{1, 2}] = true
+s[[2]int{2, 1}] = true
+s[[2]int{1, 2}] = true
+fmt.Println(len(s))
+fmt.Println(s[[2]int{2, 1}])
+=== 8-1 | 
+cnt := map[string]int{}
+for _, w := range strings.Fields("a b a c b a") {
+	cnt[w]++
+}
+for _, k := range []string{"a", "b", "c"} {
+	fmt.Println(k, cnt[k])
+}
+=== 8-2 | Go 讀不存在的 key 只回傳零值，不會插入。
+m := map[string]int{}
+fmt.Println(m["x"], len(m))
+m["y"] += 5
+fmt.Println(m["y"], len(m))
+=== 8-3 | 用 <code>map[int]bool</code> 當集合。
+a := []int{3, 1, 4, 1, 5, 9, 5}
+seen := map[int]bool{}
+first := -1
+for _, x := range a {
+	if seen[x] && first == -1 {
+		first = x
+	}
+	seen[x] = true
+}
+fmt.Println(first)
+fmt.Println(len(seen))
+=== 8-4 | 索引可能是 0，所以一定要用 <code>ok</code> 判斷存不存在。
+nums, target := []int{2, 7, 11, 15}, 26
+pos := map[int]int{} // 值 → 索引
+for i, x := range nums {
+	if j, ok := pos[target-x]; ok {
+		fmt.Println(j, i)
+		break
+	}
+	pos[x] = i
+}
+m := map[string]int{"p": 1000, "q": 1000}
+fmt.Println(m["p"] == m["q"])
+=== 9-1 | 沒有 TreeMap：取出 key 排序後走訪。
+m := map[int]string{3: "c", 1: "a", 2: "b"}
+keys := make([]int, 0, len(m))
+for k := range m {
+	keys = append(keys, k)
+}
+sort.Ints(keys)
+for _, k := range keys {
+	fmt.Println(k, m[k])
+}
+fmt.Println(keys[0], keys[len(keys)-1])
+=== 9-2 | 已排序的 slice 加 <code>sort.SearchInts</code>（第一個 ≥ x 的索引）。
+s := []int{10, 20, 30, 40}
+fmt.Println(s[sort.SearchInts(s, 25)])     // >= 25
+fmt.Println(s[sort.SearchInts(s, 30+1)])   // > 30
+fmt.Println(s[sort.SearchInts(s, 25+1)-1]) // <= 25
+if i := sort.SearchInts(s, 10) - 1; i >= 0 { // < 10
+	fmt.Println(s[i])
+} else {
+	fmt.Println(-1)
+}
+=== 9-3 | 有序 slice 可以當 multiset。
+ms := []int{}
+for _, x := range []int{5, 3, 5, 1, 5} {
+	ms = slices.Insert(ms, sort.SearchInts(ms, x), x)
+}
+i := sort.SearchInts(ms, 5)
+ms = slices.Delete(ms, i, i+1) // 只刪一個 5
+fmt.Println(strings.Trim(fmt.Sprint(ms), "[]"))
+fmt.Println(sort.SearchInts(ms, 6) - sort.SearchInts(ms, 5))
+=== 9-4 | 
+s := []int{1, 5, 9, 14}
+res := []int{}
+for _, q := range []int{0, 6, 14, 20} {
+	i := sort.SearchInts(s, q) // 第一個 >= q
+	if i == len(s) || (i > 0 && q-s[i-1] <= s[i]-q) {
+		i-- // 沒有更大的，或左邊比較近（同距離取小）
+	}
+	res = append(res, s[i])
+}
+fmt.Println(strings.Trim(fmt.Sprint(res), "[]"))
+s = s[1:]
+fmt.Println(s[0])
+=== 10-1 | 用 slice 當堆疊。
+st := []int{1, 2, 3}
+for len(st) > 0 {
+	fmt.Print(st[len(st)-1])
+	st = st[:len(st)-1]
+	if len(st) > 0 {
+		fmt.Print(" ")
+	}
+}
+fmt.Println()
+=== 10-2 | 
+q := []int{1, 2, 3}
+q = q[1:]
+q = append(q, 4)
+fmt.Println(q[0], len(q))
+=== 10-3 | 
+pair := map[byte]byte{')': '(', ']': '[', '}': '{'}
+for _, s := range []string{"({[]})", "([)]"} {
+	st := []byte{}
+	ok := true
+	for i := 0; i < len(s); i++ {
+		if need, isClose := pair[s[i]]; !isClose {
+			st = append(st, s[i])
+		} else if len(st) == 0 || st[len(st)-1] != need {
+			ok = false
+			break
+		} else {
+			st = st[:len(st)-1]
+		}
+	}
+	fmt.Println(ok && len(st) == 0)
+}
+=== 10-4 | 前端 <code>dq[1:]</code>、尾端 <code>dq[:len(dq)-1]</code> 都是 O(1)。
+nums, k := []int{1, 3, -1, -3, 5, 3, 6, 7}, 3
+dq, res := []int{}, []int{} // dq 存索引
+for i, x := range nums {
+	for len(dq) > 0 && nums[dq[len(dq)-1]] <= x {
+		dq = dq[:len(dq)-1]
+	}
+	dq = append(dq, i)
+	if dq[0] <= i-k {
+		dq = dq[1:]
+	}
+	if i >= k-1 {
+		res = append(res, nums[dq[0]])
+	}
+}
+fmt.Println(strings.Trim(fmt.Sprint(res), "[]"))
+=== 11-1 | <code>Less</code> 寫成 <code>&gt;</code> 就是最大堆積。
+type maxHeap []int
+
+func (h maxHeap) Len() int           { return len(h) }
+func (h maxHeap) Less(i, j int) bool { return h[i] > h[j] }
+func (h maxHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *maxHeap) Push(x any)        { *h = append(*h, x.(int)) }
+func (h *maxHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &maxHeap{3, 1, 4, 1, 5}
+	heap.Init(h)
+	res := []int{}
+	for h.Len() > 0 {
+		res = append(res, heap.Pop(h).(int))
+	}
+	fmt.Println(strings.Trim(fmt.Sprint(res), "[]"))
+}
+=== 11-2 | 內嵌 <code>sort.IntSlice</code> 可以少寫三個方法。
+type intHeap struct{ sort.IntSlice }
+
+func (h *intHeap) Push(x any) { h.IntSlice = append(h.IntSlice, x.(int)) }
+func (h *intHeap) Pop() any {
+	old := h.IntSlice
+	x := old[len(old)-1]
+	h.IntSlice = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &intHeap{}
+	for _, x := range []int{3, 1, 4, 1, 5} {
+		heap.Push(h, x)
+	}
+	res := []int{}
+	for h.Len() > 0 {
+		res = append(res, heap.Pop(h).(int))
+	}
+	fmt.Println(strings.Trim(fmt.Sprint(res), "[]"))
+}
+=== 11-3 | 
+type item struct{ dist, node int }
+type minHeap []item
+
+func (h minHeap) Len() int { return len(h) }
+func (h minHeap) Less(i, j int) bool {
+	if h[i].dist != h[j].dist {
+		return h[i].dist < h[j].dist
+	}
+	return h[i].node < h[j].node
+}
+func (h minHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }
+func (h *minHeap) Push(x any)   { *h = append(*h, x.(item)) }
+func (h *minHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &minHeap{{5, 1}, {2, 2}, {9, 3}, {2, 0}}
+	heap.Init(h)
+	for h.Len() > 0 {
+		t := heap.Pop(h).(item)
+		fmt.Println(t.dist, t.node)
+	}
+}
+=== 11-4 | 
+type wordHeap []string
+
+func (h wordHeap) Len() int { return len(h) }
+func (h wordHeap) Less(i, j int) bool {
+	if len(h[i]) != len(h[j]) {
+		return len(h[i]) > len(h[j])
+	}
+	return h[i] < h[j]
+}
+func (h wordHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }
+func (h *wordHeap) Push(x any)   { *h = append(*h, x.(string)) }
+func (h *wordHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &wordHeap{"bb", "a", "ccc", "dd", "e"}
+	heap.Init(h)
+	res := []string{}
+	for h.Len() > 0 {
+		res = append(res, heap.Pop(h).(string))
+	}
+	fmt.Println(strings.Join(res, " "))
+}
+=== 12-1 | 整數沒有內建 abs；<code>math.Abs</code> 只收 float64。
+a := []int{4, -7, 2, 9, -1}
+sum := 0
+for _, x := range a {
+	sum += x
+}
+mn := slices.Min(a)
+fmt.Println(sum, slices.Max(a), mn, max(mn, -mn)) // 絕對值也可以寫成 max(x, -x)
+=== 12-2 | <code>sort.SearchInts(a, x)</code> 就是 lower_bound。
+a := []int{1, 3, 3, 3, 5, 8}
+lo := sort.SearchInts(a, 3)
+hi := sort.SearchInts(a, 3+1)
+fmt.Println(lo, hi, hi-lo)
+=== 12-3 | <code>slices.Compact</code> 只移除相鄰的重複，要先排序。
+v := []int{3, 1, 3, 2, 1}
+cnt := 0
+for _, x := range v {
+	if x == 3 {
+		cnt++
+	}
+}
+fmt.Println(cnt)
+slices.Sort(v)
+v = slices.Compact(v)
+fmt.Println(strings.Trim(fmt.Sprint(v), "[]"))
+=== 12-4 | 沒有 <code>next_permutation</code>，用回溯；輸入已排序時，產生順序就是字典序。
+s := "abc"
+path := []byte{}
+used := make([]bool, len(s))
+var dfs func()
+dfs = func() {
+	if len(path) == len(s) {
+		fmt.Println(string(path))
+		return
+	}
+	for i := range s {
+		if used[i] {
+			continue
+		}
+		used[i] = true
+		path = append(path, s[i])
+		dfs()
+		path = path[:len(path)-1]
+		used[i] = false
+	}
+}
+dfs()
+=== 13-1 | 
+add := func(a, b int) int { return a + b }
+square := func(x int) int { return x * x }
+fmt.Println(add(3, 4), square(5))
+=== 13-2 | Go 的閉包可以直接改外部變數。
+cnt, sum := 0, 0
+visit := func(x int) {
+	if x%2 == 0 {
+		cnt++
+		sum += x
+	}
+}
+for _, x := range []int{1, 2, 3, 4, 5, 6} {
+	visit(x)
+}
+fmt.Println(cnt, sum)
+=== 13-3 | 
+var memo [100]int
+
+func gcd(a, b int) int {
+	if b == 0 {
+		return a
+	}
+	return gcd(b, a%b)
+}
+
+func fact(n int) int {
+	if n <= 1 {
+		return 1
+	}
+	return n * fact(n-1)
+}
+
+func fib(n int) int {
+	if n <= 2 {
+		return 1
+	}
+	if memo[n] == 0 { // 還沒算過
+		memo[n] = fib(n-1) + fib(n-2)
+	}
+	return memo[n]
+}
+
+func main() {
+	fmt.Println(gcd(48, 18))
+	fmt.Println(fact(10))
+	fmt.Println(fib(50))
+}
+=== 13-4 | 遞迴閉包要先 <code>var dfs func(int)</code> 宣告，再指派。
+a := []string{"1", "2", "3"}
+cur := []string{}
+var dfs func(i int)
+dfs = func(i int) {
+	if i == len(a) {
+		fmt.Println("{" + strings.Join(cur, ",") + "}")
+		return
+	}
+	cur = append(cur, a[i]) // 選
+	dfs(i + 1)
+	cur = cur[:len(cur)-1] // 不選
+	dfs(i + 1)
+}
+dfs(0)
+=== 14-1 | 
+type node struct {
+	val  int
+	next *node
+}
+head := &node{1, &node{2, &node{3, nil}}}
+vals := []int{}
+for p := head; p != nil; p = p.next {
+	vals = append(vals, p.val)
+}
+fmt.Println(strings.Trim(fmt.Sprint(vals), "[]"))
+=== 14-2 | 
+type node struct {
+	val  int
+	next *node
+}
+
+func reverseList(head *node) *node {
+	var prev *node
+	for head != nil {
+		nxt := head.next
+		head.next = prev
+		prev = head
+		head = nxt
+	}
+	return prev
+}
+
+func main() {
+	var head *node
+	for i := 5; i >= 1; i-- { // 從尾巴往前建，每次插在最前面
+		head = &node{i, head}
+	}
+	vals := []int{}
+	for p := reverseList(head); p != nil; p = p.next {
+		vals = append(vals, p.val)
+	}
+	fmt.Println(strings.Trim(fmt.Sprint(vals), "[]"))
+}
+=== 14-3 | 
+@BST
+func inorder(root *node) []int {
+	if root == nil {
+		return nil
+	}
+	res := append(inorder(root.left), root.val)
+	return append(res, inorder(root.right)...)
+}
+
+func height(root *node) int {
+	if root == nil {
+		return 0
+	}
+	return 1 + max(height(root.left), height(root.right))
+}
+
+func main() {
+	var root *node
+	for _, v := range []int{5, 3, 8, 1, 4, 9} {
+		root = insert(root, v)
+	}
+	fmt.Println(strings.Trim(fmt.Sprint(inorder(root)), "[]"))
+	fmt.Println(height(root))
+}
+=== 14-4 | 每一輪開一個 <code>next</code> 裝下一層，不用記層數。
+@BST
+func main() {
+	var root *node
+	for _, v := range []int{5, 3, 8, 1, 4, 9} {
+		root = insert(root, v)
+	}
+	for q := []*node{root}; len(q) > 0; {
+		next, vals := []*node{}, []int{}
+		for _, t := range q {
+			vals = append(vals, t.val)
+			if t.left != nil {
+				next = append(next, t.left)
+			}
+			if t.right != nil {
+				next = append(next, t.right)
+			}
+		}
+		fmt.Println(strings.Trim(fmt.Sprint(vals), "[]"))
+		q = next
+	}
+}
+=== 15-1 | <code>math/bits</code> 的函式收無號整數。
+n := 13
+fmt.Println(bits.OnesCount(uint(n)), n&1, n>>1, n<<2)
+=== 15-2 | <code>int</code> 是 64 位元，直接寫 <code>1 &lt;&lt; 40</code>。
+x := 1<<40 | 5
+fmt.Println(x)
+fmt.Println(x >> 40 & 1)
+fmt.Println(x >> 3 & 1)
+=== 15-3 | Go 的位元運算優先於 <code>==</code>，不用加括號。
+s := "abc"
+for mask := 0; mask < 1<<len(s); mask++ {
+	sub := ""
+	for i := range s {
+		if mask>>i&1 == 1 {
+			sub += string(s[i])
+		}
+	}
+	if sub == "" {
+		sub = "-"
+	}
+	fmt.Println(sub)
+}
+=== 15-4 | 沒有 <code>&gt;&gt;&gt;</code>，邏輯右移要先轉成 <code>uint32</code>。
+x := int32(-8)
+fmt.Println(x >> 1)
+fmt.Println(uint32(x) >> 1) // 邏輯右移
+y := 12
+fmt.Println(y & -y)
+fmt.Println(y & (y - 1))
+fmt.Println(bits.TrailingZeros(uint(y)))

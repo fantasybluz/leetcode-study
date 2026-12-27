@@ -1,0 +1,1231 @@
+@@ s0 | 0. 怎麼用這份手冊
+<h2>0. 怎麼用這份手冊</h2>
+<p class="lead">這份手冊只講<b>刷題會用到的 Go</b>，不講 goroutine、channel、套件管理這些工程面的東西。</p>
+<ul class="compact">
+  <li>趕時間就先看下一節「<a href="#gofluent" style="color:var(--accent)">Go 必熟語法</a>」，把 30 個寫法練到不用查。</li>
+  <li>第 1～15 章是語法與標準函式庫，第 16 章是題型模板，第 17 章是常見地雷。</li>
+  <li>Go 的標準函式庫比 C++、Java 精簡：<b>沒有 set、沒有 TreeMap、堆積要自己補五個方法</b>。這幾章務必看過。</li>
+  <li>註解裡 <code>// → 值</code> 代表那一行實際印出來的結果，都執行核對過。</li>
+</ul>
+<h3>複雜度速查：看 n 的範圍反推該用什麼演算法</h3>
+<p>Go 的速度介於 C++ 和 Java 之間，一秒大約可以跑 10<sup>8</sup> 次簡單運算：</p>
+<table>
+<tr><th>n 的上限</th><th>可接受的複雜度</th><th>常見做法</th></tr>
+<tr><td>≤ 10</td><td>O(n!)</td><td>全排列、暴力回溯</td></tr>
+<tr><td>≤ 20</td><td>O(2<sup>n</sup>)</td><td>子集合列舉、位元遮罩</td></tr>
+<tr><td>≤ 500</td><td>O(n<sup>3</sup>)</td><td>三層迴圈、區間 DP、Floyd</td></tr>
+<tr><td>≤ 5,000</td><td>O(n<sup>2</sup>)</td><td>兩層迴圈、二維 DP</td></tr>
+<tr><td>≤ 10<sup>5</sup> ～ 10<sup>6</sup></td><td>O(n log n)</td><td>排序、二分、堆積</td></tr>
+<tr><td>≤ 10<sup>7</sup></td><td>O(n)</td><td>雙指標、滑動視窗、雜湊、前綴和</td></tr>
+<tr><td>更大（如 10<sup>18</sup>）</td><td>O(log n) 或 O(1)</td><td>二分答案、數學公式、快速冪</td></tr>
+</table>
+<h3>本機練習環境</h3>
+<script type="text/plain" class="go" data-wrap="shell">
+go run main.go < input.txt      # 編譯並執行
+gofmt -w main.go                # 自動排版
+go test ./practice/top100/p0001_two_sum    # 跑這個 repo 的練習題測試
+</script>
+<div class="tip"><b>版本</b><code>min</code>、<code>max</code>、<code>clear</code> 內建函式和 <code>slices</code>、<code>maps</code> 套件要 Go 1.21 以上；<code>for i := range 10</code> 要 1.22 以上。遇到平台版本較舊而編譯失敗時，自己補 <code>min</code>／<code>max</code>，排序改用 <code>sort</code> 套件。</div>
+@@ gofluent | ★ Go 必熟語法
+<h2>★ Go 刷題必熟語法</h2>
+<p class="lead">下面 30 個寫法涵蓋絕大多數題目。目標是<b>看到左欄就能直接寫出右欄</b>；卡住的再回對應章節看，並到<a href="syntax-drills.html#tgo" style="color:var(--accent)">語法練習本的 Go 專屬題</a>動手練。</p>
+<table>
+<tr><th>#</th><th>要做的事</th><th>Go 寫法</th><th>章</th></tr>
+<tr><td>1</td><td>宣告並推斷型別</td><td><code>x := 0</code>；一次多個 <code>l, r := 0, len(a)-1</code></td><td>2</td></tr>
+<tr><td>2</td><td>交換</td><td><code>a[i], a[j] = a[j], a[i]</code></td><td>5</td></tr>
+<tr><td>3</td><td>while 迴圈</td><td><code>for l &lt; r { … }</code>；無窮迴圈 <code>for { … }</code></td><td>7</td></tr>
+<tr><td>4</td><td>走訪索引和值</td><td><code>for i, x := range a</code>；只要值 <code>for _, x := range a</code></td><td>7</td></tr>
+<tr><td>5</td><td>最大、最小</td><td><code>best = max(best, x)</code>；可放多個 <code>min(a, b, c)</code></td><td>12</td></tr>
+<tr><td>6</td><td>無限大</td><td><code>math.MaxInt</code>、<code>math.MinInt</code></td><td>2</td></tr>
+<tr><td>7</td><td>長度 n、全為 0</td><td><code>dp := make([]int, n)</code></td><td>5</td></tr>
+<tr><td>8</td><td>二維表格</td><td><code>g := make([][]int, m)</code>，再 <code>for i := range g { g[i] = make([]int, n) }</code></td><td>5</td></tr>
+<tr><td>9</td><td>加到尾端</td><td><code>a = append(a, x)</code>（一定要接回來）</td><td>5</td></tr>
+<tr><td>10</td><td>複製一份</td><td><code>slices.Clone(path)</code> 或 <code>append([]int{}, path...)</code></td><td>5</td></tr>
+<tr><td>11</td><td>堆疊：看頂、彈出</td><td><code>st[len(st)-1]</code>、<code>st = st[:len(st)-1]</code></td><td>10</td></tr>
+<tr><td>12</td><td>佇列：取出</td><td><code>x := q[0]; q = q[1:]</code></td><td>10</td></tr>
+<tr><td>13</td><td>BFS 一層一層走</td><td><code>for sz := len(q); sz &gt; 0; sz--</code></td><td>10</td></tr>
+<tr><td>14</td><td>計數</td><td><code>cnt[x]++</code>（不存在時從 0 開始）</td><td>8</td></tr>
+<tr><td>15</td><td>查 key 在不在</td><td><code>if v, ok := m[k]; ok { … }</code></td><td>8</td></tr>
+<tr><td>16</td><td>集合</td><td><code>seen := map[int]bool{}</code>，<code>if seen[x]</code></td><td>8</td></tr>
+<tr><td>17</td><td>分組</td><td><code>g[k] = append(g[k], v)</code>（不用先建立）</td><td>8</td></tr>
+<tr><td>18</td><td>刪除 key</td><td><code>delete(m, k)</code></td><td>8</td></tr>
+<tr><td>19</td><td>字母計數、可比較的 key</td><td><code>var cnt [26]int; cnt[s[i]-'a']++</code></td><td>4</td></tr>
+<tr><td>20</td><td>座標當 key</td><td><code>[2]int{r, c}</code> 或 <code>struct{ r, c int }</code></td><td>6</td></tr>
+<tr><td>21</td><td>排序</td><td><code>slices.Sort(a)</code> 或 <code>sort.Ints(a)</code></td><td>5</td></tr>
+<tr><td>22</td><td>自訂排序</td><td><code>sort.Slice(a, func(i, j int) bool { return a[i][0] &lt; a[j][0] })</code></td><td>5</td></tr>
+<tr><td>23</td><td>二分搜尋</td><td><code>i := sort.Search(n, func(i int) bool { return a[i] &gt;= x })</code></td><td>12</td></tr>
+<tr><td>24</td><td>修改字串</td><td><code>b := []byte(s)</code>，改完 <code>string(b)</code></td><td>4</td></tr>
+<tr><td>25</td><td>大量串接字串</td><td><code>var sb strings.Builder; sb.WriteByte(c); sb.String()</code></td><td>4</td></tr>
+<tr><td>26</td><td>數字和字串互轉</td><td><code>strconv.Itoa(n)</code>、<code>n, _ := strconv.Atoi(s)</code></td><td>4</td></tr>
+<tr><td>27</td><td>函式內遞迴</td><td><code>var dfs func(i int)</code>，再 <code>dfs = func(i int) { … }</code></td><td>13</td></tr>
+<tr><td>28</td><td>建節點、空指標</td><td><code>&amp;ListNode{Val: 1, Next: head}</code>、<code>nil</code></td><td>14</td></tr>
+<tr><td>29</td><td>堆積</td><td><code>container/heap</code> 五個方法：Len、Less、Swap、Push、Pop</td><td>11</td></tr>
+<tr><td>30</td><td>快速輸入輸出</td><td><code>bufio.NewReader</code>＋<code>fmt.Fscan</code>、<code>bufio.NewWriter</code>＋<code>defer out.Flush()</code></td><td>3</td></tr>
+</table>
+<h3>把這些寫法串起來</h3>
+<p>這段程式用到上面一半以上的寫法，能不看答案重寫一次，就可以開始刷題了：</p>
+<script type="text/plain" class="go" data-wrap="full">
+package main
+
+import (
+	"fmt"
+	"sort"
+	"strings"
+)
+
+// 統計單字次數，依次數由多到少、同次數依字典序，取前 k 個
+func topWords(text string, k int) []string {
+	cnt := make(map[string]int)
+	for _, w := range strings.Fields(text) {
+		cnt[w]++
+	}
+	words := make([]string, 0, len(cnt))
+	for w := range cnt {
+		words = append(words, w)
+	}
+	sort.Slice(words, func(i, j int) bool {
+		if a, b := cnt[words[i]], cnt[words[j]]; a != b {
+			return a > b
+		}
+		return words[i] < words[j]
+	})
+	return words[:min(k, len(words))]
+}
+
+func main() {
+	fmt.Println(topWords("go is fun and go is fast go", 2)) // → [go is]
+}
+</script>
+<div class="tip"><b>肌肉記憶優先順序</b>最容易寫錯的是第 9（append 要接回來）、10（回溯要複製）、15（comma ok）、27（遞迴閉包要先宣告）、29（heap 五個方法）。先把這五個練熟。</div>
+@@ s1 | 1. 程式骨架
+<h2>1. 程式骨架：LeetCode 與 HackerRank 不一樣</h2>
+<h3>LeetCode：只寫函式</h3>
+<p>Go 版沒有 <code>class Solution</code>，就是一個普通函式。常用標準函式庫平台會自動引入，自己寫 <code>import</code> 也可以。</p>
+<script type="text/plain" class="go" data-wrap="top">
+func twoSum(nums []int, target int) []int {
+	seen := make(map[int]int) // 值 -> 索引
+	for i, x := range nums {
+		if j, ok := seen[target-x]; ok {
+			return []int{j, i}
+		}
+		seen[x] = i
+	}
+	return nil // nil slice 可以直接當空陣列回傳
+}
+</script>
+<h3>設計類題目：struct + 方法</h3>
+<p>LRU Cache、Min Stack 這類題目，平台會呼叫 <code>Constructor()</code> 和各個方法。方法的接收者要用<b>指標</b> <code>*T</code>，修改才會留下來。</p>
+<script type="text/plain" class="go" data-wrap="top">
+type Counter struct {
+	cnt map[int]int
+}
+
+func Constructor() Counter {
+	return Counter{cnt: make(map[int]int)} // map 一定要 make，否則寫入會 panic
+}
+
+func (c *Counter) Add(x int)     { c.cnt[x]++ }
+func (c *Counter) Get(x int) int { return c.cnt[x] }
+</script>
+<h3>HackerRank：自己讀輸入、自己印輸出</h3>
+<script type="text/plain" class="go" data-wrap="full">
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
+
+func main() {
+	in := bufio.NewReader(os.Stdin)
+	out := bufio.NewWriter(os.Stdout)
+	defer out.Flush() // 忘了 Flush 就什麼都不會印出來
+
+	var n int
+	fmt.Fscan(in, &n) // 記得加 &
+	sum := 0
+	for i := 0; i < n; i++ {
+		var x int
+		fmt.Fscan(in, &x)
+		sum += x
+	}
+	fmt.Fprintln(out, sum)
+}
+</script>
+<div class="warn"><b>地雷</b>宣告了卻沒用到的<b>區域變數</b>和 <b>import</b> 在 Go 是編譯錯誤，不是警告。除錯時想暫時留著變數，寫 <code>_ = x</code>。</div>
+<div class="tip"><b>提示</b>HackerRank 的 Go 範本參數多半是 <code>int32</code>／<code>int64</code>。Go 不會自動轉型，本手冊的解答用 <code>int</code>，貼上時請照範本的簽名轉換。</div>
+@@ s2 | 2. 型別與溢位
+<h2>2. 型別與溢位</h2>
+<p>Go 的 <code>int</code> 在 64 位元平台（LeetCode、HackerRank 都是）就是 64 位元，所以<b>大部分題目直接用 <code>int</code> 不會溢位</b>，這是比 C++、Java 省事的地方。</p>
+<table>
+<tr><th>型別</th><th>範圍</th><th>什麼時候用</th></tr>
+<tr><td><code>int</code></td><td>約 ±9.2 × 10<sup>18</sup></td><td>預設都用它</td></tr>
+<tr><td><code>int32</code></td><td>約 ±2.1 × 10<sup>9</sup></td><td>HackerRank 範本，或題目要求模擬 32 位元</td></tr>
+<tr><td><code>uint32</code></td><td>0 ～ 約 4.2 × 10<sup>9</sup></td><td>位元題、邏輯右移</td></tr>
+<tr><td><code>float64</code></td><td>約 15 位有效數字</td><td>需要小數的題目</td></tr>
+<tr><td><code>byte</code>（<code>uint8</code>）</td><td>0 ～ 255</td><td><code>s[i]</code> 的型別</td></tr>
+<tr><td><code>rune</code>（<code>int32</code>）</td><td>一個 Unicode 字元</td><td><code>for _, c := range s</code> 的 <code>c</code></td></tr>
+<tr><td><code>bool</code></td><td>true / false</td><td>不能當 0/1 用</td></tr>
+</table>
+<script type="text/plain" class="go" data-wrap="body">
+a := 100000
+fmt.Println(a * a)              // → 10000000000
+fmt.Println(math.MaxInt32)      // → 2147483647
+best, low := math.MinInt, math.MaxInt // 當作無限小、無限大
+fmt.Println(best < low)         // → true
+
+var small int32 = math.MaxInt32
+small++                         // int32 溢位不會報錯，默默繞回負數
+fmt.Println(small)              // → -2147483648
+
+const MOD = 1_000_000_007       // 數字可以用底線分隔
+x := -3
+fmt.Println((x%MOD + MOD) % MOD) // → 1000000004
+fmt.Println(-7/2, -7%2)         // → -3 -1
+fmt.Println((7 + 2 - 1) / 2)    // → 4
+
+n := 7
+fmt.Println(n / 2)              // → 3
+fmt.Println(float64(n) / 2)     // → 3.5
+fmt.Println(int(3.99 * float64(n))) // → 27
+</script>
+<div class="warn"><b>地雷</b>不同型別<b>不會自動轉換</b>：<code>int</code> 加 <code>int32</code>、<code>int</code> 乘 <code>float64</code> 都編譯不過，要自己寫 <code>int(x)</code>、<code>float64(x)</code>。</div>
+<div class="warn"><b>地雷</b><code>math.Max</code>、<code>math.Abs</code> 只收 <code>float64</code>。整數用內建的 <code>max</code>／<code>min</code>，絕對值自己寫 <code>if x &lt; 0 { x = -x }</code>。</div>
+<div class="tip"><b>沒初始化也安全</b><code>var x int</code> 是 0，<code>string</code> 是 <code>""</code>，<code>bool</code> 是 <code>false</code>，指標、slice、map 是 <code>nil</code>。這叫「零值」。</div>
+@@ s3 | 3. 輸入輸出
+<h2>3. 輸入輸出（HackerRank 必備）</h2>
+<h3>通用版：bufio + fmt.Fscan</h3>
+<p><code>Fscan</code> 會自動跳過空白和換行，大多數題目用這個就夠了。</p>
+<script type="text/plain" class="go" data-wrap="body">
+in := bufio.NewReader(os.Stdin)
+out := bufio.NewWriter(os.Stdout)
+defer out.Flush()
+
+var n int
+var name string
+fmt.Fscan(in, &n, &name) // 一次讀多個，型別由變數決定
+
+a := make([]int, n)
+for i := range a {
+	fmt.Fscan(in, &a[i])
+}
+
+for { // 讀到輸入結束為止
+	var x int
+	if _, err := fmt.Fscan(in, &x); err != nil {
+		break
+	}
+	fmt.Fprintln(out, x)
+}
+fmt.Fprintf(out, "%.6f\n", 3.14159265) // 固定印 6 位小數
+</script>
+<h3>要讀整行：bufio.Scanner</h3>
+<script type="text/plain" class="go" data-wrap="body">
+sc := bufio.NewScanner(os.Stdin)
+sc.Buffer(make([]byte, 1<<20), 1<<20) // 單行可能超過 64KB 時一定要加大
+for sc.Scan() {                       // 讀到結尾會回傳 false
+	line := sc.Text()             // 不含換行字元
+	words := strings.Fields(line) // 依空白切開，連續空白也沒問題
+	fmt.Println(len(words))
+}
+</script>
+<h3>資料量很大（10<sup>6</sup> 個以上）：逐字切割</h3>
+<script type="text/plain" class="go" data-wrap="body">
+sc := bufio.NewScanner(os.Stdin)
+sc.Buffer(make([]byte, 1<<20), 1<<20)
+sc.Split(bufio.ScanWords) // 每次 Scan 讀一個字，比 Fscan 快很多
+readInt := func() int {
+	sc.Scan()
+	x, _ := strconv.Atoi(sc.Text())
+	return x
+}
+n := readInt()
+fmt.Println(n)
+</script>
+<div class="warn"><b>地雷</b>直接用 <code>fmt.Scan</code>（沒有 bufio）每次都碰作業系統，10<sup>5</sup> 筆以上很容易逾時。</div>
+<div class="warn"><b>地雷</b><code>Scanner</code> 預設單行上限 64KB，超過時 <code>Scan()</code> 直接回傳 <code>false</code>，看起來像讀不到資料。同一個 <code>os.Stdin</code> 也不要混用兩個 Reader／Scanner，前一個會先把資料讀進自己的緩衝區。</div>
+@@ s4 | 4. string、[]byte、rune
+<h2>4. string、[]byte、rune</h2>
+<p><code>string</code> <b>不能修改</b>。要改字元時轉成 <code>[]byte</code>。刷題的字串幾乎都是 ASCII，用 <code>s[i]</code> 就好。</p>
+<script type="text/plain" class="go" data-wrap="body">
+s := "hello"
+fmt.Println(len(s), s[1:4], s[:2], s[2:]) // → 5 ell he llo
+fmt.Println(s[0], string(s[0]))           // → 104 h
+fmt.Println(s == "hello", "apple" < "banana") // → true true
+
+fmt.Println(strings.Index(s, "lo"), strings.Contains(s, "ell")) // → 3 true
+fmt.Println(strings.ToUpper(s), strings.Repeat("x", 3)) // → HELLO xxx
+fmt.Println(strings.TrimSpace("  hi  "), strings.HasPrefix(s, "he")) // → hi true
+fmt.Println(strings.Split("a,b,,c", ","), len(strings.Split("a,b,,c", ","))) // → [a b  c] 4
+fmt.Println(strings.Fields("  a  b c "), strings.Join([]string{"a", "b"}, "-")) // → [a b c] a-b
+
+n, _ := strconv.Atoi("123") // 字串轉 int；第二個回傳值是錯誤
+fmt.Println(n+1, strconv.Itoa(456)+"!") // → 124 456!
+
+b := []byte(s) // 要修改或排序，先轉 []byte
+b[0] = 'H'
+fmt.Println(string(b)) // → Hello
+slices.Sort(b)
+fmt.Println(string(b)) // → Hello：剛好已排序，大寫的編碼比小寫小
+</script>
+<h3>字元判斷與計算</h3>
+<script type="text/plain" class="go" data-wrap="body">
+c := byte('e')
+fmt.Println(c-'a', string('a'+2)) // → 4 c
+fmt.Println(int('7' - '0'))       // → 7
+isDigit := c >= '0' && c <= '9'
+isLower := c >= 'a' && c <= 'z'
+fmt.Println(isDigit, isLower) // → false true
+fmt.Println(string(c - 'a' + 'A')) // → E
+
+var cnt [26]int // 字母計數：陣列自動是 0
+for _, ch := range "leetcode" {
+	cnt[ch-'a']++
+}
+fmt.Println(cnt['e'-'a']) // → 3
+</script>
+<h3>大量串接：strings.Builder</h3>
+<script type="text/plain" class="go" data-wrap="body">
+var sb strings.Builder
+for i := 0; i < 3; i++ {
+	sb.WriteString("ab")
+	sb.WriteByte('-')
+}
+fmt.Println(sb.String(), sb.Len()) // → ab-ab-ab- 9
+</script>
+<div class="warn"><b>地雷</b><code>string(65)</code> 是 <code>"A"</code>，不是 <code>"65"</code>。數字轉字串要用 <code>strconv.Itoa</code>。</div>
+<div class="warn"><b>地雷</b>字串含中文時，<code>len(s)</code> 是位元組數，<code>s[i]</code> 只拿到半個字；要先轉 <code>[]rune(s)</code>。<code>for i, c := range s</code> 的 <code>c</code> 是 <code>rune</code>，和 <code>s[i]</code>（<code>byte</code>）比較前要先轉型。</div>
+<div class="tip"><b>提示</b>在迴圈裡寫 <code>s += "x"</code> 每次都建新字串，總共 O(n<sup>2</sup>)，改用 <code>strings.Builder</code> 或 <code>[]byte</code> 加 <code>append</code>。</div>
+@@ s5 | 5. 陣列與 slice
+<h2>5. 陣列與 slice</h2>
+<p>平常說的「陣列」在 Go 幾乎都用 <b>slice</b> <code>[]int</code>。slice 只是一個小標頭（指標、長度、容量），指向底層陣列；<b>看懂這件事，就能避開 Go 刷題最多的 bug</b>。</p>
+<script type="text/plain" class="go" data-wrap="body">
+a := make([]int, 5)     // 5 個 0
+b := []int{3, 1, 2}     // 直接給初值
+c := make([]int, 0, 10) // 長度 0、容量 10：知道大概多長時先留空間
+c = append(c, 7, 8)
+fmt.Println(len(a), len(b), len(c), cap(c)) // → 5 3 2 10
+
+grid := make([][]int, 3) // 3 列 4 行；每一列都要自己 make
+for i := range grid {
+	grid[i] = make([]int, 4)
+}
+grid[1][2] = 7
+fmt.Println(grid) // → [[0 0 0 0] [0 0 7 0] [0 0 0 0]]
+
+for i := range a {
+	a[i] = -1 // 沒有 fill，用迴圈填值
+}
+fmt.Println(a[1:3], a[:2], a[3:]) // → [-1 -1] [-1 -1] [-1 -1]
+</script>
+<h3>增刪與複製</h3>
+<script type="text/plain" class="go" data-wrap="body">
+v := []int{1, 2, 3, 4}
+v = append(v, 5)                // 尾端加入
+v = v[:len(v)-1]                // 刪掉最後一個
+v = slices.Insert(v, 1, 9)      // 在索引 1 插入
+fmt.Println(v)                  // → [1 9 2 3 4]
+v = slices.Delete(v, 2, 3)      // 刪掉索引 [2, 3)
+fmt.Println(v)                  // → [1 9 3 4]
+v = append(v[:1], v[2:]...)     // 不靠 slices 套件刪掉索引 1
+fmt.Println(v)                  // → [1 3 4]
+
+w := slices.Clone(v)            // 真正的複製
+w[0] = 100
+fmt.Println(v[0], slices.Equal(v, w)) // → 1 false
+slices.Reverse(v)
+fmt.Println(v, slices.Max(v), slices.Contains(v, 3)) // → [4 3 1] 4 true
+</script>
+<h3>排序</h3>
+<script type="text/plain" class="go" data-wrap="body">
+a := []int{3, 1, 2}
+slices.Sort(a) // 或 sort.Ints(a)
+fmt.Println(a) // → [1 2 3]
+sort.Sort(sort.Reverse(sort.IntSlice(a))) // 由大到小
+fmt.Println(a)                            // → [3 2 1]
+
+iv := [][]int{{1, 5}, {0, 2}, {1, 3}}
+sort.Slice(iv, func(i, j int) bool { // i、j 是「索引」，回傳 i 要不要排前面
+	if iv[i][0] != iv[j][0] {
+		return iv[i][0] < iv[j][0]
+	}
+	return iv[i][1] < iv[j][1]
+})
+fmt.Println(iv) // → [[0 2] [1 3] [1 5]]
+
+words := []string{"pear", "fig", "kiwi"}
+slices.SortFunc(words, func(x, y string) int { // x、y 是「元素」，回傳負數、0、正數
+	return cmp.Or(cmp.Compare(len(x), len(y)), cmp.Compare(x, y)) // cmp.Or 要 Go 1.22
+})
+fmt.Println(words) // → [fig kiwi pear]
+</script>
+<div class="warn"><b>地雷：子 slice 共用底層陣列</b>改子 slice 就是改原本的資料，<code>append</code> 還可能蓋掉後面的元素：</div>
+<script type="text/plain" class="go" data-wrap="body">
+a := []int{1, 2, 3, 4}
+b := a[:2]
+b = append(b, 99) // b 的容量還夠，直接寫進 a 的底層陣列
+fmt.Println(a)    // → [1 2 99 4]
+
+c := slices.Clone(a[:2]) // ✅ 要獨立就先複製
+c = append(c, 0)
+fmt.Println(a) // → [1 2 99 4]
+</script>
+<div class="tip"><b>固定長度陣列</b><code>[26]int</code>、<code>[2]int</code> 是真正的陣列：指派會<b>整份複製</b>、可以用 <code>==</code> 比較、可以當 map 的 key。slice 三樣都不行。</div>
+@@ s6 | 6. struct 與多回傳值
+<h2>6. 沒有 pair：用 struct、陣列、多回傳值</h2>
+<script type="text/plain" class="go" data-wrap="body">
+type item struct { // 可以直接宣告在函式裡
+	name  string
+	score int
+}
+it := item{"amy", 90}
+fmt.Println(it.name, it.score) // → amy 90
+
+type point struct{ r, c int }
+seen := map[point]bool{} // 欄位都能比較的 struct 可以直接當 key
+seen[point{1, 2}] = true
+fmt.Println(seen[point{1, 2}], seen[point{2, 1}]) // → true false
+
+p := [2]int{3, 4} // 兩個同型別的值，用長度 2 的陣列最快
+visited := map[[2]int]bool{p: true}
+fmt.Println(visited[[2]int{3, 4}]) // → true
+
+divmod := func(a, b int) (int, int) { return a / b, a % b } // 函式可以回傳多個值
+q, r := divmod(17, 5)
+fmt.Println(q, r) // → 3 2
+
+items := []item{{"bob", 80}, {"amy", 90}} // slice 裡可以省略型別名稱
+items[0].score++                          // 用索引改得到
+fmt.Println(items)                        // → [{bob 81} {amy 90}]
+</script>
+<div class="warn"><b>地雷</b>map 裡的 struct 不能直接改欄位，<code>m[k].score++</code> 編譯不過。要取出來改完再放回去，或存指標 <code>map[string]*item</code>。</div>
+<div class="warn"><b>地雷</b><code>[]int</code> 不能當 map 的 key（編譯錯誤）。固定長度用 <code>[2]int</code>、<code>[26]int</code>；不固定時用 <code>fmt.Sprint(a)</code> 轉成字串。</div>
+@@ s7 | 7. 迴圈、switch、傳值
+<h2>7. 迴圈、switch 與參數傳遞</h2>
+<p>Go 只有 <code>for</code> 一種迴圈，條件不用括號，大括號不能省。</p>
+<script type="text/plain" class="go" data-wrap="body">
+nums := []int{1, 2, 3}
+for i := 0; i < len(nums); i++ { // 一般迴圈
+	nums[i] *= 2
+}
+for i, x := range nums { // 索引、值
+	fmt.Print(i, ":", x, " ") // 印出 0:2 1:4 2:6
+}
+fmt.Println()
+for _, x := range nums { // 只要值；x 是複本，改 x 不會改到原 slice
+	x++
+	_ = x
+}
+fmt.Println(nums) // → [2 4 6]
+
+n := 10
+for n > 1 { // 當 while 用
+	n /= 2
+}
+fmt.Println(n) // → 1
+
+for l, r := 0, len(nums)-1; l < r; l, r = l+1, r-1 { // 雙指標：沒有逗號運算子，要用多重指派
+	nums[l], nums[r] = nums[r], nums[l]
+}
+fmt.Println(nums) // → [6 4 2]
+
+outer: // 標籤：一次跳出多層迴圈
+for i := 0; i < 3; i++ {
+	for j := 0; j < 3; j++ {
+		if i*j == 2 {
+			fmt.Println(i, j) // → 1 2
+			break outer
+		}
+	}
+}
+
+switch c := '['; { // switch 不用寫 break，也可以當 if-else 用
+case c == '(' || c == '[':
+	fmt.Println("open") // → open
+default:
+	fmt.Println("other")
+}
+</script>
+<h3>參數傳遞：都是傳值，但 slice、map 會共用內容</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// ✅ 改內容：呼叫端看得到
+func addOne(a []int) {
+	for i := range a {
+		a[i]++
+	}
+}
+
+// ❌ append：呼叫端的長度不會變
+func push(a []int, x int) { a = append(a, x) }
+
+// ✅ 要改變長度：回傳新的 slice，或傳指標
+func pushOK(a []int, x int) []int      { return append(a, x) }
+func pushPtr(a *[]int, x int)          { *a = append(*a, x) }
+
+// 陣列 [3]int 是整份複製，改了呼叫端看不到
+func modify(a [3]int) { a[0] = 100 }
+</script>
+<div class="warn"><b>地雷</b>在 <code>if</code>、<code>for</code> 裡用 <code>:=</code> 會建立<b>新的</b>變數，外面那個不會變（shadowing）。要更新外層變數請用 <code>=</code>。</div>
+<div class="warn"><b>地雷</b><code>i++</code> 是敘述不是運算式，<code>a[i++]</code>、<code>++i</code> 都不合法；也沒有三元運算子 <code>? :</code>，要寫 <code>if</code>。</div>
+<div class="warn"><b>地雷</b>在 <code>switch</code> 裡寫 <code>break</code> 只跳出 <code>switch</code>，不會跳出外面的 <code>for</code>，要用標籤。</div>
+@@ s8 | 8. map 與集合
+<h2>8. 雜湊表：map（集合也用它）</h2>
+<p>平均 O(1) 的查詢、插入、刪除。<b>讀不存在的 key 會得到零值，而且不會插入</b>，所以計數和分組特別好寫。</p>
+<script type="text/plain" class="go" data-wrap="body">
+cnt := map[string]int{"pear": 3}
+cnt["apple"]++                        // 不存在時從 0 開始
+fmt.Println(cnt["apple"], cnt["kiwi"], len(cnt)) // → 1 0 2
+
+if v, ok := cnt["pear"]; ok { // comma ok：分辨「值是 0」和「不存在」
+	fmt.Println(v) // → 3
+}
+delete(cnt, "pear") // key 不存在也不會出錯
+
+groups := make(map[int][]string) // 分組：nil slice 可以直接 append
+for _, w := range []string{"go", "is", "fun"} {
+	groups[len(w)] = append(groups[len(w)], w)
+}
+fmt.Println(groups[2], groups[3]) // → [go is] [fun]
+
+seen := make(map[int]bool) // 集合
+for _, x := range []int{1, 2, 2, 3} {
+	if seen[x] {
+		fmt.Println("dup", x) // → dup 2
+	}
+	seen[x] = true
+}
+fmt.Println(len(seen)) // → 3
+
+keys := make([]int, 0, len(seen)) // 需要固定順序時：取出 key 再排序
+for k := range seen {
+	keys = append(keys, k)
+}
+sort.Ints(keys)
+fmt.Println(keys) // → [1 2 3]
+</script>
+<div class="warn"><b>地雷</b><code>var m map[string]int</code> 是 <code>nil</code>：可以讀，但<b>寫入會 panic</b>。一定要 <code>make</code> 或給 <code>map[string]int{}</code>。</div>
+<div class="warn"><b>地雷</b>走訪順序<b>每次都不一樣</b>（Go 故意打亂）。本機對、提交後錯時，先檢查是不是依賴了 map 的順序。</div>
+<div class="tip"><b>提示</b>key 是小範圍整數（字母、0～200）時，用陣列 <code>[26]int</code> 比 map 快很多。計數歸零後若要用 <code>len(m)</code> 判斷種類數，記得 <code>delete</code>。</div>
+@@ s9 | 9. 有序容器（Go 沒有）
+<h2>9. 有序容器：Go 沒有，怎麼辦？</h2>
+<p>標準函式庫沒有 TreeMap、TreeSet、multiset。先判斷題目真正需要什麼，再挑替代做法：</p>
+<table>
+<tr><th>需求</th><th>替代做法</th><th>複雜度</th></tr>
+<tr><td>資料固定，只查「≥ x 的最小值」</td><td>排序 + <code>sort.SearchInts</code></td><td>查詢 O(log n)</td></tr>
+<tr><td>只需要一直拿最大或最小</td><td><code>container/heap</code>（第 11 章）</td><td>O(log n)</td></tr>
+<tr><td>滑動視窗的最大／最小</td><td>單調佇列（第 10 章）</td><td>攤銷 O(1)</td></tr>
+<tr><td>邊插入邊查，n ≤ 10<sup>5</sup></td><td>有序 slice：二分找位置再 <code>slices.Insert</code></td><td>插入 O(n)，但搬移很快，通常會過</td></tr>
+<tr><td>最後才需要依序走訪</td><td>map + 取出 key 排序</td><td>O(n log n)</td></tr>
+<tr><td>值的範圍小</td><td>計數陣列、樹狀陣列（BIT）</td><td>O(log V)</td></tr>
+</table>
+<script type="text/plain" class="go" data-wrap="body">
+s := []int{10, 20, 30, 40}      // 已排序
+i := sort.SearchInts(s, 25)     // 第一個 >= 25 的索引；沒有則是 len(s)
+fmt.Println(s[i])               // → 30
+j := sort.SearchInts(s, 30+1)   // 第一個 > 30（整數可用 x+1）
+fmt.Println(s[j])               // → 40
+fmt.Println(s[sort.SearchInts(s, 25+1)-1]) // → 20：<= 25 的最大值，用之前要確認索引 >= 0
+
+// 有序 slice 當 multiset：插入、刪一個
+insert := func(x int) {
+	p := sort.SearchInts(s, x)
+	s = slices.Insert(s, p, x)
+}
+remove := func(x int) {
+	if p := sort.SearchInts(s, x); p < len(s) && s[p] == x {
+		s = slices.Delete(s, p, p+1)
+	}
+}
+insert(20)
+insert(5)
+remove(40)
+fmt.Println(s) // → [5 10 20 20 30]
+</script>
+<div class="tip"><b>提示</b>LeetCode 的 Go 環境另外提供第三方套件 <code>github.com/emirpasic/gods</code>，裡面有紅黑樹（<code>treemap</code>、<code>treeset</code>）。HackerRank 和面試白板不要指望有它，先練熟上面的替代做法。</div>
+<div class="warn"><b>地雷</b><code>SearchInts</code> 找不到時回傳 <code>len(s)</code>，直接拿去取值會 panic，要先檢查 <code>i &lt; len(s)</code>。</div>
+@@ s10 | 10. stack / queue / deque
+<h2>10. 用 slice 當 stack、queue、deque</h2>
+<script type="text/plain" class="go" data-wrap="body">
+st := []int{} // 堆疊
+st = append(st, 1, 2, 3)   // push
+top := st[len(st)-1]       // peek
+st = st[:len(st)-1]        // pop
+fmt.Println(top, len(st))  // → 3 2
+
+q := []int{1, 2, 3} // 佇列
+q = append(q, 4)    // 入隊
+front := q[0]       // 看隊首
+q = q[1:]           // 出隊
+fmt.Println(front, q) // → 1 [2 3 4]
+
+dq := []int{5, 6, 7}   // 雙端佇列：從尾端進出、從前端取出都是 O(1)
+dq = dq[1:]            // popFront
+dq = dq[:len(dq)-1]    // popBack
+dq = append([]int{0}, dq...) // pushFront 是 O(n)，盡量避免
+fmt.Println(dq)        // → [0 6]
+</script>
+<h3>BFS 的兩種寫法</h3>
+<script type="text/plain" class="go" data-wrap="body">
+adj := [][]int{{1, 2}, {3}, {3}, {}}
+seen := make([]bool, len(adj))
+seen[0] = true
+step := 0
+for q := []int{0}; len(q) > 0; step++ { // 一輪處理一整層
+	next := []int{}
+	for _, u := range q {
+		for _, v := range adj[u] {
+			if !seen[v] {
+				seen[v] = true // 入隊時就標記，避免重複加入
+				next = append(next, v)
+			}
+		}
+	}
+	q = next
+}
+fmt.Println(step) // → 3：共 3 層
+</script>
+<div class="warn"><b>地雷</b>空 slice 取 <code>st[len(st)-1]</code> 或 <code>q[0]</code> 會 panic。先檢查 <code>len(st) &gt; 0</code>，而且要寫在 <code>&amp;&amp;</code> 的左邊。</div>
+<div class="tip"><b>提示</b>真的需要大量 pushFront 時，可以用 <code>container/list</code>（雙向鏈結串列），但要自己做型別斷言，刷題很少用到。</div>
+@@ s11 | 11. container/heap 堆積
+<h2>11. 堆積：container/heap</h2>
+<p>Go 沒有現成的優先佇列，要自己寫五個方法。<b>這段請背到能默寫</b>，每次只需要改元素型別和 <code>Less</code>。</p>
+<script type="text/plain" class="go" data-wrap="full">
+package main
+
+import (
+	"container/heap"
+	"fmt"
+)
+
+type item struct{ dist, node int }
+type minHeap []item
+
+func (h minHeap) Len() int           { return len(h) }
+func (h minHeap) Less(i, j int) bool { return h[i].dist < h[j].dist } // 改成 > 就是最大堆
+func (h minHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *minHeap) Push(x any)        { *h = append(*h, x.(item)) } // 這兩個要用指標接收者
+func (h *minHeap) Pop() any {                                      // 拿掉「最後一個」就好
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &minHeap{{5, 1}, {2, 2}}
+	heap.Init(h) // 有初始資料時才需要
+	heap.Push(h, item{1, 3})
+	fmt.Println((*h)[0]) // → {1 3}
+	for h.Len() > 0 {
+		cur := heap.Pop(h).(item) // 取出後要斷言型別
+		fmt.Println(cur.dist, cur.node)
+	}
+}
+</script>
+<h3>只放 int 的精簡寫法</h3>
+<script type="text/plain" class="go" data-wrap="full">
+package main
+
+import (
+	"container/heap"
+	"fmt"
+	"sort"
+)
+
+// 內嵌 sort.IntSlice，就免費得到 Len、Less（由小到大）、Swap
+type intHeap struct{ sort.IntSlice }
+
+func (h *intHeap) Push(x any) { h.IntSlice = append(h.IntSlice, x.(int)) }
+func (h *intHeap) Pop() any {
+	old := h.IntSlice
+	x := old[len(old)-1]
+	h.IntSlice = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &intHeap{}
+	for _, x := range []int{3, 1, 4, 1, 5} {
+		heap.Push(h, x)
+	}
+	fmt.Println(h.IntSlice[0], heap.Pop(h)) // → 1 1
+
+	mx := &intHeap{} // 最大堆的小技巧：放負數進去，取出再變號
+	heap.Push(mx, -3)
+	heap.Push(mx, -7)
+	fmt.Println(-heap.Pop(mx).(int)) // → 7
+}
+</script>
+<div class="warn"><b>地雷</b>要呼叫 <code>heap.Push(h, x)</code>、<code>heap.Pop(h)</code>，<b>不是</b> <code>h.Push(x)</code>、<code>h.Pop()</code>。後者只是加到尾端、拿掉尾端，不會調整順序，也不會報錯。</div>
+<div class="tip"><b>技巧</b>找「前 k 大」時維護大小為 k 的<b>最小堆</b>：加一個、超過 k 就 Pop 一個，堆頂就是第 k 大，O(n log k)。修改堆頂後呼叫 <code>heap.Fix(h, 0)</code>，比 Pop 再 Push 快。</div>
+@@ s12 | 12. sort / slices / math 常用函式
+<h2>12. sort、slices、math 常用函式</h2>
+<script type="text/plain" class="go" data-wrap="body">
+a := []int{1, 3, 3, 5, 8} // 已排序
+fmt.Println(sort.SearchInts(a, 3), sort.SearchInts(a, 4)) // → 1 3
+i, found := slices.BinarySearch(a, 5) // 第一個 >= 5 的位置、是否剛好相等
+fmt.Println(i, found)                 // → 3 true
+
+// sort.Search：在 [0, n) 找第一個讓條件成立的 i，可以拿來「二分答案」
+x := sort.Search(100, func(x int) bool { return x*x >= 50 })
+fmt.Println(x) // → 8
+
+fmt.Println(max(3, 7), min(4, 2, 9))            // → 7 2
+fmt.Println(slices.Max(a), slices.Index(a, 5))  // → 8 3
+fmt.Println(int(math.Sqrt(49)), math.Pow(2, 10)) // → 7 1024
+
+b := slices.Compact(slices.Clone(a)) // 移除相鄰重複；要先排序
+fmt.Println(b)                       // → [1 3 5 8]
+
+sum := 0
+for _, v := range a { // 沒有內建加總
+	sum += v
+}
+fmt.Println(sum) // → 20
+</script>
+<h3>要自己寫的小工具</h3>
+<script type="text/plain" class="go" data-wrap="top">
+func gcd(a, b int) int {
+	for b != 0 {
+		a, b = b, a%b
+	}
+	return a
+}
+
+func lcm(a, b int) int { return a / gcd(a, b) * b } // 先除再乘，避免溢位
+
+func abs(x int) int {
+	if x < 0 {
+		return -x
+	}
+	return x
+}
+
+// 快速冪：a 的 n 次方取餘數
+func powMod(a, n, mod int) int {
+	res := 1
+	for a %= mod; n > 0; n >>= 1 {
+		if n&1 == 1 {
+			res = res * a % mod
+		}
+		a = a * a % mod
+	}
+	return res
+}
+</script>
+<div class="tip"><b>提示</b>大數運算用 <code>math/big</code>。Go 沒有 <code>next_permutation</code>，要列出所有排列請用 16.6 的回溯模板。</div>
+@@ s13 | 13. 閉包與遞迴
+<h2>13. 閉包與遞迴</h2>
+<p>Go 的閉包可以直接讀寫外部變數。刷題時把遞迴寫成函式內的閉包，就不用把 <code>grid</code>、<code>res</code>、<code>memo</code> 一路當參數傳。</p>
+<script type="text/plain" class="go" data-wrap="top">
+func fib(n int) int {
+	memo := make([]int, n+1)
+	calls := 0
+	var dfs func(i int) int // ⚠️ 要先宣告，函式裡才能呼叫自己
+	dfs = func(i int) int {
+		calls++ // 直接改外部變數
+		if i < 2 {
+			return i
+		}
+		if memo[i] != 0 {
+			return memo[i]
+		}
+		memo[i] = dfs(i-1) + dfs(i-2)
+		return memo[i]
+	}
+	return dfs(n)
+}
+</script>
+<script type="text/plain" class="go" data-wrap="body">
+add := func(a, b int) int { return a + b }
+fmt.Println(add(2, 3)) // → 5
+
+base := 10
+addBase := func(x int) int { return x + base }
+base = 20
+fmt.Println(addBase(1)) // → 21：捕捉的是變數本身，不是當時的值
+
+apply := func(a []int, f func(int) int) []int { // 函式可以當參數
+	out := make([]int, len(a))
+	for i, x := range a {
+		out[i] = f(x)
+	}
+	return out
+}
+fmt.Println(apply([]int{1, 2, 3}, func(x int) int { return x * x })) // → [1 4 9]
+</script>
+<div class="warn"><b>地雷</b><code>dfs := func(i int) { dfs(i + 1) }</code> 會編譯失敗（undefined: dfs）。一定要分成 <code>var dfs func(int)</code> 和 <code>dfs = …</code> 兩步。</div>
+<div class="tip"><b>提示</b>Go 的堆疊會自動長大（64 位元預設上限 1GB），10<sup>5</sup>～10<sup>6</sup> 層的遞迴通常沒問題，不像 Java 那麼容易 StackOverflow。</div>
+@@ s14 | 14. 鏈結串列與二元樹
+<h2>14. 鏈結串列與二元樹</h2>
+<p>LeetCode 已經定義好這兩個型別。Go 的指標和欄位都用 <code>.</code> 存取，空指標是 <code>nil</code>，欄位名稱是<b>大寫開頭</b>。</p>
+<script type="text/plain" class="go" data-wrap="defs">
+type ListNode struct {
+	Val  int
+	Next *ListNode
+}
+
+type TreeNode struct {
+	Val   int
+	Left  *TreeNode
+	Right *TreeNode
+}
+</script>
+<h3>鏈結串列三招</h3>
+<script type="text/plain" class="go" data-wrap="node">
+// 1. 反轉鏈結串列
+func reverseList(head *ListNode) *ListNode {
+	var prev *ListNode // nil
+	for head != nil {
+		nxt := head.Next
+		head.Next = prev
+		prev = head
+		head = nxt
+	}
+	return prev
+}
+
+// 2. dummy 假頭節點：處理「頭節點也可能被刪掉」的題目
+func removeVal(head *ListNode, target int) *ListNode {
+	dummy := &ListNode{Next: head}
+	cur := dummy
+	for cur.Next != nil {
+		if cur.Next.Val == target {
+			cur.Next = cur.Next.Next
+		} else {
+			cur = cur.Next
+		}
+	}
+	return dummy.Next
+}
+
+// 3. 快慢指標：找中點（也能用來判斷有沒有環）
+func middle(head *ListNode) *ListNode {
+	slow, fast := head, head
+	for fast != nil && fast.Next != nil {
+		slow = slow.Next
+		fast = fast.Next.Next
+	}
+	return slow
+}
+</script>
+<h3>二元樹：DFS 與 BFS</h3>
+<script type="text/plain" class="go" data-wrap="node">
+// DFS：最大深度
+func maxDepth(root *TreeNode) int {
+	if root == nil {
+		return 0
+	}
+	return 1 + max(maxDepth(root.Left), maxDepth(root.Right))
+}
+
+// DFS：中序走訪（左、根、右），二元搜尋樹走出來會是排序好的
+func inorder(root *TreeNode) []int {
+	res := []int{}
+	var dfs func(*TreeNode)
+	dfs = func(n *TreeNode) {
+		if n == nil {
+			return
+		}
+		dfs(n.Left)
+		res = append(res, n.Val)
+		dfs(n.Right)
+	}
+	dfs(root)
+	return res
+}
+
+// BFS：一層一層走
+func levelOrder(root *TreeNode) [][]int {
+	res := [][]int{}
+	if root == nil {
+		return res
+	}
+	for q := []*TreeNode{root}; len(q) > 0; {
+		level := []int{}
+		next := []*TreeNode{}
+		for _, n := range q {
+			level = append(level, n.Val)
+			if n.Left != nil {
+				next = append(next, n.Left)
+			}
+			if n.Right != nil {
+				next = append(next, n.Right)
+			}
+		}
+		res = append(res, level)
+		q = next
+	}
+	return res
+}
+</script>
+<div class="warn"><b>地雷</b>對 <code>nil</code> 取 <code>.Next</code> 會 panic（nil pointer dereference）。<code>fast != nil &amp;&amp; fast.Next != nil</code> 的順序不能對調。</div>
+<div class="warn"><b>地雷</b>條件必須是 <code>bool</code>，不能寫 <code>if root</code>，要寫 <code>if root != nil</code>。</div>
+@@ s15 | 15. 位元運算
+<h2>15. 位元運算</h2>
+<script type="text/plain" class="go" data-wrap="body">
+x := 13                              // 二進位 1101
+fmt.Println(x&1, x>>1, x<<1)         // → 1 6 26
+fmt.Println(x>>2&1)                  // → 1：第 2 位是不是 1
+fmt.Println(x|1<<1, x&^1)            // → 15 12：設成 1；&^ 把指定的位清成 0
+fmt.Println(x^x, ^x)                 // → 0 -14：兩數中間是 XOR，放前面是取反
+fmt.Println(x&(x-1), x&-x)           // → 12 1：去掉最低位的 1、只留最低位的 1
+
+fmt.Println(bits.OnesCount(uint(x)), bits.TrailingZeros(uint(12)), bits.Len(uint(x))) // → 3 2 4
+fmt.Println(strconv.FormatInt(int64(x), 2)) // → 1101
+fmt.Printf("%b %08b\n", x, x)        // → 1101 00001101
+fmt.Println(1 << 40)                 // → 1099511627776
+
+neg := int32(-8)
+fmt.Println(neg>>1, uint32(neg)>>1)  // → -4 2147483644：邏輯右移要先轉無號
+
+n := 3 // 列舉 n 個元素的所有子集合（共 2^n 種）
+total := 0
+for mask := 0; mask < 1<<n; mask++ {
+	for i := 0; i < n; i++ {
+		if mask>>i&1 == 1 {
+			total++ // 第 i 個元素有被選
+		}
+	}
+}
+fmt.Println(total) // → 12
+</script>
+<div class="tip"><b>和 C++、Java 的差別</b>Go 的 <code>&amp;</code>、<code>&lt;&lt;</code>、<code>&gt;&gt;</code> 和乘法同級，優先順序<b>高於</b> <code>==</code> 和 <code>+</code>，所以 <code>x&amp;1 == 1</code> 不用加括號。反過來，<code>1&lt;&lt;n - 1</code> 是 <code>(1&lt;&lt;n) - 1</code>，和 C++ 的 <code>1 &lt;&lt; (n - 1)</code> 不同。</div>
+<div class="warn"><b>地雷</b>取反是 <code>^x</code>，沒有 <code>~x</code>。<code>math/bits</code> 的函式只收無號整數，要寫 <code>uint(x)</code>。</div>
+@@ s16 | 16. 題型模板
+<h2>16. 常見題型模板</h2>
+<p class="lead">每個模板都是最精簡的寫法，實際題目再依需求修改。</p>
+<h3>16.1 雙指標</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// 在已排序的陣列中，找有沒有兩個數加起來等於 target
+func twoSumSorted(a []int, target int) bool {
+	l, r := 0, len(a)-1
+	for l < r {
+		s := a[l] + a[r]
+		if s == target {
+			return true
+		}
+		if s < target {
+			l++ // 太小，左指標往右
+		} else {
+			r-- // 太大，右指標往左
+		}
+	}
+	return false
+}
+</script>
+<h3>16.2 滑動視窗</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// 最長的「不含重複字元」子字串長度
+func lengthOfLongestSubstring(s string) int {
+	var cnt [128]int
+	l, best := 0, 0
+	for r := range s {
+		cnt[s[r]]++ // 右邊擴張
+		for cnt[s[r]] > 1 { // 視窗不合法，就縮左邊
+			cnt[s[l]]--
+			l++
+		}
+		best = max(best, r-l+1)
+	}
+	return best
+}
+</script>
+<h3>16.3 二分搜尋（找第一個成立的位置）</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// 前提：ok(x) 呈現「前面都 false、後面都 true」
+// 回傳 [lo, hi) 中第一個讓 ok(x) 為 true 的 x；若全部都是 false，會回傳 hi
+func firstTrue(lo, hi int, ok func(int) bool) int {
+	for lo < hi {
+		mid := lo + (hi-lo)/2
+		if ok(mid) {
+			hi = mid
+		} else {
+			lo = mid + 1
+		}
+	}
+	return lo
+}
+
+// 等同標準函式庫的 lo + sort.Search(hi-lo, func(i int) bool { return ok(lo + i) })
+</script>
+<div class="tip"><b>提示</b>「二分答案」是很常見的套路：題目問「最小的最大值」或「最少要多少」時，先猜一個答案 mid，寫 <code>ok(mid)</code> 檢查做不做得到，再用二分縮小範圍。</div>
+<h3>16.4 前綴和</h3>
+<script type="text/plain" class="go" data-wrap="body">
+nums := []int{2, 4, 1, 3}
+pre := make([]int, len(nums)+1) // pre[i] = 前 i 個元素的和
+for i, x := range nums {
+	pre[i+1] = pre[i] + x
+}
+l, r := 1, 3
+fmt.Println(pre[r+1] - pre[l]) // → 8：區間 [l, r]（含兩端）的和
+</script>
+<h3>16.5 網格 BFS（最短路徑）</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// 0 可以走、1 是牆，從左上走到右下的最少步數；走不到回傳 -1
+func shortestPath(grid [][]int) int {
+	m, n := len(grid), len(grid[0])
+	if grid[0][0] == 1 {
+		return -1
+	}
+	dirs := [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+	dist := map[[2]int]int{{0, 0}: 0} // 走過的格子 -> 步數
+	for q := [][2]int{{0, 0}}; len(q) > 0; q = q[1:] {
+		cur := q[0]
+		if cur == [2]int{m - 1, n - 1} {
+			return dist[cur]
+		}
+		for _, d := range dirs {
+			next := [2]int{cur[0] + d[0], cur[1] + d[1]}
+			if next[0] < 0 || next[0] >= m || next[1] < 0 || next[1] >= n || grid[next[0]][next[1]] == 1 {
+				continue // 出界或牆
+			}
+			if _, seen := dist[next]; !seen {
+				dist[next] = dist[cur] + 1
+				q = append(q, next)
+			}
+		}
+	}
+	return -1
+}
+</script>
+<h3>16.6 回溯（DFS 列舉）</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// 列出所有子集合
+func subsets(nums []int) [][]int {
+	res := [][]int{}
+	path := []int{}
+	var backtrack func(start int)
+	backtrack = func(start int) {
+		res = append(res, append([]int{}, path...)) // ⚠️ 一定要複製一份
+		for i := start; i < len(nums); i++ {
+			path = append(path, nums[i]) // 做選擇
+			backtrack(i + 1)
+			path = path[:len(path)-1] // 撤銷選擇
+		}
+	}
+	backtrack(0)
+	return res
+}
+</script>
+<div class="warn"><b>地雷</b>直接寫 <code>res = append(res, path)</code>，存進去的 slice 都共用同一個底層陣列，之後會被覆寫。<b>麻煩的是小測資常常剛好是對的</b>，大一點才錯。</div>
+<h3>16.7 動態規劃</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// 一維 DP：爬樓梯，一次走 1 或 2 階，共有幾種走法
+func climbStairs(n int) int {
+	dp := make([]int, n+1)
+	dp[0] = 1
+	for i := 1; i <= n; i++ {
+		dp[i] = dp[i-1]
+		if i >= 2 {
+			dp[i] += dp[i-2]
+		}
+	}
+	return dp[n]
+}
+
+// 二維 DP：最長共同子序列（LCS）
+func lcs(a, b string) int {
+	dp := make([][]int, len(a)+1)
+	for i := range dp {
+		dp[i] = make([]int, len(b)+1)
+	}
+	for i := 1; i <= len(a); i++ {
+		for j := 1; j <= len(b); j++ {
+			if a[i-1] == b[j-1] {
+				dp[i][j] = dp[i-1][j-1] + 1
+			} else {
+				dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+			}
+		}
+	}
+	return dp[len(a)][len(b)]
+}
+
+// 記憶化搜尋：狀態有兩個以上的變數時，用陣列當 map 的 key 最好寫
+func uniquePaths(m, n int) int {
+	memo := map[[2]int]int{}
+	var dfs func(i, j int) int
+	dfs = func(i, j int) int {
+		if i == 0 || j == 0 {
+			return 1
+		}
+		key := [2]int{i, j}
+		if v, ok := memo[key]; ok {
+			return v
+		}
+		memo[key] = dfs(i-1, j) + dfs(i, j-1)
+		return memo[key]
+	}
+	return dfs(m-1, n-1)
+}
+</script>
+<h3>16.8 併查集（Union-Find）</h3>
+<script type="text/plain" class="go" data-wrap="top">
+type DSU struct{ parent, size []int }
+
+func NewDSU(n int) *DSU {
+	d := &DSU{make([]int, n), make([]int, n)}
+	for i := range d.parent {
+		d.parent[i], d.size[i] = i, 1
+	}
+	return d
+}
+
+func (d *DSU) Find(x int) int {
+	for d.parent[x] != x {
+		d.parent[x] = d.parent[d.parent[x]] // 路徑壓縮
+		x = d.parent[x]
+	}
+	return x
+}
+
+func (d *DSU) Union(a, b int) bool {
+	a, b = d.Find(a), d.Find(b)
+	if a == b {
+		return false // 本來就在同一組
+	}
+	if d.size[a] < d.size[b] {
+		a, b = b, a // 小的掛到大的底下
+	}
+	d.parent[b] = a
+	d.size[a] += d.size[b]
+	return true
+}
+</script>
+<h3>16.9 Dijkstra（加權最短路徑）</h3>
+<script type="text/plain" class="go" data-wrap="heap">
+// 用到第 11 章的 item{dist, node} 和 minHeap
+// n 個節點，edges[i] = {u, v, w}，權重不能是負的；走不到的點會是 math.MaxInt
+func dijkstra(n int, edges [][]int, src int) []int {
+	type edge struct{ to, w int }
+	adj := make([][]edge, n)
+	for _, e := range edges {
+		adj[e[0]] = append(adj[e[0]], edge{e[1], e[2]})
+		adj[e[1]] = append(adj[e[1]], edge{e[0], e[2]}) // 有向圖就拿掉這行
+	}
+	dist := make([]int, n)
+	for i := range dist {
+		dist[i] = math.MaxInt
+	}
+	dist[src] = 0
+	h := &minHeap{{0, src}}
+	for h.Len() > 0 {
+		cur := heap.Pop(h).(item)
+		if cur.dist > dist[cur.node] {
+			continue // 過期的資料，跳過
+		}
+		for _, e := range adj[cur.node] {
+			if nd := cur.dist + e.w; nd < dist[e.to] {
+				dist[e.to] = nd
+				heap.Push(h, item{nd, e.to})
+			}
+		}
+	}
+	return dist
+}
+</script>
+<h3>16.10 拓撲排序</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// Kahn 演算法：edges[i] = {u, v} 代表 u 要在 v 之前；回傳 nil 代表有環
+func topoSort(n int, edges [][]int) []int {
+	adj := make([][]int, n)
+	indeg := make([]int, n)
+	for _, e := range edges {
+		adj[e[0]] = append(adj[e[0]], e[1])
+		indeg[e[1]]++
+	}
+	order := []int{} // 同時當佇列和答案
+	for i, d := range indeg {
+		if d == 0 {
+			order = append(order, i)
+		}
+	}
+	for i := 0; i < len(order); i++ {
+		for _, v := range adj[order[i]] {
+			if indeg[v]--; indeg[v] == 0 {
+				order = append(order, v)
+			}
+		}
+	}
+	if len(order) < n {
+		return nil
+	}
+	return order
+}
+</script>
+<h3>16.11 單調堆疊</h3>
+<script type="text/plain" class="go" data-wrap="top">
+// 每個元素右邊第一個比它大的值，沒有就是 -1
+func nextGreater(a []int) []int {
+	res := make([]int, len(a))
+	st := []int{} // 存索引；對應的值由底到頂遞減
+	for i, x := range a {
+		res[i] = -1
+		for len(st) > 0 && a[st[len(st)-1]] < x {
+			res[st[len(st)-1]] = x // x 就是堆頂那個元素的答案
+			st = st[:len(st)-1]
+		}
+		st = append(st, i)
+	}
+	return res
+}
+</script>
+@@ s17 | 17. 常見地雷
+<h2>17. 常見地雷清單</h2>
+<table>
+<tr><th>#</th><th>地雷</th><th>症狀</th><th>正確作法</th></tr>
+<tr><td>1</td><td>回溯時 <code>append(res, path)</code></td><td>小測資對、大測資內容錯亂</td><td><code>slices.Clone(path)</code></td></tr>
+<tr><td>2</td><td>對子 slice <code>append</code></td><td>原陣列後面的元素被蓋掉</td><td>先複製，或寫 <code>a[:2:2]</code> 限制容量</td></tr>
+<tr><td>3</td><td>寫入 nil map</td><td>panic: assignment to entry in nil map</td><td>先 <code>make</code></td></tr>
+<tr><td>4</td><td><code>h.Push(x)</code>、<code>h.Pop()</code></td><td>堆積順序錯，不會報錯</td><td><code>heap.Push(h, x)</code>、<code>heap.Pop(h)</code></td></tr>
+<tr><td>5</td><td>內層用 <code>:=</code> 蓋掉外層變數</td><td>外層的值一直沒更新</td><td>改用 <code>=</code></td></tr>
+<tr><td>6</td><td>依賴 map 的走訪順序</td><td>每次執行結果不同</td><td>取出 key 排序</td></tr>
+<tr><td>7</td><td><code>for _, x := range a</code> 裡改 <code>x</code></td><td>原 slice 沒變</td><td>用 <code>a[i] = …</code></td></tr>
+<tr><td>8</td><td>函式裡 <code>append</code>，呼叫端沒接</td><td>長度沒變</td><td>回傳新 slice，或用閉包改外層變數</td></tr>
+<tr><td>9</td><td>空 slice 取 <code>[len-1]</code>、<code>[0]</code></td><td>panic: index out of range</td><td>先檢查 <code>len &gt; 0</code></td></tr>
+<tr><td>10</td><td><code>string(n)</code> 想把數字轉字串</td><td>得到奇怪的字元</td><td><code>strconv.Itoa(n)</code></td></tr>
+<tr><td>11</td><td>二維 slice 每列共用同一個 slice</td><td>改一格，整行都變</td><td>每一列各自 <code>make</code></td></tr>
+<tr><td>12</td><td>全域變數沒有重設</td><td>本機對、提交後錯（多組測資共用）</td><td>變數放函式裡，用閉包</td></tr>
+<tr><td>13</td><td><code>fmt.Scan</code> 沒加 bufio、忘記 Flush</td><td>TLE，或什麼都沒印出來</td><td><code>bufio</code> + <code>defer out.Flush()</code></td></tr>
+<tr><td>14</td><td><code>nil</code> slice 和空 slice</td><td>JSON 或 <code>reflect.DeepEqual</code> 比較時不同</td><td>LeetCode 兩者都算空陣列；自己寫測試時留意</td></tr>
+</table>
+<script type="text/plain" class="go" data-wrap="body">
+row := make([]int, 2)
+bad := [][]int{row, row} // ❌ 兩列是同一個 slice
+bad[0][0] = 1
+fmt.Println(bad) // → [[1 0] [1 0]]
+
+best := 0
+for _, x := range []int{3, 9} {
+	if x > best {
+		best := x // ❌ 新變數，離開 if 就消失
+		_ = best
+	}
+}
+fmt.Println(best) // → 0
+
+a := []int{1, 2, 3, 4}
+b := append(a[:2:2], 99)  // ✅ 容量限制成 2，append 會另外配置
+fmt.Println(a, b)         // → [1 2 3 4] [1 2 99]
+
+fmt.Println(string(rune(65)), strconv.Itoa(65)) // → A 65
+var nilMap map[string]int
+fmt.Println(nilMap["x"], len(nilMap)) // → 0 0：讀 nil map 沒事，寫才會 panic
+</script>
+@@ s18 | 18. 自我測驗
+<h2>18. 自我測驗</h2>
+<p class="lead">先自己想答案，再點開看解答。</p>
+<details><summary>Q1. <code>a := []int{1,2,3}; b := a; b[0] = 9</code>，<code>a[0]</code> 是多少？</summary>9。slice 指派只複製標頭，底層陣列是同一個。要獨立請用 <code>slices.Clone(a)</code>。</details>
+<details><summary>Q2. 把上一題的 <code>[]int</code> 改成 <code>[3]int</code> 呢？</summary>1。陣列指派會整份複製。</details>
+<details><summary>Q3. <code>m := map[string]int{}</code>，執行 <code>_ = m["x"]</code> 後 <code>len(m)</code> 是多少？</summary>0。Go 讀取不存在的 key 只回傳零值，不會插入（和 C++ 的 <code>m["x"]</code> 不同）。</details>
+<details><summary>Q4. 怎麼分辨「值是 0」和「key 不存在」？</summary><code>v, ok := m[k]</code>，看 <code>ok</code>。</details>
+<details><summary>Q5. 為什麼 <code>dfs := func(i int) { dfs(i+1) }</code> 編譯不過？</summary>右邊的函式在 <code>dfs</code> 宣告完成之前就用到它。要先 <code>var dfs func(int)</code> 再指派。</details>
+<details><summary>Q6. <code>container/heap</code> 預設是最大堆還是最小堆？</summary>看你寫的 <code>Less</code>。<code>h[i] &lt; h[j]</code> 是最小堆，改成 <code>&gt;</code> 就是最大堆。</details>
+<details><summary>Q7. 自己寫的 <code>Pop()</code> 為什麼是拿「最後一個」，不是第一個？</summary><code>heap.Pop</code> 會先把堆頂換到最後面並調整好順序，才呼叫你的 <code>Pop()</code> 把最後一個拿掉。</details>
+<details><summary>Q8. <code>1&lt;&lt;3 - 1</code> 在 Go 是多少？</summary>7。Go 的位移優先於減法，等於 <code>(1&lt;&lt;3) - 1</code>；C++ 和 Java 會是 <code>1 &lt;&lt; 2 = 4</code>。</details>
+<details><summary>Q9. <code>for i, c := range "ab"</code> 的 <code>c</code> 是什麼型別？<code>s[i]</code> 呢？</summary><code>c</code> 是 <code>rune</code>（int32），<code>s[i]</code> 是 <code>byte</code>（uint8）。兩者不能直接比較，要先轉型。</details>
+<details><summary>Q10. 需要「大於等於 x 的最小值」，但 Go 沒有 TreeSet，怎麼辦？</summary>資料固定就排序後 <code>sort.SearchInts</code>；邊插入邊查可用有序 slice 加 <code>slices.Insert</code>；只需要極值就用 heap。</details>
+<details><summary>Q11. 題目給 n ≤ 2 × 10<sup>5</sup>，O(n<sup>2</sup>) 的解法會過嗎？</summary>通常不會。4 × 10<sup>10</sup> 次運算遠超過一秒的 10<sup>8</sup>，要找 O(n log n) 或 O(n) 的作法。</details>
+<details><summary>Q12. 二分搜尋用 <code>(lo + hi) / 2</code> 在 Go 會溢位嗎？</summary>索引用 64 位元的 <code>int</code>，實務上不會。但面試時仍建議寫 <code>lo + (hi-lo)/2</code>，換語言也不會錯。</details>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>刷題學習地圖(C++ / Java)</title>
+<title>刷題學習地圖(C++ / Java / Go)</title>
 <style>
 :root{--bg:#f7f7f5;--fg:#1f2328;--muted:#5b636d;--card:#fff;--line:#d9dce0;--accent:#2f6fde}
 @media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e8eb;--muted:#9aa3ad;--card:#1f2227;--line:#30353c;--accent:#6ea0ff}}
@@ -25,21 +25,37 @@ h2{font-size:20px;margin:36px 0 12px}
 <body>
 <main>
 <h1>刷題學習地圖</h1>
-<p class="sub">每頁都可以一鍵切換 C++ / Java,語言設定共用；進度只記在你自己瀏覽器的 localStorage。建議順序：先把「共用基礎」看完，再依目標平台選 LeetCode 或 HackerRank。</p>
+<p class="sub">每頁都可以一鍵切換 C++ / Java / Go，語言設定共用；進度只記在你自己瀏覽器的 localStorage。剛開始刷題請走「新手路線」；想自己安排的話，先把「共用基礎」看完，再依目標平台選 LeetCode 或 HackerRank。</p>
+
+<h2>剛開始刷題？從這裡走</h2>
+<div class="cards">
+  <a class="card" href="beginner-path.html">
+    <div class="k">四週 · 20 天 · 26 題</div>
+    <h3>新手路線</h3>
+    <p>每天該讀什麼、看哪張圖、寫哪幾題都排好了。先做完簡單題，再進到中等題。</p>
+    <span class="tk">C++</span><span class="tk">Java</span><span class="tk">Go</span>
+  </a>
+</div>
 
 <h2>共用基礎</h2>
 <div class="cards">
   <a class="card" href="leetcode-handbook.html">
     <div class="k">第 1 步 · 20 章</div>
     <h3>刷題語法手冊</h3>
-    <p>型別與溢位、輸入輸出、STL／集合框架、題型模板、常見地雷、自我測驗。</p>
-    <span class="tk">C++</span><span class="tk">Java</span>
+    <p>型別與溢位、輸入輸出、STL／集合框架、題型模板、常見地雷、自我測驗。選 Go 時多一章「Go 必熟語法」。</p>
+    <span class="tk">C++</span><span class="tk">Java</span><span class="tk">Go</span>
   </a>
   <a class="card" href="syntax-drills.html">
     <div class="k">第 2 步 · 56 題</div>
     <h3>語法練習本</h3>
-    <p>每題一個小語法任務和預期輸出，先自己寫再看答案；附 C++ ⇄ Java 對照速查表。</p>
-    <span class="tk">C++</span><span class="tk">Java</span>
+    <p>每題一個小語法任務和預期輸出，先自己寫再看答案；附 C++ ⇄ Java ⇄ Go 對照速查表。選 Go 時另有 12 題 Go 專屬題。</p>
+    <span class="tk">C++</span><span class="tk">Java</span><span class="tk">Go</span>
+  </a>
+  <a class="card" href="algorithm-visual.html">
+    <div class="k">第 3 步 · 17 個演算法</div>
+    <h3>圖解演算法</h3>
+    <p>雙指標、二分搜尋、BFS、回溯、動態規劃、Dijkstra……一步一步播放，可以換資料重看，附模板程式碼。</p>
+    <span class="tk">C++</span><span class="tk">Java</span><span class="tk">Go</span>
   </a>
 </div>
 
@@ -49,7 +65,7 @@ h2{font-size:20px;margin:36px 0 12px}
     <div class="k">熱題 100 · 100 題</div>
     <h3>LeetCode 熱題 100 解析</h3>
     <p>17 個分類，只寫函式。每題有大意、思路、複雜度、易錯點與解答；標出用到的資料型態。</p>
-    <span class="tk">C++</span><span class="tk">Java</span>
+    <span class="tk">C++</span><span class="tk">Java</span><span class="tk">Go</span>
   </a>
 </div>
 
@@ -59,7 +75,17 @@ h2{font-size:20px;margin:36px 0 12px}
     <div class="k">Interview Preparation Kit · 69 題</div>
     <h3>HackerRank 面試準備 69 題解析</h3>
     <p>14 個主題，完整程式含讀輸入。每題有輸入輸出格式、自製範例、思路與解答。</p>
-    <span class="tk">C++</span><span class="tk">Java</span>
+    <span class="tk">C++</span><span class="tk">Java</span><span class="tk">Go</span>
+  </a>
+</div>
+
+<h2>用 Go 動手寫</h2>
+<div class="cards">
+  <a class="card" href="https://github.com/fantasybluz/leetcode-study/tree/main/go/practice">
+    <div class="k">練習專案 · 169 題</div>
+    <h3>Go 練習骨架與測試</h3>
+    <p>把 repo 抓到本機，每題都有函式簽名和測試。寫完跑 <code>go test</code>，馬上知道對不對。</p>
+    <span class="tk">Go</span>
   </a>
 </div>
 </main>
