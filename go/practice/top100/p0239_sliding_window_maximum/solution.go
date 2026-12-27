@@ -1,4 +1,4 @@
-// 239. 滑動視窗最大值 Sliding Window Maximum（困難）
+// 239. Sliding Window Maximum(滑動視窗最大值)（困難）
 // 題目：https://leetcode.com/problems/sliding-window-maximum/
 // 測試：go test ./practice/top100/p0239_sliding_window_maximum
 

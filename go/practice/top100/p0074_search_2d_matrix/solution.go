@@ -1,4 +1,4 @@
-// 74. 搜尋二維矩陣 Search a 2D Matrix（中等）
+// 74. Search a 2D Matrix(搜尋二維矩陣)（中等）
 // 題目：https://leetcode.com/problems/search-a-2d-matrix/
 // 測試：go test ./practice/top100/p0074_search_2d_matrix
 

@@ -1,4 +1,4 @@
-// 543. 二元樹的直徑 Diameter of Binary Tree（簡單）
+// 543. Diameter of Binary Tree(二元樹的直徑)（簡單）
 // 題目：https://leetcode.com/problems/diameter-of-binary-tree/
 // 測試：go test ./practice/top100/p0543_diameter_of_binary_tree
 

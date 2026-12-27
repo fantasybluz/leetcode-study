@@ -11,7 +11,7 @@ type node struct {
 	left, right *node
 }
 
-// 依 HackerRank 的方式插入 BST：小於等於往左，大於往右
+// 依題目的方式插入 BST：小於等於往左，大於往右
 func insert(root *node, data int) *node {
 	if root == nil {
 		return &node{data: data}

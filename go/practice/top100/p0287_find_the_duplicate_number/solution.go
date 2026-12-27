@@ -1,4 +1,4 @@
-// 287. 尋找重複數 Find the Duplicate Number（中等）
+// 287. Find the Duplicate Number(尋找重複數)（中等）
 // 題目：https://leetcode.com/problems/find-the-duplicate-number/
 // 測試：go test ./practice/top100/p0287_find_the_duplicate_number
 

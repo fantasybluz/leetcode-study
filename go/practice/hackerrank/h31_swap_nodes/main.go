@@ -1,4 +1,4 @@
-// 31. 交換節點 Swap Nodes [Algo]（中等）
+// 31. Swap Nodes [Algo](交換節點)（中等）
 // 題目：https://www.hackerrank.com/challenges/swap-nodes-algo/problem
 // 測試：go test ./practice/hackerrank/h31_swap_nodes
 

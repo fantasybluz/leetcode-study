@@ -1,4 +1,4 @@
-// 155. 最小堆疊 Min Stack（中等）
+// 155. Min Stack(最小堆疊)（中等）
 // 題目：https://leetcode.com/problems/min-stack/
 // 測試：go test ./practice/top100/p0155_min_stack
 

@@ -1,4 +1,4 @@
-// 57. 在鏈結串列指定位置插入節點 Insert a node at a specific position in a linked list（簡單）
+// 57. Insert a node at a specific position in a linked list(在鏈結串列指定位置插入節點)（簡單）
 // 題目：https://www.hackerrank.com/challenges/insert-a-node-at-a-specific-position-in-a-linked-list/problem
 // 測試：go test ./practice/hackerrank/h57_insert_node_at_position
 

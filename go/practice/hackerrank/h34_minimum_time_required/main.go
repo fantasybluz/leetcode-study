@@ -1,4 +1,4 @@
-// 34. 最短完成時間 Minimum Time Required（中等）
+// 34. Minimum Time Required(最短完成時間)（中等）
 // 題目：https://www.hackerrank.com/challenges/minimum-time-required/problem
 // 測試：go test ./practice/hackerrank/h34_minimum_time_required
 

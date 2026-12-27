@@ -1,4 +1,4 @@
-// 64. 最小路徑和 Minimum Path Sum（中等）
+// 64. Minimum Path Sum(最小路徑和)（中等）
 // 題目：https://leetcode.com/problems/minimum-path-sum/
 // 測試：go test ./practice/top100/p0064_minimum_path_sum
 

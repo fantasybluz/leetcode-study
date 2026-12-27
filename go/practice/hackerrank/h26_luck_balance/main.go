@@ -1,4 +1,4 @@
-// 26. 運氣平衡 Luck Balance（簡單）
+// 26. Luck Balance(運氣平衡)（簡單）
 // 題目：https://www.hackerrank.com/challenges/luck-balance/problem
 // 測試：go test ./practice/hackerrank/h26_luck_balance
 

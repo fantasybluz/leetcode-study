@@ -1,4 +1,4 @@
-// 69. 最大 XOR Maximum Xor（中等）
+// 69. Maximum Xor(最大 XOR)（中等）
 // 題目：https://www.hackerrank.com/challenges/maximum-xor/problem
 // 測試：go test ./practice/hackerrank/h69_maximum_xor
 

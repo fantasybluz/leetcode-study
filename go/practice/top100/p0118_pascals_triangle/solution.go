@@ -1,4 +1,4 @@
-// 118. 楊輝三角 Pascal's Triangle（簡單）
+// 118. Pascal's Triangle(楊輝三角)（簡單）
 // 題目：https://leetcode.com/problems/pascals-triangle/
 // 測試：go test ./practice/top100/p0118_pascals_triangle
 

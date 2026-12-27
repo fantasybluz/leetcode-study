@@ -1,4 +1,4 @@
-// 283. 移動零 Move Zeroes（簡單）
+// 283. Move Zeroes(移動零)（簡單）
 // 題目：https://leetcode.com/problems/move-zeroes/
 // 測試：go test ./practice/top100/p0283_move_zeroes
 

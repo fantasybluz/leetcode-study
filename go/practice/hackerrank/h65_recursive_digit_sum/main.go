@@ -1,4 +1,4 @@
-// 65. 遞迴位數和 Recursive Digit Sum（中等）
+// 65. Recursive Digit Sum(遞迴位數和)（中等）
 // 題目：https://www.hackerrank.com/challenges/recursive-digit-sum/problem
 // 測試：go test ./practice/hackerrank/h65_recursive_digit_sum
 

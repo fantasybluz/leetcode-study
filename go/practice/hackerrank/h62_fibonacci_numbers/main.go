@@ -1,4 +1,4 @@
-// 62. 遞迴：費氏數列 Recursion: Fibonacci Numbers（簡單）
+// 62. Recursion: Fibonacci Numbers(遞迴：費氏數列)（簡單）
 // 題目：https://www.hackerrank.com/challenges/ctci-fibonacci-numbers/problem
 // 測試：go test ./practice/hackerrank/h62_fibonacci_numbers
 

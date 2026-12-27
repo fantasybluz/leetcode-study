@@ -1,4 +1,4 @@
-// 17. 排序比較器 Sorting: Comparator（中等）
+// 17. Sorting: Comparator(排序比較器)（中等）
 // 題目：https://www.hackerrank.com/challenges/ctci-comparator-sorting/problem
 // 測試：go test ./practice/hackerrank/h17_comparator
 

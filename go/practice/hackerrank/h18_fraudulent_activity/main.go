@@ -1,4 +1,4 @@
-// 18. 可疑交易通知 Fraudulent Activity Notifications（中等）
+// 18. Fraudulent Activity Notifications(可疑交易通知)（中等）
 // 題目：https://www.hackerrank.com/challenges/fraudulent-activity-notifications/problem
 // 測試：go test ./practice/hackerrank/h18_fraudulent_activity
 

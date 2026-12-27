@@ -1,4 +1,4 @@
-// 24. 共同子孫 Common Child（中等）
+// 24. Common Child(共同子孫)（中等）
 // 題目：https://www.hackerrank.com/challenges/common-child/problem
 // 測試：go test ./practice/hackerrank/h24_common_child
 

@@ -1,4 +1,4 @@
-// 40. 十進二進位數 Decibinary Numbers（困難）
+// 40. Decibinary Numbers(十進二進位數)（困難）
 // 題目：https://www.hackerrank.com/challenges/decibinary-numbers/problem
 // 測試：go test ./practice/hackerrank/h40_decibinary_numbers
 

@@ -1,4 +1,4 @@
-// 29. 反轉洗牌合併 Reverse Shuffle Merge（進階）
+// 29. Reverse Shuffle Merge(反轉洗牌合併)（進階）
 // 題目：https://www.hackerrank.com/challenges/reverse-shuffle-merge/problem
 // 測試：go test ./practice/hackerrank/h29_reverse_shuffle_merge
 

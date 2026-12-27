@@ -1,4 +1,4 @@
-// 207. 課程表 Course Schedule（中等）
+// 207. Course Schedule(課程表)（中等）
 // 題目：https://leetcode.com/problems/course-schedule/
 // 測試：go test ./practice/top100/p0207_course_schedule
 

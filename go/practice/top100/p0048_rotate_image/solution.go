@@ -1,4 +1,4 @@
-// 48. 旋轉影像 Rotate Image（中等）
+// 48. Rotate Image(旋轉影像)（中等）
 // 題目：https://leetcode.com/problems/rotate-image/
 // 測試：go test ./practice/top100/p0048_rotate_image
 

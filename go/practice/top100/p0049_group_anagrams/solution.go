@@ -1,4 +1,4 @@
-// 49. 字母異位詞分組 Group Anagrams（中等）
+// 49. Group Anagrams(字母異位詞分組)（中等）
 // 題目：https://leetcode.com/problems/group-anagrams/
 // 測試：go test ./practice/top100/p0049_group_anagrams
 

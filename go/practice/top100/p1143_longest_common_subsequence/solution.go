@@ -1,4 +1,4 @@
-// 1143. 最長共同子序列 Longest Common Subsequence（中等）
+// 1143. Longest Common Subsequence(最長共同子序列)（中等）
 // 題目：https://leetcode.com/problems/longest-common-subsequence/
 // 測試：go test ./practice/top100/p1143_longest_common_subsequence
 

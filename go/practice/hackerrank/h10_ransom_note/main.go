@@ -1,4 +1,4 @@
-// 10. 勒索信 Hash Tables: Ransom Note（簡單）
+// 10. Hash Tables: Ransom Note(勒索信)（簡單）
 // 題目：https://www.hackerrank.com/challenges/ctci-ransom-note/problem
 // 測試：go test ./practice/hackerrank/h10_ransom_note
 

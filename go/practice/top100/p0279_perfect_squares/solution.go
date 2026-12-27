@@ -1,4 +1,4 @@
-// 279. 完全平方數 Perfect Squares（中等）
+// 279. Perfect Squares(完全平方數)（中等）
 // 題目：https://leetcode.com/problems/perfect-squares/
 // 測試：go test ./practice/top100/p0279_perfect_squares
 

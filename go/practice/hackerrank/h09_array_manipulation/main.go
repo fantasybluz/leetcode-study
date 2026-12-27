@@ -1,4 +1,4 @@
-// 9. 陣列區間加值 Array Manipulation（困難）
+// 9. Array Manipulation(陣列區間加值)（困難）
 // 題目：https://www.hackerrank.com/challenges/crush/problem
 // 測試：go test ./practice/hackerrank/h09_array_manipulation
 

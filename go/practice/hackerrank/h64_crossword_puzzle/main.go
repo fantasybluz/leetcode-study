@@ -1,4 +1,4 @@
-// 64. 填字遊戲 Crossword Puzzle（中等）
+// 64. Crossword Puzzle(填字遊戲)（中等）
 // 題目：https://www.hackerrank.com/challenges/crossword-puzzle/problem
 // 測試：go test ./practice/hackerrank/h64_crossword_puzzle
 

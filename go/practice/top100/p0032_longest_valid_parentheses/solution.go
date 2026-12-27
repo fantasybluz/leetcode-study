@@ -1,4 +1,4 @@
-// 32. 最長有效括號 Longest Valid Parentheses（困難）
+// 32. Longest Valid Parentheses(最長有效括號)（困難）
 // 題目：https://leetcode.com/problems/longest-valid-parentheses/
 // 測試：go test ./practice/top100/p0032_longest_valid_parentheses
 

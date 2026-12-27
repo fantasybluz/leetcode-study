@@ -1,4 +1,4 @@
-// 48. 最近的同色節點 Find the nearest clone（中等）
+// 48. Find the nearest clone(最近的同色節點)（中等）
 // 題目：https://www.hackerrank.com/challenges/find-the-nearest-clone/problem
 // 測試：go test ./practice/hackerrank/h48_find_the_nearest_clone
 

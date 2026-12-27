@@ -1,4 +1,4 @@
-// 50. 最大連通區塊 DFS: Connected Cell in a Grid（困難）
+// 50. DFS: Connected Cell in a Grid(最大連通區塊)（困難）
 // 題目：https://www.hackerrank.com/challenges/ctci-connected-cell-in-a-grid/problem
 // 測試：go test ./practice/hackerrank/h50_connected_cell_in_a_grid
 

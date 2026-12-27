@@ -1,4 +1,4 @@
-// 54. 這是二元搜尋樹嗎? Trees: Is This a Binary Search Tree?（中等）
+// 54. Trees: Is This a Binary Search Tree?(這是二元搜尋樹嗎?)（中等）
 // 題目：https://www.hackerrank.com/challenges/ctci-is-binary-search-tree/problem
 // 測試：go test ./practice/hackerrank/h54_is_this_a_bst
 

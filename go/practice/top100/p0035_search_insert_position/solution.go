@@ -1,4 +1,4 @@
-// 35. 搜尋插入位置 Search Insert Position（簡單）
+// 35. Search Insert Position(搜尋插入位置)（簡單）
 // 題目：https://leetcode.com/problems/search-insert-position/
 // 測試：go test ./practice/top100/p0035_search_insert_position
 

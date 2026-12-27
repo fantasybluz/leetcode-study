@@ -1,4 +1,4 @@
-// 58. 在排序好的雙向鏈結串列插入節點 Inserting a Node Into a Sorted Doubly Linked List（簡單）
+// 58. Inserting a Node Into a Sorted Doubly Linked List(在排序好的雙向鏈結串列插入節點)（簡單）
 // 題目：https://www.hackerrank.com/challenges/insert-a-node-into-a-sorted-doubly-linked-list/problem
 // 測試：go test ./practice/hackerrank/h58_sorted_insert_doubly_linked_list
 

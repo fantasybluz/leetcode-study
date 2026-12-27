@@ -1,4 +1,4 @@
-// 41. 括號是否平衡 Balanced Brackets（中等）
+// 41. Balanced Brackets(括號是否平衡)（中等）
 // 題目：https://www.hackerrank.com/challenges/balanced-brackets/problem
 // 測試：go test ./practice/hackerrank/h41_balanced_brackets
 

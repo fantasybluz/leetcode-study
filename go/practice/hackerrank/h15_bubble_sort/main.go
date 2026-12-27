@@ -1,4 +1,4 @@
-// 15. 泡沫排序 Sorting: Bubble Sort（簡單）
+// 15. Sorting: Bubble Sort(泡沫排序)（簡單）
 // 題目：https://www.hackerrank.com/challenges/ctci-bubble-sort/problem
 // 測試：go test ./practice/hackerrank/h15_bubble_sort
 

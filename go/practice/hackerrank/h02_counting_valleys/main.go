@@ -1,4 +1,4 @@
-// 2. 數山谷 Counting Valleys（簡單）
+// 2. Counting Valleys(數山谷)（簡單）
 // 題目：https://www.hackerrank.com/challenges/counting-valleys/problem
 // 測試：go test ./practice/hackerrank/h02_counting_valleys
 

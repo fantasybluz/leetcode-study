@@ -1,4 +1,4 @@
-// 22. 括號產生 Generate Parentheses（中等）
+// 22. Generate Parentheses(括號產生)（中等）
 // 題目：https://leetcode.com/problems/generate-parentheses/
 // 測試：go test ./practice/top100/p0022_generate_parentheses
 

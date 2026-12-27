@@ -1,4 +1,4 @@
-// 43. 最大矩形面積 Largest Rectangle（中等）
+// 43. Largest Rectangle(最大矩形面積)（中等）
 // 題目：https://www.hackerrank.com/challenges/largest-rectangle/problem
 // 測試：go test ./practice/hackerrank/h43_largest_rectangle
 

@@ -1,0 +1,1064 @@
+=== 94
+- Recursion(遞迴) | O(n) | O(h) | 會過
+左、自己、右，三行就是中序的定義。先把這版寫熟。
+```
+func inorderTraversal(root *TreeNode) []int {
+	res := []int{}
+	var walk func(node *TreeNode)
+	walk = func(node *TreeNode) {
+		if node == nil {
+			return
+		}
+		walk(node.Left)
+		res = append(res, node.Val)
+		walk(node.Right)
+	}
+	walk(root)
+	return res
+}
+```
+* Stack(自己用堆疊模擬) | 遞迴太簡單，面試官常追問「不用遞迴呢？」。一路往左壓進堆疊，彈出一個就轉向右邊。
+- Morris Traversal(Morris 走訪) | O(n) | O(1) | 會過
+利用左子樹最右邊的空指標，暫時指回自己，走完再拆掉。空間 O(1)，但不好寫，知道有這招就好。
+```
+func inorderTraversal(root *TreeNode) []int {
+	res := []int{}
+	for cur := root; cur != nil; {
+		if cur.Left == nil {
+			res = append(res, cur.Val)
+			cur = cur.Right
+			continue
+		}
+		pre := cur.Left
+		for pre.Right != nil && pre.Right != cur {
+			pre = pre.Right
+		}
+		if pre.Right == nil {
+			pre.Right = cur
+			cur = cur.Left
+		} else {
+			pre.Right = nil
+			res = append(res, cur.Val)
+			cur = cur.Right
+		}
+	}
+	return res
+}
+```
+=== 104
+- BFS(一層一層數) | O(n) | O(n) | 會過
+有幾層，深度就是多少。用佇列每次處理一整層。
+```
+func maxDepth(root *TreeNode) int {
+	if root == nil {
+		return 0
+	}
+	depth := 0
+	for level := []*TreeNode{root}; len(level) > 0; depth++ {
+		next := []*TreeNode{}
+		for _, node := range level {
+			if node.Left != nil {
+				next = append(next, node.Left)
+			}
+			if node.Right != nil {
+				next = append(next, node.Right)
+			}
+		}
+		level = next
+	}
+	return depth
+}
+```
+* Recursion(遞迴) | 我的深度 = 1 + 比較深的那個孩子。一行就說完，是學樹的遞迴最好的第一題。
+=== 226
+- BFS(一層一層交換) | O(n) | O(n) | 會過
+每個節點都把左右孩子對調，順序不重要，用佇列走完全部就好。
+```
+func invertTree(root *TreeNode) *TreeNode {
+	if root == nil {
+		return nil
+	}
+	for q := []*TreeNode{root}; len(q) > 0; q = q[1:] {
+		node := q[0]
+		node.Left, node.Right = node.Right, node.Left
+		if node.Left != nil {
+			q = append(q, node.Left)
+		}
+		if node.Right != nil {
+			q = append(q, node.Right)
+		}
+	}
+	return root
+}
+```
+* Recursion(遞迴) | 左右孩子各自翻轉好，再對調。程式最短，也最容易說明。
+=== 101
+- BFS(佇列一對一對比) | O(n) | O(n) | 會過
+把「應該相同的兩個節點」一起放進佇列，拿出來比，再放入下一批對稱的位置。
+```
+func isSymmetric(root *TreeNode) bool {
+	for q := [][2]*TreeNode{{root.Left, root.Right}}; len(q) > 0; q = q[1:] {
+		a, b := q[0][0], q[0][1]
+		if a == nil && b == nil {
+			continue
+		}
+		if a == nil || b == nil || a.Val != b.Val {
+			return false
+		}
+		q = append(q, [2]*TreeNode{a.Left, b.Right}, [2]*TreeNode{a.Right, b.Left})
+	}
+	return true
+}
+```
+* Recursion(遞迴比對鏡像) | 同樣是「外側比外側、內側比內側」，遞迴不用自己管佇列。
+=== 543
+- Brute Force(每個節點都重算左右深度) | O(n²) | O(h) | 會過，但慢
+經過某節點的最長路 = 左深度＋右深度。每個節點都算一次，再取最大。
+```
+func diameterOfBinaryTree(root *TreeNode) int {
+	if root == nil {
+		return 0
+	}
+	through := depth(root.Left) + depth(root.Right)
+	return max(through, diameterOfBinaryTree(root.Left), diameterOfBinaryTree(root.Right))
+}
+
+func depth(node *TreeNode) int {
+	if node == nil {
+		return 0
+	}
+	return 1 + max(depth(node.Left), depth(node.Right))
+}
+```
+* Postorder DFS(算深度時順便更新答案) | 上一版下層的深度被重算很多次。算深度時本來就知道左右深度，順手更新答案，一趟就好。
+=== 102
+- DFS(遞迴帶著層數) | O(n) | O(h) | 會過
+記住現在是第幾層，直接放進那一層的切片。先走左再走右，順序就會對。
+```
+func levelOrder(root *TreeNode) [][]int {
+	res := [][]int{}
+	var walk func(node *TreeNode, depth int)
+	walk = func(node *TreeNode, depth int) {
+		if node == nil {
+			return
+		}
+		if depth == len(res) {
+			res = append(res, []int{})
+		}
+		res[depth] = append(res[depth], node.Val)
+		walk(node.Left, depth+1)
+		walk(node.Right, depth+1)
+	}
+	walk(root, 0)
+	return res
+}
+```
+* BFS(佇列一次處理一層) | 題目就是要層序，BFS 最直接。「先記住這層有幾個」這個寫法，很多題都用得到。
+=== 108
+* Divide and Conquer(取中間當根，遞迴左右) | 要平衡，左右就得一樣多，所以根一定是中間那個，沒有更簡單的做法。照順序一個一個插入會變成一條直線，不會平衡。
+=== 98
+- Inorder Array(中序走訪存成陣列再檢查) | O(n) | O(n) | 會過
+二元搜尋樹的中序結果一定嚴格遞增。先全部抄出來，再檢查有沒有遞增。
+```
+func isValidBST(root *TreeNode) bool {
+	vals := []int{}
+	var walk func(node *TreeNode)
+	walk = func(node *TreeNode) {
+		if node == nil {
+			return
+		}
+		walk(node.Left)
+		vals = append(vals, node.Val)
+		walk(node.Right)
+	}
+	walk(root)
+	for i := 1; i < len(vals); i++ {
+		if vals[i] <= vals[i-1] {
+			return false
+		}
+	}
+	return true
+}
+```
+- Inorder DFS(中序走訪只記前一個) | O(n) | O(h) | 會過
+其實只要和前一個數比，不必存整個陣列，發現不對也能馬上停。
+```
+func isValidBST(root *TreeNode) bool {
+	prev := math.MinInt
+	var walk func(node *TreeNode) bool
+	walk = func(node *TreeNode) bool {
+		if node == nil {
+			return true
+		}
+		if !walk(node.Left) || node.Val <= prev {
+			return false
+		}
+		prev = node.Val
+		return walk(node.Right)
+	}
+	return walk(root)
+}
+```
+* DFS with Bounds(帶著上下界往下走) | 每往下一層就縮小允許範圍，不需要外部變數。常見錯誤是只和父節點比，那樣會漏掉更上層的限制。
+=== 230
+- Inorder Array(中序全部抄出來) | O(n) | O(n) | 會過
+中序走訪會由小到大，抄完後第 k−1 格就是答案。
+```
+func kthSmallest(root *TreeNode, k int) int {
+	vals := []int{}
+	var walk func(node *TreeNode)
+	walk = func(node *TreeNode) {
+		if node == nil {
+			return
+		}
+		walk(node.Left)
+		vals = append(vals, node.Val)
+		walk(node.Right)
+	}
+	walk(root)
+	return vals[k-1]
+}
+```
+* Inorder with Stack(堆疊中序，數到 k 就停) | 用堆疊可以隨時停下來，k 很小時不用走完整棵樹。
+=== 199
+- DFS(遞迴先走右邊) | O(n) | O(h) | 會過
+先走右再走左，每一層第一個遇到的就是最右邊的。
+```
+func rightSideView(root *TreeNode) []int {
+	res := []int{}
+	var walk func(node *TreeNode, depth int)
+	walk = func(node *TreeNode, depth int) {
+		if node == nil {
+			return
+		}
+		if depth == len(res) {
+			res = append(res, node.Val)
+		}
+		walk(node.Right, depth+1)
+		walk(node.Left, depth+1)
+	}
+	walk(root, 0)
+	return res
+}
+```
+* BFS(層序走訪取每層最後一個) | 就是「層序走訪」加一行，照題意做，不容易錯。兩種都會更好。
+=== 114
+- Preorder Array(前序存起來再接) | O(n) | O(n) | 會過
+題目說順序就是前序，所以先把節點照前序存好，再一個接一個。
+```
+func flatten(root *TreeNode) {
+	nodes := []*TreeNode{}
+	var walk func(node *TreeNode)
+	walk = func(node *TreeNode) {
+		if node == nil {
+			return
+		}
+		nodes = append(nodes, node)
+		walk(node.Left)
+		walk(node.Right)
+	}
+	walk(root)
+	for i := 1; i < len(nodes); i++ {
+		nodes[i-1].Left, nodes[i-1].Right = nil, nodes[i]
+	}
+}
+```
+- Reverse Postorder(反過來從尾巴接) | O(n) | O(h) | 會過
+照「右、左、自己」走，剛好是前序的倒過來，所以每個節點只要接上前一個處理過的。
+```
+func flatten(root *TreeNode) {
+	var next *TreeNode
+	var walk func(node *TreeNode)
+	walk = func(node *TreeNode) {
+		if node == nil {
+			return
+		}
+		walk(node.Right)
+		walk(node.Left)
+		node.Left, node.Right = nil, next
+		next = node
+	}
+	walk(root)
+}
+```
+* Morris-style Rewiring(把右子樹搬到左子樹尾端) | 不用遞迴也不用存節點，空間 O(1)，正好是題目的進階要求。
+=== 105
+- Linear Search(每次都在中序裡找根) | O(n²) | O(h) | 會過
+前序第一個是根，在中序裡找到它，左邊就是左子樹、右邊是右子樹。切片寫起來很直覺。
+```
+func buildTree(preorder []int, inorder []int) *TreeNode {
+	if len(preorder) == 0 {
+		return nil
+	}
+	mid := slices.Index(inorder, preorder[0])
+	return &TreeNode{
+		Val:   preorder[0],
+		Left:  buildTree(preorder[1:mid+1], inorder[:mid]),
+		Right: buildTree(preorder[mid+1:], inorder[mid+1:]),
+	}
+}
+```
+* Hash Map(雜湊表記位置) | 「找根在哪裡」一直重複做，先用 map 記好每個值的位置，每次查都是 O(1)。
+=== 437
+- Brute Force(每個節點都當一次起點) | 最差 O(n²) | O(h) | 會過，但慢
+從每個節點往下走，和等於目標就加一。有負數，所以找到後還要繼續往下。
+```
+func pathSum(root *TreeNode, targetSum int) int {
+	if root == nil {
+		return 0
+	}
+	return countFrom(root, targetSum) + pathSum(root.Left, targetSum) + pathSum(root.Right, targetSum)
+}
+
+func countFrom(node *TreeNode, remain int) int {
+	if node == nil {
+		return 0
+	}
+	remain -= node.Val
+	res := countFrom(node.Left, remain) + countFrom(node.Right, remain)
+	if remain == 0 {
+		res++
+	}
+	return res
+}
+```
+* Prefix Sum + Hash Map(前綴和＋雜湊表) | 就是「和為 K 的子陣列」搬到樹上。離開節點時要把自己的前綴和扣掉，才不會影響別條路。
+=== 236
+- Parent Pointers(記住父節點往上走) | O(n) | O(n) | 會過
+先記好每個節點的父親。從 p 一路往上做記號，再從 q 往上走，第一個有記號的就是答案。
+```
+func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
+	parent := make(map[*TreeNode]*TreeNode)
+	var walk func(node *TreeNode)
+	walk = func(node *TreeNode) {
+		for _, child := range []*TreeNode{node.Left, node.Right} {
+			if child != nil {
+				parent[child] = node
+				walk(child)
+			}
+		}
+	}
+	walk(root)
+	seen := make(map[*TreeNode]bool)
+	for ; p != nil; p = parent[p] {
+		seen[p] = true
+	}
+	for !seen[q] {
+		q = parent[q]
+	}
+	return q
+}
+```
+* Recursion(遞迴往下找) | 左右各找到一個，那我就是分岔點；只有一邊找到，就把那邊的結果往上傳。不用任何 map。
+=== 124
+- Brute Force(每個節點重算往下最大和) | O(n²) | O(h) | 可能超時
+把每個節點當成路徑的最高點，往左往右各走一條最好的。往下最大和被重複算很多次。
+```
+func maxPathSum(root *TreeNode) int {
+	best := root.Val + max(0, down(root.Left)) + max(0, down(root.Right))
+	if root.Left != nil {
+		best = max(best, maxPathSum(root.Left))
+	}
+	if root.Right != nil {
+		best = max(best, maxPathSum(root.Right))
+	}
+	return best
+}
+
+// down 是從 node 往下走一條路的最大和
+func down(node *TreeNode) int {
+	if node == nil {
+		return 0
+	}
+	return node.Val + max(0, down(node.Left), down(node.Right))
+}
+```
+* Postorder DFS(往上回報時順便更新答案) | 和「二元樹的直徑」同一招：回報給父親的只能選一邊，更新答案時兩邊都能用。一趟完成。
+=== 200
+* DFS(淹掉整座島) | 看到一塊陸地就加一，然後把相連的全部改成水。程式最短，面試先寫這個。
+- BFS(用佇列擴散) | O(m×n) | O(min(m,n)) | 會過
+想法一樣，改用佇列往外擴。好處是網格很大時不會遞迴太深。注意要在「放進佇列時」就改成水，不然會重複放。
+```
+func numIslands(grid [][]byte) int {
+	m, n, count := len(grid), len(grid[0]), 0
+	dirs := [4][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+	for i := 0; i < m; i++ {
+		for j := 0; j < n; j++ {
+			if grid[i][j] != '1' {
+				continue
+			}
+			count++
+			grid[i][j] = '0'
+			for q := [][2]int{{i, j}}; len(q) > 0; q = q[1:] {
+				for _, d := range dirs {
+					r, c := q[0][0]+d[0], q[0][1]+d[1]
+					if r >= 0 && c >= 0 && r < m && c < n && grid[r][c] == '1' {
+						grid[r][c] = '0'
+						q = append(q, [2]int{r, c})
+					}
+				}
+			}
+		}
+	}
+	return count
+}
+```
+- Union-Find(併查集) | 約 O(m×n) | O(m×n) | 會過
+先當作每塊陸地都是一座島，每合併兩塊就少一座。不會改到原本的網格；陸地會一直增加的變化題就要用它。
+```
+func numIslands(grid [][]byte) int {
+	m, n, count := len(grid), len(grid[0]), 0
+	parent := make([]int, m*n)
+	for i := range parent {
+		parent[i] = i
+	}
+	var find func(x int) int
+	find = func(x int) int {
+		if parent[x] != x {
+			parent[x] = find(parent[x])
+		}
+		return parent[x]
+	}
+	union := func(a, b int) {
+		if a, b = find(a), find(b); a != b {
+			parent[a] = b
+			count--
+		}
+	}
+	for i := 0; i < m; i++ {
+		for j := 0; j < n; j++ {
+			if grid[i][j] != '1' {
+				continue
+			}
+			count++
+			if i > 0 && grid[i-1][j] == '1' {
+				union(i*n+j, (i-1)*n+j)
+			}
+			if j > 0 && grid[i][j-1] == '1' {
+				union(i*n+j, i*n+j-1)
+			}
+		}
+	}
+	return count
+}
+```
+=== 994
+- Simulation(每分鐘掃一遍全部格子) | O((m×n)²) | O(m×n) | 會過（網格最大只有 10×10）
+每一分鐘找出所有會被感染的橘子，記下來再一起變壞。不能邊掃邊改，不然一分鐘會傳很遠。
+```
+func orangesRotting(grid [][]int) int {
+	m, n := len(grid), len(grid[0])
+	dirs := [4][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+	for minutes := 0; ; minutes++ {
+		fresh := 0
+		infected := [][2]int{}
+		for r := 0; r < m; r++ {
+			for c := 0; c < n; c++ {
+				if grid[r][c] != 1 {
+					continue
+				}
+				fresh++
+				for _, d := range dirs {
+					x, y := r+d[0], c+d[1]
+					if x >= 0 && y >= 0 && x < m && y < n && grid[x][y] == 2 {
+						infected = append(infected, [2]int{r, c})
+						break
+					}
+				}
+			}
+		}
+		if fresh == 0 {
+			return minutes
+		}
+		if len(infected) == 0 {
+			return -1
+		}
+		for _, p := range infected {
+			grid[p[0]][p[1]] = 2
+		}
+	}
+}
+```
+* Multi-source BFS(多起點 BFS) | 只有「上一分鐘剛壞的」才會傳染，用佇列記住它們就好，不必每次掃全部。
+=== 207
+- Simulation(一輪一輪找可以修的課) | O(V·(V+E)) | O(V) | 會過
+每一輪掃過所有課，先修課都修完的就修掉。某一輪什麼都修不到，就代表卡住了。
+```
+func canFinish(numCourses int, prerequisites [][]int) bool {
+	done := make([]bool, numCourses)
+	finished := 0
+	for progress := true; progress; {
+		progress = false
+		blocked := make([]bool, numCourses)
+		for _, p := range prerequisites {
+			if !done[p[1]] {
+				blocked[p[0]] = true
+			}
+		}
+		for c := range done {
+			if !done[c] && !blocked[c] {
+				done[c], progress = true, true
+				finished++
+			}
+		}
+	}
+	return finished == numCourses
+}
+```
+* Topological Sort(拓撲排序) | 用「還差幾門先修課」的計數，修完一門只更新受影響的課，不用每輪重掃。
+- DFS Cycle Detection(DFS 找環) | O(V+E) | O(V+E) | 會過
+修不完就代表有環。三種狀態：沒看過、正在走、走完了；走到「正在走」的課就是繞回來了。
+```
+func canFinish(numCourses int, prerequisites [][]int) bool {
+	graph := make([][]int, numCourses)
+	for _, p := range prerequisites {
+		graph[p[1]] = append(graph[p[1]], p[0])
+	}
+	const visiting, finished = 1, 2
+	state := make([]int, numCourses)
+	var ok func(c int) bool
+	ok = func(c int) bool {
+		if state[c] == visiting {
+			return false
+		}
+		if state[c] == finished {
+			return true
+		}
+		state[c] = visiting
+		for _, next := range graph[c] {
+			if !ok(next) {
+				return false
+			}
+		}
+		state[c] = finished
+		return true
+	}
+	for c := range graph {
+		if !ok(c) {
+			return false
+		}
+	}
+	return true
+}
+```
+=== 208
+- Hash Set(直接用 map 存單字) | 插入、查詢 O(L)，查前綴 O(單字數·L) | O(總字元數) | 可能超時
+存和查都很快，但查前綴時要把每個單字都看一遍。這就是需要 Trie 的原因。
+```
+type Trie struct{ words map[string]bool }
+
+func Constructor() Trie { return Trie{make(map[string]bool)} }
+
+func (t *Trie) Insert(word string) { t.words[word] = true }
+
+func (t *Trie) Search(word string) bool { return t.words[word] }
+
+func (t *Trie) StartsWith(prefix string) bool {
+	for w := range t.words {
+		if strings.HasPrefix(w, prefix) {
+			return true
+		}
+	}
+	return false
+}
+```
+- Trie with Map(Trie，孩子用 map) | 每次操作 O(L) | O(總字元數) | 會過
+每個節點用 map 記孩子。任何字元都能存，不限小寫英文字母，但 map 比陣列慢一點。
+```
+type Trie struct {
+	child map[rune]*Trie
+	isEnd bool
+}
+
+func Constructor() Trie { return Trie{child: make(map[rune]*Trie)} }
+
+func (t *Trie) Insert(word string) {
+	cur := t
+	for _, ch := range word {
+		if cur.child[ch] == nil {
+			cur.child[ch] = &Trie{child: make(map[rune]*Trie)}
+		}
+		cur = cur.child[ch]
+	}
+	cur.isEnd = true
+}
+
+func (t *Trie) Search(word string) bool {
+	node := t.walk(word)
+	return node != nil && node.isEnd
+}
+
+func (t *Trie) StartsWith(prefix string) bool { return t.walk(prefix) != nil }
+
+func (t *Trie) walk(s string) *Trie {
+	cur := t
+	for _, ch := range s {
+		if cur = cur.child[ch]; cur == nil {
+			return nil
+		}
+	}
+	return cur
+}
+```
+* Trie with Array(Trie，孩子用 26 格陣列) | 題目只有小寫字母，用陣列更快，也不用初始化 map。
+=== 46
+- Iterative Insertion(一個一個插進去) | O(n·n!) | O(n·n!) | 會過
+有了前面幾個數的排列，把新的數插到每個可能的位置。不用遞迴，適合還不熟回溯的時候。
+```
+func permute(nums []int) [][]int {
+	res := [][]int{{}}
+	for _, x := range nums {
+		next := [][]int{}
+		for _, p := range res {
+			for i := 0; i <= len(p); i++ {
+				next = append(next, slices.Insert(slices.Clone(p), i, x))
+			}
+		}
+		res = next
+	}
+	return res
+}
+```
+* Backtracking(回溯＋used 陣列) | 選一個、往下走、再放回來。這是回溯的標準樣板，組合、子集合都能套，一定要會。
+- Backtracking by Swapping(回溯＋交換) | O(n·n!) | O(n) | 會過
+把選到的數換到前面，後面就是還沒用的，省掉 used。但輸出順序比較亂，遇到有重複數字的版本也不好改。
+```
+func permute(nums []int) [][]int {
+	res := [][]int{}
+	var backtrack func(start int)
+	backtrack = func(start int) {
+		if start == len(nums) {
+			res = append(res, slices.Clone(nums))
+			return
+		}
+		for i := start; i < len(nums); i++ {
+			nums[start], nums[i] = nums[i], nums[start]
+			backtrack(start + 1)
+			nums[start], nums[i] = nums[i], nums[start]
+		}
+	}
+	backtrack(0)
+	return res
+}
+```
+=== 78
+- Iterative Doubling(每來一個數就加倍) | O(n·2ⁿ) | O(1)（不含輸出） | 會過
+從空集合開始，每多一個數，就把現有的每個子集合都複製一份再加上它。
+```
+func subsets(nums []int) [][]int {
+	res := [][]int{{}}
+	for _, x := range nums {
+		for _, s := range res {
+			res = append(res, append(slices.Clone(s), x))
+		}
+	}
+	return res
+}
+```
+* Backtracking(回溯) | 用 start 保證只往後選，就不會重複。之後的「組合總和」等題目都是同一個樣板。
+- Bitmask(位元遮罩) | O(n·2ⁿ) | O(1)（不含輸出） | 會過
+每個數選或不選，剛好對應二進位的 1 和 0，所以從 0 數到 2ⁿ−1 就是全部。
+```
+func subsets(nums []int) [][]int {
+	res := [][]int{}
+	for mask := 0; mask < 1<<len(nums); mask++ {
+		s := []int{}
+		for i, x := range nums {
+			if mask>>i&1 == 1 {
+				s = append(s, x)
+			}
+		}
+		res = append(res, s)
+	}
+	return res
+}
+```
+=== 17
+- Iteration(一個數字一個數字擴充) | O(n·4ⁿ) | O(4ⁿ) | 會過
+每讀一個數字，就把目前所有結果都接上每個可能的字母。
+```
+func letterCombinations(digits string) []string {
+	if digits == "" {
+		return []string{}
+	}
+	keys := []string{"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"}
+	res := []string{""}
+	for _, d := range digits {
+		next := []string{}
+		for _, prefix := range res {
+			for _, letter := range keys[d-'0'] {
+				next = append(next, prefix+string(letter))
+			}
+		}
+		res = next
+	}
+	return res
+}
+```
+* Backtracking(回溯) | 一次只保留一條路，不用把每一輪的中間結果都存下來。也順便練回溯樣板。
+=== 39
+- Include / Exclude Recursion(每個數「用」或「不用」) | O(2^(target/min))（上界） | O(target/min) | 會過
+站在某個數前面只有兩個選擇：再用一次，或跳到下一個數。很適合用來理解遞迴。
+```
+func combinationSum(candidates []int, target int) [][]int {
+	res := [][]int{}
+	path := []int{}
+	var choose func(i, remain int)
+	choose = func(i, remain int) {
+		if remain == 0 {
+			res = append(res, slices.Clone(path))
+			return
+		}
+		if i == len(candidates) || remain < 0 {
+			return
+		}
+		path = append(path, candidates[i])
+		choose(i, remain-candidates[i])
+		path = path[:len(path)-1]
+		choose(i+1, remain)
+	}
+	choose(0, target)
+	return res
+}
+```
+* Backtracking + Pruning(回溯＋排序剪枝) | 先排序，遇到太大的數，後面只會更大，直接停。而且和其他回溯題同一個樣板。
+=== 22
+- Brute Force(全部產生再檢查) | O(n·4ⁿ) | O(n)（不含輸出） | 會過（n 最大只有 8）
+2n 個位置，每個放 ( 或 )，最後檢查合不合法。大部分產生出來的都是廢的。
+```
+func generateParenthesis(n int) []string {
+	res := []string{}
+	var build func(s string)
+	build = func(s string) {
+		if len(s) == 2*n {
+			if valid(s) {
+				res = append(res, s)
+			}
+			return
+		}
+		build(s + "(")
+		build(s + ")")
+	}
+	build("")
+	return res
+}
+
+func valid(s string) bool {
+	open := 0
+	for _, c := range s {
+		if c == '(' {
+			open++
+		} else {
+			open--
+		}
+		if open < 0 {
+			return false
+		}
+	}
+	return open == 0
+}
+```
+* Backtracking(回溯，只走合法的路) | 左括號還沒用完才能放左，右比左少才能放右。產生出來的一定合法，不用再檢查。
+=== 79
+- Backtracking + Visited(另開 visited 記走過的格子) | O(m·n·3^L) | O(m·n) | 會過
+從每一格出發往四個方向找。visited 走進去打勾，退回來要取消。不會動到原本的棋盤，比較安全。
+```
+func exist(board [][]byte, word string) bool {
+	m, n := len(board), len(board[0])
+	visited := make([][]bool, m)
+	for i := range visited {
+		visited[i] = make([]bool, n)
+	}
+	var dfs func(r, c, k int) bool
+	dfs = func(r, c, k int) bool {
+		if k == len(word) {
+			return true
+		}
+		if r < 0 || r >= m || c < 0 || c >= n || visited[r][c] || board[r][c] != word[k] {
+			return false
+		}
+		visited[r][c] = true
+		found := dfs(r+1, c, k+1) || dfs(r-1, c, k+1) || dfs(r, c+1, k+1) || dfs(r, c-1, k+1)
+		visited[r][c] = false
+		return found
+	}
+	for r := range board {
+		for c := range board[r] {
+			if dfs(r, c, 0) {
+				return true
+			}
+		}
+	}
+	return false
+}
+```
+* In-place Backtracking(直接在棋盤上做記號) | 想法相同，走過的格子暫時改成 #，退回時還原，省掉 visited。
+=== 131
+- Backtracking(切之前才檢查是不是回文) | O(n·2ⁿ) | O(n) | 會過
+每次決定切到哪裡，先檢查這一段是不是回文。好寫，n 最大只有 16，完全夠用。
+```
+func partition(s string) [][]string {
+	res := [][]string{}
+	path := []string{}
+	var backtrack func(start int)
+	backtrack = func(start int) {
+		if start == len(s) {
+			res = append(res, slices.Clone(path))
+			return
+		}
+		for end := start + 1; end <= len(s); end++ {
+			if !isPal(s[start:end]) {
+				continue
+			}
+			path = append(path, s[start:end])
+			backtrack(end)
+			path = path[:len(path)-1]
+		}
+	}
+	backtrack(0)
+	return res
+}
+
+func isPal(s string) bool {
+	for l, r := 0, len(s)-1; l < r; l, r = l+1, r-1 {
+		if s[l] != s[r] {
+			return false
+		}
+	}
+	return true
+}
+```
+* Backtracking + DP(先算好回文表) | 同一段會被檢查很多次，先用表記好，查一次 O(1)。面試先寫上一版，再說可以這樣加速。
+=== 51
+- Backtracking + Conflict Check(每次往上檢查有沒有衝突) | O(n·n!) | O(n²) | 會過（n 最大只有 9）
+一列放一個皇后，放之前往正上、左上、右上看。記「第幾列的皇后在哪一行」就夠了。
+```
+func solveNQueens(n int) [][]string {
+	res := [][]string{}
+	queens := []int{}
+	safe := func(row, col int) bool {
+		for r, c := range queens {
+			if c == col || row-r == col-c || row-r == c-col {
+				return false
+			}
+		}
+		return true
+	}
+	var place func(row int)
+	place = func(row int) {
+		if row == n {
+			board := []string{}
+			for _, c := range queens {
+				board = append(board, strings.Repeat(".", c)+"Q"+strings.Repeat(".", n-c-1))
+			}
+			res = append(res, board)
+			return
+		}
+		for col := 0; col < n; col++ {
+			if safe(row, col) {
+				queens = append(queens, col)
+				place(row + 1)
+				queens = queens[:len(queens)-1]
+			}
+		}
+	}
+	place(0)
+	return res
+}
+```
+* Backtracking + Marker Arrays(三個陣列記住被佔的線) | 同一條斜線的 row−col 或 row+col 相同，用陣列記起來，檢查衝突就變成 O(1)。
+=== 35
+- Linear Search(從頭找) | O(n) | O(1) | 會過，但違反 O(log n) 要求
+第一個大於等於 target 的位置就是答案。
+```
+func searchInsert(nums []int, target int) int {
+	for i, x := range nums {
+		if x >= target {
+			return i
+		}
+	}
+	return len(nums)
+}
+```
+* Binary Search(二分搜尋：找左邊界) | 找的東西一樣是「第一個大於等於 target 的位置」，但每次砍一半。這個樣板會用在很多題。
+- Standard Library(標準函式庫) | O(log n) | O(1) | 會過
+工作上直接用 slices.BinarySearch，找不到時回傳的位置就是該插入的位置。面試還是要會自己寫。
+```
+func searchInsert(nums []int, target int) int {
+	i, _ := slices.BinarySearch(nums, target)
+	return i
+}
+```
+=== 74
+- Staircase Search(從右上角走階梯) | O(m+n) | O(1) | 會過，但違反 O(log(m·n)) 要求
+比目標大就往左，比目標小就往下。「搜尋二維矩陣 II」也是這個解法。
+```
+func searchMatrix(matrix [][]int, target int) bool {
+	i, j := 0, len(matrix[0])-1
+	for i < len(matrix) && j >= 0 {
+		if matrix[i][j] == target {
+			return true
+		}
+		if matrix[i][j] > target {
+			j--
+		} else {
+			i++
+		}
+	}
+	return false
+}
+```
+- Two Binary Searches(先找哪一列，再找哪一行) | O(log m + log n) | O(1) | 會過
+第一次二分找出「開頭不超過 target 的最後一列」，第二次在那一列裡找。
+```
+func searchMatrix(matrix [][]int, target int) bool {
+	row := sort.Search(len(matrix), func(i int) bool { return matrix[i][0] > target }) - 1
+	if row < 0 {
+		return false
+	}
+	_, ok := slices.BinarySearch(matrix[row], target)
+	return ok
+}
+```
+* Single Binary Search(攤平成一條做二分) | 每列接起來本來就是遞增的，當成長度 m·n 的陣列，一次二分就好。用 mid/n 和 mid%n 換回座標。
+=== 34
+- Linear Search(從頭掃一遍) | O(n) | O(1) | 會過，但違反 O(log n) 要求
+第一次遇到時記起點，每次遇到都更新終點。
+```
+func searchRange(nums []int, target int) []int {
+	first, last := -1, -1
+	for i, x := range nums {
+		if x == target {
+			if first == -1 {
+				first = i
+			}
+			last = i
+		}
+	}
+	return []int{first, last}
+}
+```
+- Binary Search + Expand(二分找到一個，再往兩邊擴) | 最差 O(n) | O(1) | 會過，但違反 O(log n) 要求
+很多人的第一個想法。要注意：如果整個陣列都是 target，往兩邊擴還是要走 n 步。
+```
+func searchRange(nums []int, target int) []int {
+	lo, hi := 0, len(nums)-1
+	for lo <= hi {
+		mid := lo + (hi-lo)/2
+		if nums[mid] < target {
+			lo = mid + 1
+		} else if nums[mid] > target {
+			hi = mid - 1
+		} else {
+			first, last := mid, mid
+			for first > 0 && nums[first-1] == target {
+				first--
+			}
+			for last+1 < len(nums) && nums[last+1] == target {
+				last++
+			}
+			return []int{first, last}
+		}
+	}
+	return []int{-1, -1}
+}
+```
+* Two Binary Searches(找兩次左邊界) | 終點 = 「第一個大於等於 target+1 的位置」再減一。同一個函式用兩次，保證 O(log n)。
+=== 33
+- Linear Search(從頭找) | O(n) | O(1) | 會過，但違反 O(log n) 要求
+一行就能寫完，但完全沒用到「曾經排序過」。
+```
+func search(nums []int, target int) int {
+	return slices.Index(nums, target)
+}
+```
+- Find Pivot + Binary Search(先找轉折點，再做一般二分) | O(log n) | O(1) | 會過
+先找出最小值在哪裡，陣列就分成兩段各自排好的，再決定去哪一段找。步驟分開，比較不會搞混。
+```
+func search(nums []int, target int) int {
+	lo, hi := 0, len(nums)-1
+	for lo < hi {
+		mid := lo + (hi-lo)/2
+		if nums[mid] > nums[hi] {
+			lo = mid + 1
+		} else {
+			hi = mid
+		}
+	}
+	pivot := lo
+	if target > nums[len(nums)-1] {
+		lo, hi = 0, pivot-1
+	} else {
+		lo, hi = pivot, len(nums)-1
+	}
+	for lo <= hi {
+		mid := lo + (hi-lo)/2
+		if nums[mid] == target {
+			return mid
+		}
+		if nums[mid] < target {
+			lo = mid + 1
+		} else {
+			hi = mid - 1
+		}
+	}
+	return -1
+}
+```
+* One-pass Binary Search(一次二分) | 從中間切開，一定有一半是排好的。先判斷 target 在不在那一半，就知道往哪邊走。
+=== 153
+- Linear Search(直接找最小) | O(n) | O(1) | 會過，但違反 O(log n) 要求
+標準函式庫一行解決，但題目要的是二分。
+```
+func findMin(nums []int) int {
+	return slices.Min(nums)
+}
+```
+* Binary Search(和最右邊比的二分) | 中間比最右邊大，最小值就在右半；否則就在左半（包含中間）。每次砍一半。
+=== 4
+- Merge(合併後取中間) | O(m+n) | O(m+n) | 會過，但違反 O(log(m+n)) 要求
+像合併排序那樣合成一條，再取中間。先確定自己會處理奇數和偶數。
+```
+func findMedianSortedArrays(nums1 []int, nums2 []int) float64 {
+	all := make([]int, 0, len(nums1)+len(nums2))
+	i, j := 0, 0
+	for i < len(nums1) || j < len(nums2) {
+		if j == len(nums2) || (i < len(nums1) && nums1[i] <= nums2[j]) {
+			all = append(all, nums1[i])
+			i++
+		} else {
+			all = append(all, nums2[j])
+			j++
+		}
+	}
+	n := len(all)
+	return float64(all[(n-1)/2]+all[n/2]) / 2
+}
+```
+- K-th Element Elimination(每次丟掉 k/2 個) | O(log(m+n)) | O(log(m+n)) | 會過
+中位數就是「第 k 小」。兩邊各看第 k/2 個，比較小的那邊前面都不可能是答案，整段丟掉。比切割法好懂。
+```
+func findMedianSortedArrays(nums1 []int, nums2 []int) float64 {
+	n := len(nums1) + len(nums2)
+	return float64(kth(nums1, nums2, (n+1)/2)+kth(nums1, nums2, n/2+1)) / 2
+}
+
+// kth 回傳合起來第 k 小的數（k 從 1 開始）
+func kth(a, b []int, k int) int {
+	if len(a) == 0 {
+		return b[k-1]
+	}
+	if len(b) == 0 {
+		return a[k-1]
+	}
+	if k == 1 {
+		return min(a[0], b[0])
+	}
+	i, j := min(k/2, len(a)), min(k/2, len(b))
+	if a[i-1] <= b[j-1] {
+		return kth(a[i:], b, k-i)
+	}
+	return kth(a, b[j:], k-j)
+}
+```
+* Binary Search on Partition(在短的那條上二分切點) | 只在比較短的陣列上找切點，時間最少，也不用遞迴。邊界很多，先會上一版再練。

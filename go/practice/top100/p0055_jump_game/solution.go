@@ -1,4 +1,4 @@
-// 55. 跳躍遊戲 Jump Game（中等）
+// 55. Jump Game(跳躍遊戲)（中等）
 // 題目：https://leetcode.com/problems/jump-game/
 // 測試：go test ./practice/top100/p0055_jump_game
 

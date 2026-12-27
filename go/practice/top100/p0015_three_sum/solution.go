@@ -1,4 +1,4 @@
-// 15. 三數之和 3Sum（中等）
+// 15. 3Sum(三數之和)（中等）
 // 題目：https://leetcode.com/problems/3sum/
 // 測試：go test ./practice/top100/p0015_three_sum
 

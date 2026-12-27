@@ -1,4 +1,4 @@
-// 142. 環形鏈結串列 II Linked List Cycle II（中等）
+// 142. Linked List Cycle II(環形鏈結串列 II)（中等）
 // 題目：https://leetcode.com/problems/linked-list-cycle-ii/
 // 測試：go test ./practice/top100/p0142_linked_list_cycle_ii
 

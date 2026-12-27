@@ -1,4 +1,4 @@
-// 16. 馬克買玩具 Mark and Toys（簡單）
+// 16. Mark and Toys(馬克買玩具)（簡單）
 // 題目：https://www.hackerrank.com/challenges/mark-and-toys/problem
 // 測試：go test ./practice/hackerrank/h16_mark_and_toys
 

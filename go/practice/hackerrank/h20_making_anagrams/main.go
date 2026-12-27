@@ -1,4 +1,4 @@
-// 20. 讓兩字串成為變位字 Strings: Making Anagrams（簡單）
+// 20. Strings: Making Anagrams(讓兩字串成為變位字)（簡單）
 // 題目：https://www.hackerrank.com/challenges/ctci-making-anagrams/problem
 // 測試：go test ./practice/hackerrank/h20_making_anagrams
 

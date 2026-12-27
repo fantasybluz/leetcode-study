@@ -1,4 +1,4 @@
-// 51. 拆路隔離機器 Matrix（困難）
+// 51. Matrix(拆路隔離機器)（困難）
 // 題目：https://www.hackerrank.com/challenges/matrix/problem
 // 測試：go test ./practice/hackerrank/h51_matrix
 

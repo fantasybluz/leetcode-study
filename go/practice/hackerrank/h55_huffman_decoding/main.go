@@ -1,4 +1,4 @@
-// 55. Huffman 解碼 Tree: Huffman Decoding（中等）
+// 55. Tree: Huffman Decoding(Huffman 解碼)（中等）
 // 題目：https://www.hackerrank.com/challenges/tree-huffman-decoding/problem
 // 測試：go test ./practice/hackerrank/h55_huffman_decoding
 

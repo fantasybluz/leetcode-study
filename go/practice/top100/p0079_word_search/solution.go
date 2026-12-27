@@ -1,4 +1,4 @@
-// 79. 單字搜尋 Word Search（中等）
+// 79. Word Search(單字搜尋)（中等）
 // 題目：https://leetcode.com/problems/word-search/
 // 測試：go test ./practice/top100/p0079_word_search
 

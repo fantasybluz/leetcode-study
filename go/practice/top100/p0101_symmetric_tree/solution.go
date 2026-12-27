@@ -1,4 +1,4 @@
-// 101. 對稱二元樹 Symmetric Tree（簡單）
+// 101. Symmetric Tree(對稱二元樹)（簡單）
 // 題目：https://leetcode.com/problems/symmetric-tree/
 // 測試：go test ./practice/top100/p0101_symmetric_tree
 

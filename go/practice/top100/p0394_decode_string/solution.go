@@ -1,4 +1,4 @@
-// 394. 字串解碼 Decode String（中等）
+// 394. Decode String(字串解碼)（中等）
 // 題目：https://leetcode.com/problems/decode-string/
 // 測試：go test ./practice/top100/p0394_decode_string
 

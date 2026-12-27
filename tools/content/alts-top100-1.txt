@@ -1,0 +1,1199 @@
+=== 1
+- Brute Force(暴力雙迴圈) | O(n²) | O(1) | 會過，但慢
+每一對數字都加加看。最容易想到，先寫這個確認自己讀懂題目。
+```
+func twoSum(nums []int, target int) []int {
+	for i := range nums {
+		for j := i + 1; j < len(nums); j++ {
+			if nums[i]+nums[j] == target {
+				return []int{i, j}
+			}
+		}
+	}
+	return nil
+}
+```
+- Sorting + Two Pointers(排序＋雙指標) | O(n log n) | O(n) | 會過
+排序後，和太小就移左邊、太大就移右邊，不必每對都試。但排序會打亂位置，所以排的是「索引」，不是數字本身。
+```
+func twoSum(nums []int, target int) []int {
+	idx := make([]int, len(nums))
+	for i := range idx {
+		idx[i] = i
+	}
+	slices.SortFunc(idx, func(a, b int) int { return nums[a] - nums[b] })
+	l, r := 0, len(idx)-1
+	for l < r {
+		sum := nums[idx[l]] + nums[idx[r]]
+		if sum == target {
+			return []int{min(idx[l], idx[r]), max(idx[l], idx[r])}
+		}
+		if sum < target {
+			l++
+		} else {
+			r--
+		}
+	}
+	return nil
+}
+```
+* Hash Map(雜湊表) | 把「另一半在不在」從重新找一遍，變成查一次表。只走一趟，也不會打亂索引。
+=== 49
+* Sorted Key(排序後當 key) | 好想也好寫，字串不長時已經夠快。面試先寫這個。
+- Counting Key(26 格計數當 key) | O(n·k) | O(n·k) | 會過
+不排序，改數每個字母出現幾次。Go 的陣列可以直接當 map 的 key，所以 [26]int 拿來就能用。字串很長時比排序快。
+```
+func groupAnagrams(strs []string) [][]string {
+	groups := make(map[[26]int][]string)
+	for _, s := range strs {
+		var key [26]int
+		for i := 0; i < len(s); i++ {
+			key[s[i]-'a']++
+		}
+		groups[key] = append(groups[key], s)
+	}
+	res := make([][]string, 0, len(groups))
+	for _, g := range groups {
+		res = append(res, g)
+	}
+	return res
+}
+```
+=== 128
+- Sorting(排序後數連續段) | O(n log n) | O(log n) | 會過
+排好之後，連續的數字會排在一起，走一趟就數得出來。重複的數字要跳過。題目要求 O(n)，所以這只是第一步。
+```
+func longestConsecutive(nums []int) int {
+	if len(nums) == 0 {
+		return 0
+	}
+	slices.Sort(nums)
+	best, length := 1, 1
+	for i := 1; i < len(nums); i++ {
+		if nums[i] == nums[i-1] {
+			continue
+		}
+		if nums[i] == nums[i-1]+1 {
+			length++
+		} else {
+			length = 1
+		}
+		best = max(best, length)
+	}
+	return best
+}
+```
+* Hash Set(集合＋只從起點數) | 用集合代替排序，並且只從「前一個數不存在」的數開始數，每個數最多被看兩次，才達到 O(n)。
+=== 283
+- Extra Array(另開一個陣列) | O(n) | O(n) | 會過，但違反原地要求
+先把非零的照順序抄到新陣列，剩下的位置本來就是 0，最後抄回去。
+```
+func moveZeroes(nums []int) {
+	tmp := make([]int, len(nums))
+	k := 0
+	for _, x := range nums {
+		if x != 0 {
+			tmp[k] = x
+			k++
+		}
+	}
+	copy(nums, tmp)
+}
+```
+- Overwrite(覆寫＋補零) | O(n) | O(1) | 會過
+其實不用新陣列：寫入位置永遠不會超過讀取位置，直接往前覆寫，最後把尾巴補成 0。
+```
+func moveZeroes(nums []int) {
+	k := 0
+	for _, x := range nums {
+		if x != 0 {
+			nums[k] = x
+			k++
+		}
+	}
+	clear(nums[k:])
+}
+```
+* Two Pointers(快慢指標交換) | 用交換取代「覆寫再補零」，一趟就結束，零會自己跑到後面。
+=== 11
+- Brute Force(暴力試每一對) | O(n²) | O(1) | 會超時
+每兩條線都算一次面積。n 最大 10 萬，大約要算 50 億次。
+```
+func maxArea(height []int) int {
+	best := 0
+	for i := range height {
+		for j := i + 1; j < len(height); j++ {
+			best = max(best, min(height[i], height[j])*(j-i))
+		}
+	}
+	return best
+}
+```
+* Two Pointers(左右雙指標) | 矮的那邊決定水位，留著它、寬度又變小，面積不可能更大，所以可以放心把矮的丟掉。每步丟一條，只要 O(n)。
+=== 15
+- Brute Force(三層迴圈＋去重) | O(n³) | O(結果數) | 會超時
+排序後試每一組三個數，用 map 記住已經出現過的組合。
+```
+func threeSum(nums []int) [][]int {
+	slices.Sort(nums)
+	seen := make(map[[3]int]bool)
+	res := [][]int{}
+	n := len(nums)
+	for i := 0; i < n; i++ {
+		for j := i + 1; j < n; j++ {
+			for k := j + 1; k < n; k++ {
+				key := [3]int{nums[i], nums[j], nums[k]}
+				if key[0]+key[1]+key[2] == 0 && !seen[key] {
+					seen[key] = true
+					res = append(res, []int{key[0], key[1], key[2]})
+				}
+			}
+		}
+	}
+	return res
+}
+```
+- Hash Set(固定一個＋雜湊表) | O(n²) | O(n) | 會過，但慢
+固定第一個數，剩下就是「兩數之和」。少一層迴圈，但去重還是靠 map，比較吃記憶體。
+```
+func threeSum(nums []int) [][]int {
+	slices.Sort(nums)
+	found := make(map[[3]int]bool)
+	res := [][]int{}
+	for i := range nums {
+		if i > 0 && nums[i] == nums[i-1] {
+			continue
+		}
+		seen := make(map[int]bool)
+		for _, x := range nums[i+1:] {
+			need := -nums[i] - x
+			key := [3]int{nums[i], need, x}
+			if seen[need] && !found[key] {
+				found[key] = true
+				res = append(res, []int{nums[i], need, x})
+			}
+			seen[x] = true
+		}
+	}
+	return res
+}
+```
+* Sorting + Two Pointers(固定一個＋雙指標) | 反正都排序了，雙指標不需要 map，相同的數又排在一起，跳過去就完成去重。
+=== 42
+- Brute Force(每格往左右找最高) | O(n²) | O(1) | 可能超時
+每一格能裝的水 = min(左邊最高, 右邊最高) − 自己。每格都重新找一遍最高。
+```
+func trap(height []int) int {
+	water := 0
+	for i, h := range height {
+		left, right := h, h
+		for _, x := range height[:i] {
+			left = max(left, x)
+		}
+		for _, x := range height[i+1:] {
+			right = max(right, x)
+		}
+		water += min(left, right) - h
+	}
+	return water
+}
+```
+- Prefix & Suffix Max(先算好左右最高) | O(n) | O(n) | 會過
+上一版一直重複找最高，那就先用兩趟把「到這格為止的最高」存起來。這版最好懂，面試寫這個也完全可以。
+```
+func trap(height []int) int {
+	n := len(height)
+	if n == 0 {
+		return 0
+	}
+	left, right := make([]int, n), make([]int, n)
+	left[0], right[n-1] = height[0], height[n-1]
+	for i := 1; i < n; i++ {
+		left[i] = max(left[i-1], height[i])
+	}
+	for i := n - 2; i >= 0; i-- {
+		right[i] = max(right[i+1], height[i])
+	}
+	water := 0
+	for i, h := range height {
+		water += min(left[i], right[i]) - h
+	}
+	return water
+}
+```
+* Two Pointers(左右雙指標) | 算水只需要「比較矮的那一側」的最高，所以兩個變數就夠，不必存整個陣列。
+=== 3
+- Brute Force(從每個起點往右延伸) | O(n·字元種類) | O(字元種類) | 會過，但慢
+以每個位置當起點，一直往右加，遇到重複就停。
+```
+func lengthOfLongestSubstring(s string) int {
+	best := 0
+	for i := range s {
+		seen := make(map[byte]bool)
+		for j := i; j < len(s) && !seen[s[j]]; j++ {
+			seen[s[j]] = true
+			best = max(best, j-i+1)
+		}
+	}
+	return best
+}
+```
+- Sliding Window(滑動視窗＋集合) | O(n) | O(字元種類) | 會過
+換起點時不用全部重來：遇到重複，就從左邊一個一個移出，直到不重複為止。這是滑動視窗的標準寫法。
+```
+func lengthOfLongestSubstring(s string) int {
+	seen := make(map[byte]bool)
+	left, best := 0, 0
+	for right := 0; right < len(s); right++ {
+		for seen[s[right]] {
+			delete(seen, s[left])
+			left++
+		}
+		seen[s[right]] = true
+		best = max(best, right-left+1)
+	}
+	return best
+}
+```
+* Sliding Window + Last Index(記住上次出現的位置) | 左邊界可以直接跳過去，不用一個一個移。先熟練上一版，再寫這版。
+=== 438
+- Brute Force(每個視窗都排序比較) | O(n·m log m) | O(m) | 可能超時
+把每一段長度 m 的子字串排序，看是不是和排序後的 p 一樣。
+```
+func findAnagrams(s string, p string) []int {
+	sorted := func(x string) string {
+		b := []byte(x)
+		slices.Sort(b)
+		return string(b)
+	}
+	target := sorted(p)
+	res := []int{}
+	for i := 0; i+len(p) <= len(s); i++ {
+		if sorted(s[i:i+len(p)]) == target {
+			res = append(res, i)
+		}
+	}
+	return res
+}
+```
+* Fixed Sliding Window(固定長度視窗＋計數) | 視窗右移一格只有兩個字母改變，加一個、減一個就好，不用整段重算。
+- Variable Sliding Window(不固定長度的視窗) | O(n) | O(1) | 會過
+只記「還欠幾個」。某個字母用超過了就縮左邊，視窗長度剛好等於 m 就是答案。省掉每次比 26 格。
+```
+func findAnagrams(s string, p string) []int {
+	var need [26]int
+	for i := range p {
+		need[p[i]-'a']++
+	}
+	res := []int{}
+	left := 0
+	for right := range s {
+		need[s[right]-'a']--
+		for need[s[right]-'a'] < 0 {
+			need[s[left]-'a']++
+			left++
+		}
+		if right-left+1 == len(p) {
+			res = append(res, left)
+		}
+	}
+	return res
+}
+```
+=== 560
+- Brute Force(列出所有子陣列) | O(n²) | O(1) | 會過，但慢
+固定起點往右累加，和等於 k 就算一個。有負數，所以加過頭也不能提早停。
+```
+func subarraySum(nums []int, k int) int {
+	res := 0
+	for i := range nums {
+		sum := 0
+		for _, x := range nums[i:] {
+			sum += x
+			if sum == k {
+				res++
+			}
+		}
+	}
+	return res
+}
+```
+* Prefix Sum + Hash Map(前綴和＋雜湊表) | 一段的和 = 兩個前綴和相減。走到每個位置時，查「之前有幾個前綴和等於 sum−k」就好。
+=== 239
+- Brute Force(每個視窗重新找最大) | O(n·k) | O(1) | 會超時
+n 和 k 都可能到 10 萬，每次都重找太慢。
+```
+func maxSlidingWindow(nums []int, k int) []int {
+	res := []int{}
+	for i := 0; i+k <= len(nums); i++ {
+		res = append(res, slices.Max(nums[i:i+k]))
+	}
+	return res
+}
+```
+- Max Heap(最大堆積：延遲刪除) | O(n log n) | O(n) | 會過
+堆頂永遠是最大值。離開視窗的元素先不管，等它跑到堆頂時再丟掉。
+```
+type item struct{ val, idx int }
+
+type maxHeap []item
+
+func (h maxHeap) Len() int           { return len(h) }
+func (h maxHeap) Less(i, j int) bool { return h[i].val > h[j].val }
+func (h maxHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *maxHeap) Push(x any)        { *h = append(*h, x.(item)) }
+func (h *maxHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func maxSlidingWindow(nums []int, k int) []int {
+	h := &maxHeap{}
+	res := []int{}
+	for i, x := range nums {
+		heap.Push(h, item{x, i})
+		for (*h)[0].idx <= i-k {
+			heap.Pop(h)
+		}
+		if i >= k-1 {
+			res = append(res, (*h)[0].val)
+		}
+	}
+	return res
+}
+```
+* Monotonic Queue(單調佇列) | 前面比較小的數，只要後面有更大的，就永遠不可能當最大值，可以直接丟掉。每個數進出各一次，所以是 O(n)。
+=== 76
+- Brute Force(每個起點往右找到夠為止) | O(n²) | O(字元種類) | 會超時
+從每個位置開始往右收集，一湊齊就記錄長度。
+```
+func minWindow(s string, t string) string {
+	best := ""
+	for i := range s {
+		var need [128]int
+		for k := range t {
+			need[t[k]]++
+		}
+		missing := len(t)
+		for j := i; j < len(s); j++ {
+			if need[s[j]] > 0 {
+				missing--
+			}
+			need[s[j]]--
+			if missing == 0 {
+				if best == "" || j-i+1 < len(best) {
+					best = s[i : j+1]
+				}
+				break
+			}
+		}
+	}
+	return best
+}
+```
+* Sliding Window(滑動視窗) | 左邊界右移時，右邊界不必退回來，左右各走一趟就好。湊齊就縮左邊，不夠就伸右邊。
+=== 53
+- Brute Force(列出所有子陣列) | O(n²) | O(1) | 會超時
+固定起點往右累加，記下最大的和。
+```
+func maxSubArray(nums []int) int {
+	best := nums[0]
+	for i := range nums {
+		sum := 0
+		for _, x := range nums[i:] {
+			sum += x
+			best = max(best, sum)
+		}
+	}
+	return best
+}
+```
+- Prefix Sum(前綴和減最小前綴) | O(n) | O(1) | 會過
+一段的和 = 現在的前綴和 − 前面某個前綴和。想要最大，就減掉前面最小的那個。想法和「買賣股票」一模一樣。
+```
+func maxSubArray(nums []int) int {
+	best := nums[0]
+	sum, minPrefix := 0, 0
+	for _, x := range nums {
+		sum += x
+		best = max(best, sum-minPrefix)
+		minPrefix = min(minPrefix, sum)
+	}
+	return best
+}
+```
+* Kadane's Algorithm(Kadane 動態規劃) | 每一步只問：接在前面後面比較好，還是從自己重新開始？程式最短，也最常被考。
+- Divide and Conquer(分治法) | O(n log n) | O(log n) | 會過
+題目的進階要求。最大的一段不是全在左半、全在右半，就是跨過中間。比較慢，知道想法就好。
+```
+func maxSubArray(nums []int) int {
+	if len(nums) == 1 {
+		return nums[0]
+	}
+	mid := len(nums) / 2
+	best := max(maxSubArray(nums[:mid]), maxSubArray(nums[mid:]))
+	sum, left := 0, math.MinInt
+	for i := mid - 1; i >= 0; i-- {
+		sum += nums[i]
+		left = max(left, sum)
+	}
+	sum, right := 0, math.MinInt
+	for i := mid; i < len(nums); i++ {
+		sum += nums[i]
+		right = max(right, sum)
+	}
+	return max(best, left+right)
+}
+```
+=== 56
+- Sweep Line(在數線上做記號) | O(n + 最大座標) | O(最大座標) | 會過
+開始處加一、結束處減一，再從頭累加，大於 0 的地方就是被蓋住的。座標乘 2，才分得出 [1,2]、[3,4] 其實沒有相連。座標很大時就不適合。
+```
+func merge(intervals [][]int) [][]int {
+	top := 0
+	for _, in := range intervals {
+		top = max(top, in[1])
+	}
+	diff := make([]int, 2*top+2)
+	for _, in := range intervals {
+		diff[2*in[0]]++
+		diff[2*in[1]+1]--
+	}
+	res := [][]int{}
+	cover, start := 0, 0
+	for i, d := range diff {
+		if cover == 0 && d > 0 {
+			start = i / 2
+		}
+		if cover > 0 && cover+d == 0 {
+			res = append(res, []int{start, i / 2})
+		}
+		cover += d
+	}
+	return res
+}
+```
+* Sorting(依起點排序) | 排序後，會重疊的一定排在隔壁，只要和「最後一個」比就好，和座標多大無關。
+=== 189
+- Brute Force(一次轉一格，轉 k 次) | O(n·k) | O(1) | 會超時
+照題意做：把最後一個拿到最前面，重複 k 次。
+```
+func rotate(nums []int, k int) {
+	n := len(nums)
+	for k %= n; k > 0; k-- {
+		last := nums[n-1]
+		copy(nums[1:], nums[:n-1])
+		nums[0] = last
+	}
+}
+```
+- Extra Array(另開一個陣列) | O(n) | O(n) | 會過
+第 i 個最後會跑到 (i+k)%n，直接一次放好，再抄回去。
+```
+func rotate(nums []int, k int) {
+	n := len(nums)
+	tmp := make([]int, n)
+	for i, x := range nums {
+		tmp[(i+k)%n] = x
+	}
+	copy(nums, tmp)
+}
+```
+* Three Reversals(三次反轉) | 全部反轉後，前 k 個和後面的位置就對了，只是各自順序相反，再各反轉一次。不需要額外陣列。
+=== 238
+- Brute Force(每格都把其他數乘一遍) | O(n²) | O(1) | 會超時
+照題意直接算。題目不准用除法，而且有 0 時用除法也會出錯。
+```
+func productExceptSelf(nums []int) []int {
+	res := make([]int, len(nums))
+	for i := range nums {
+		p := 1
+		for j, x := range nums {
+			if j != i {
+				p *= x
+			}
+		}
+		res[i] = p
+	}
+	return res
+}
+```
+- Prefix & Suffix Arrays(左右乘積各存一個陣列) | O(n) | O(n) | 會過
+答案 = 左邊全部的乘積 × 右邊全部的乘積，兩個都可以先走一趟算好。先把這版想通。
+```
+func productExceptSelf(nums []int) []int {
+	n := len(nums)
+	left, right := make([]int, n), make([]int, n)
+	left[0], right[n-1] = 1, 1
+	for i := 1; i < n; i++ {
+		left[i] = left[i-1] * nums[i-1]
+	}
+	for i := n - 2; i >= 0; i-- {
+		right[i] = right[i+1] * nums[i+1]
+	}
+	res := make([]int, n)
+	for i := range res {
+		res[i] = left[i] * right[i]
+	}
+	return res
+}
+```
+* Prefix & Suffix in Place(左乘積放答案，右邊用一個變數) | 想法和上一版相同，只是左乘積直接寫進答案，右乘積邊走邊乘，省掉兩個陣列。
+=== 41
+- Hash Set(用集合記住出現過的數) | O(n) | O(n) | 會過，但違反 O(1) 空間要求
+從 1 開始問「在不在」，第一個不在的就是答案。
+```
+func firstMissingPositive(nums []int) int {
+	set := make(map[int]bool)
+	for _, x := range nums {
+		set[x] = true
+	}
+	ans := 1
+	for set[ans] {
+		ans++
+	}
+	return ans
+}
+```
+- Sorting(排序後找) | O(n log n) | O(log n) | 會過，但違反 O(n) 時間要求
+排序後從小到大走，遇到剛好等於 ans 的就把 ans 加一。重複的和負數自然會被略過。
+```
+func firstMissingPositive(nums []int) int {
+	slices.Sort(nums)
+	ans := 1
+	for _, x := range nums {
+		if x == ans {
+			ans++
+		}
+	}
+	return ans
+}
+```
+* Cyclic Sort(把數字放回自己的位置) | 答案一定在 1 到 n+1 之間，所以陣列本身就能當集合：數字 x 放在第 x−1 格。這樣時間和空間都符合要求。
+=== 73
+- Copy Matrix(複製一份來看) | O(m·n·(m+n)) | O(m·n) | 會過
+邊看邊改會把新填的 0 誤認成原本的 0，所以先複製一份，看舊的、改新的。
+```
+func setZeroes(matrix [][]int) {
+	old := make([][]int, len(matrix))
+	for i, row := range matrix {
+		old[i] = slices.Clone(row)
+	}
+	for i, row := range old {
+		for j, x := range row {
+			if x != 0 {
+				continue
+			}
+			clear(matrix[i])
+			for k := range matrix {
+				matrix[k][j] = 0
+			}
+		}
+	}
+}
+```
+- Row & Column Flags(記住哪些行列要清) | O(m·n) | O(m+n) | 會過
+其實只需要知道「這一列、這一行有沒有 0」，兩個 bool 陣列就夠。這版最不容易寫錯。
+```
+func setZeroes(matrix [][]int) {
+	rows, cols := make([]bool, len(matrix)), make([]bool, len(matrix[0]))
+	for i, row := range matrix {
+		for j, x := range row {
+			if x == 0 {
+				rows[i], cols[j] = true, true
+			}
+		}
+	}
+	for i, row := range matrix {
+		for j := range row {
+			if rows[i] || cols[j] {
+				row[j] = 0
+			}
+		}
+	}
+}
+```
+* In-place Markers(用第一列和第一行當記號) | 把那兩個 bool 陣列改記在矩陣自己的第一列和第一行，空間降到 O(1)。面試先寫上一版，被追問再改。
+=== 54
+- Simulation(模擬走路＋記住走過的格子) | O(m·n) | O(m·n) | 會過
+一直往前走，撞牆或遇到走過的格子就右轉。很直覺，但要多開一個 visited。
+```
+func spiralOrder(matrix [][]int) []int {
+	m, n := len(matrix), len(matrix[0])
+	visited := make([][]bool, m)
+	for i := range visited {
+		visited[i] = make([]bool, n)
+	}
+	dirs := [4][2]int{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}
+	res := make([]int, 0, m*n)
+	r, c, d := 0, 0, 0
+	for len(res) < m*n {
+		res = append(res, matrix[r][c])
+		visited[r][c] = true
+		nr, nc := r+dirs[d][0], c+dirs[d][1]
+		if nr < 0 || nr >= m || nc < 0 || nc >= n || visited[nr][nc] {
+			d = (d + 1) % 4
+			nr, nc = r+dirs[d][0], c+dirs[d][1]
+		}
+		r, c = nr, nc
+	}
+	return res
+}
+```
+* Shrinking Boundaries(四個邊界往內縮) | 走過的格子一定是外圈，用上下左右四個數字就能表示，不必開 visited。
+=== 48
+- Extra Matrix(抄到新矩陣) | O(n²) | O(n²) | 會過，但違反原地要求
+順時針轉 90 度後，(i, j) 會跑到 (j, n−1−i)。先用這版確認公式。
+```
+func rotate(matrix [][]int) {
+	n := len(matrix)
+	tmp := make([][]int, n)
+	for i := range tmp {
+		tmp[i] = make([]int, n)
+	}
+	for i, row := range matrix {
+		for j, x := range row {
+			tmp[j][n-1-i] = x
+		}
+	}
+	for i := range matrix {
+		copy(matrix[i], tmp[i])
+	}
+}
+```
+* Transpose + Reverse(轉置＋每列反轉) | 把旋轉拆成兩個簡單動作，都可以原地做，也不用背複雜的索引。
+- Four-way Swap(一次換四個角) | O(n²) | O(1) | 會過
+四個對應的格子一起輪換，每格只搬一次。索引很容易寫錯，當練習就好。
+```
+func rotate(matrix [][]int) {
+	n := len(matrix)
+	for i := 0; i < n/2; i++ {
+		for j := 0; j < (n+1)/2; j++ {
+			tmp := matrix[i][j]
+			matrix[i][j] = matrix[n-1-j][i]
+			matrix[n-1-j][i] = matrix[n-1-i][n-1-j]
+			matrix[n-1-i][n-1-j] = matrix[j][n-1-i]
+			matrix[j][n-1-i] = tmp
+		}
+	}
+}
+```
+=== 240
+- Brute Force(全部掃一遍) | O(m·n) | O(1) | 會過，但慢
+完全沒用到「已排序」這個條件。
+```
+func searchMatrix(matrix [][]int, target int) bool {
+	for _, row := range matrix {
+		for _, x := range row {
+			if x == target {
+				return true
+			}
+		}
+	}
+	return false
+}
+```
+- Binary Search per Row(每列做二分搜尋) | O(m log n) | O(1) | 會過
+用到了「每列已排序」，但還沒用到「每行也已排序」。
+```
+func searchMatrix(matrix [][]int, target int) bool {
+	for _, row := range matrix {
+		if _, ok := slices.BinarySearch(row, target); ok {
+			return true
+		}
+	}
+	return false
+}
+```
+* Staircase Search(從右上角走階梯) | 右上角往左會變小、往下會變大，每比一次就能刪掉一整列或一整行，兩個排序條件都用到了。
+=== 160
+- Brute Force(兩層迴圈比對節點) | O(m·n) | O(1) | 可能超時
+A 的每個節點都去 B 裡面找。注意比的是「同一個節點」，不是值相同。
+```
+func getIntersectionNode(headA, headB *ListNode) *ListNode {
+	for a := headA; a != nil; a = a.Next {
+		for b := headB; b != nil; b = b.Next {
+			if a == b {
+				return a
+			}
+		}
+	}
+	return nil
+}
+```
+- Hash Set(集合記住 A 的節點) | O(m+n) | O(m) | 會過
+先把 A 的節點都記下來，再走 B，第一個遇到記過的就是交點。
+```
+func getIntersectionNode(headA, headB *ListNode) *ListNode {
+	seen := make(map[*ListNode]bool)
+	for a := headA; a != nil; a = a.Next {
+		seen[a] = true
+	}
+	for b := headB; b != nil; b = b.Next {
+		if seen[b] {
+			return b
+		}
+	}
+	return nil
+}
+```
+* Two Pointers(兩個指標交換走) | 兩人都走「自己＋對方」的長度，總長一樣，會同時到交點，不用額外空間。
+=== 206
+- Extra Array(把節點放進切片) | O(n) | O(n) | 會過
+先全部存起來，再從後面往前重新接。好懂，但要多一份空間。
+```
+func reverseList(head *ListNode) *ListNode {
+	nodes := []*ListNode{}
+	for p := head; p != nil; p = p.Next {
+		nodes = append(nodes, p)
+	}
+	dummy := &ListNode{}
+	tail := dummy
+	for i := len(nodes) - 1; i >= 0; i-- {
+		tail.Next = nodes[i]
+		tail = tail.Next
+	}
+	tail.Next = nil
+	return dummy.Next
+}
+```
+- Recursion(遞迴) | O(n) | O(n) | 會過
+先請遞迴把後面反轉好，再讓下一個節點指回自己。空間花在呼叫堆疊上。
+```
+func reverseList(head *ListNode) *ListNode {
+	if head == nil || head.Next == nil {
+		return head
+	}
+	newHead := reverseList(head.Next)
+	head.Next.Next = head
+	head.Next = nil
+	return newHead
+}
+```
+* Iteration(三個指標邊走邊轉) | 每次只改一條箭頭，只需要 prev、cur、nxt，空間 O(1)。這題一定要練到閉眼能寫。
+=== 234
+- Extra Array(抄到切片再比) | O(n) | O(n) | 會過
+鏈結串列不能從後面走，那就抄成切片，頭尾往中間比。
+```
+func isPalindrome(head *ListNode) bool {
+	vals := []int{}
+	for p := head; p != nil; p = p.Next {
+		vals = append(vals, p.Val)
+	}
+	for l, r := 0, len(vals)-1; l < r; l, r = l+1, r-1 {
+		if vals[l] != vals[r] {
+			return false
+		}
+	}
+	return true
+}
+```
+* Fast & Slow Pointers + Reverse(找中點＋反轉後半) | 把後半段反轉，就能「從後面走」了，不用抄一份。它是「找中點」和「反轉串列」的組合題。
+=== 141
+- Hash Set(集合記住走過的節點) | O(n) | O(n) | 會過
+走到一個以前來過的節點，就代表有環。
+```
+func hasCycle(head *ListNode) bool {
+	seen := make(map[*ListNode]bool)
+	for p := head; p != nil; p = p.Next {
+		if seen[p] {
+			return true
+		}
+		seen[p] = true
+	}
+	return false
+}
+```
+* Floyd's Cycle Detection(快慢指標) | 有環的話，快的一定會從後面追上慢的，像在操場跑步。不用記任何節點，空間 O(1)。
+=== 142
+- Hash Set(集合記住走過的節點) | O(n) | O(n) | 會過
+第一個「再次遇到」的節點就是環的入口。
+```
+func detectCycle(head *ListNode) *ListNode {
+	seen := make(map[*ListNode]bool)
+	for p := head; p != nil; p = p.Next {
+		if seen[p] {
+			return p
+		}
+		seen[p] = true
+	}
+	return nil
+}
+```
+* Floyd's Cycle Detection(快慢指標＋從頭再走一次) | 相遇後，從起點和相遇點各走一步一步，會剛好在入口碰面。空間 O(1)，但要能說出為什麼。
+=== 21
+- Sorting(收集起來再排序) | O((m+n) log(m+n)) | O(m+n) | 會過
+完全沒用到「兩條都已排序」，但一定做得出來。
+```
+func mergeTwoLists(list1 *ListNode, list2 *ListNode) *ListNode {
+	nodes := []*ListNode{}
+	for p := list1; p != nil; p = p.Next {
+		nodes = append(nodes, p)
+	}
+	for p := list2; p != nil; p = p.Next {
+		nodes = append(nodes, p)
+	}
+	slices.SortFunc(nodes, func(a, b *ListNode) int { return a.Val - b.Val })
+	dummy := &ListNode{}
+	tail := dummy
+	for _, n := range nodes {
+		tail.Next = n
+		tail = n
+	}
+	tail.Next = nil
+	return dummy.Next
+}
+```
+- Recursion(遞迴) | O(m+n) | O(m+n) | 會過
+兩個頭比一比，小的當第一個，剩下的交給遞迴。程式很短，但串列很長時會用到很深的堆疊。
+```
+func mergeTwoLists(list1 *ListNode, list2 *ListNode) *ListNode {
+	if list1 == nil {
+		return list2
+	}
+	if list2 == nil {
+		return list1
+	}
+	if list1.Val <= list2.Val {
+		list1.Next = mergeTwoLists(list1.Next, list2)
+		return list1
+	}
+	list2.Next = mergeTwoLists(list1, list2.Next)
+	return list2
+}
+```
+* Dummy Node + Iteration(假頭節點＋迴圈) | 每次接上比較小的那個，不用排序也不用堆疊。假頭讓你不必特別處理「第一個節點」。
+=== 2
+- Recursion(遞迴) | O(max(m,n)) | O(max(m,n)) | 會過
+先算這一位，剩下的位數和進位交給遞迴。別想先轉成整數再相加：最多 100 位數，int 放不下。
+```
+func addTwoNumbers(l1 *ListNode, l2 *ListNode) *ListNode {
+	return addWithCarry(l1, l2, 0)
+}
+
+func addWithCarry(l1, l2 *ListNode, carry int) *ListNode {
+	if l1 == nil && l2 == nil && carry == 0 {
+		return nil
+	}
+	sum := carry
+	if l1 != nil {
+		sum += l1.Val
+		l1 = l1.Next
+	}
+	if l2 != nil {
+		sum += l2.Val
+		l2 = l2.Next
+	}
+	return &ListNode{Val: sum % 10, Next: addWithCarry(l1, l2, sum/10)}
+}
+```
+* Iteration(逐位相加的迴圈) | 就是小學的直式加法。迴圈不吃堆疊，條件寫成「還有數字或還有進位」就不會漏掉最後的進位。
+=== 19
+- Two Passes(先算長度，再走一次) | O(n) | O(1) | 會過
+第一趟算出長度 L，倒數第 n 個就是第 L−n 個（從 0 數）。
+```
+func removeNthFromEnd(head *ListNode, n int) *ListNode {
+	length := 0
+	for p := head; p != nil; p = p.Next {
+		length++
+	}
+	dummy := &ListNode{Next: head}
+	prev := dummy
+	for i := 0; i < length-n; i++ {
+		prev = prev.Next
+	}
+	prev.Next = prev.Next.Next
+	return dummy.Next
+}
+```
+- Extra Array(節點放進切片) | O(n) | O(n) | 會過
+有了切片就能用索引直接找到前一個節點。
+```
+func removeNthFromEnd(head *ListNode, n int) *ListNode {
+	dummy := &ListNode{Next: head}
+	nodes := []*ListNode{}
+	for p := dummy; p != nil; p = p.Next {
+		nodes = append(nodes, p)
+	}
+	prev := nodes[len(nodes)-n-1]
+	prev.Next = prev.Next.Next
+	return dummy.Next
+}
+```
+* Fast & Slow Pointers(快慢指標保持距離) | 讓快的先走 n+1 步，快的到底時，慢的剛好在要刪的前一個。只走一趟，也是題目的進階要求。
+=== 24
+- Recursion(遞迴) | O(n) | O(n) | 會過
+換好前兩個，後面的交給遞迴，再接起來。想法最清楚。
+```
+func swapPairs(head *ListNode) *ListNode {
+	if head == nil || head.Next == nil {
+		return head
+	}
+	second := head.Next
+	head.Next = swapPairs(second.Next)
+	second.Next = head
+	return second
+}
+```
+* Dummy Node + Iteration(假頭節點＋迴圈) | 同樣是換箭頭，改成迴圈就不用堆疊空間。動手前先畫 prev、a、b 三個節點。
+=== 25
+- Extra Array(每 k 個收進切片再倒著接) | O(n) | O(k) | 會過，但沒達到 O(1) 進階要求
+湊滿 k 個就倒著接上去，不滿的照原樣接。
+```
+func reverseKGroup(head *ListNode, k int) *ListNode {
+	dummy := &ListNode{}
+	tail := dummy
+	for head != nil {
+		group := []*ListNode{}
+		p := head
+		for p != nil && len(group) < k {
+			group = append(group, p)
+			p = p.Next
+		}
+		if len(group) < k {
+			tail.Next = head
+			break
+		}
+		for i := k - 1; i >= 0; i-- {
+			tail.Next = group[i]
+			tail = group[i]
+		}
+		tail.Next = nil
+		head = p
+	}
+	return dummy.Next
+}
+```
+- Recursion(遞迴) | O(n) | O(n/k) | 會過
+反轉這一組 k 個，後面的交給遞迴。比迴圈版好寫，只多了一點堆疊。
+```
+func reverseKGroup(head *ListNode, k int) *ListNode {
+	end := head
+	for i := 0; i < k; i++ {
+		if end == nil {
+			return head
+		}
+		end = end.Next
+	}
+	prev := reverseKGroup(end, k)
+	for cur := head; cur != end; {
+		nxt := cur.Next
+		cur.Next = prev
+		prev, cur = cur, nxt
+	}
+	return prev
+}
+```
+* In-place Reversal(原地分組反轉) | 每組直接在原串列上轉，空間 O(1)。先會寫「反轉整條串列」，再寫這題。
+=== 138
+- Hash Map(雜湊表對應新舊節點) | O(n) | O(n) | 會過
+第一趟建好所有新節點，第二趟照著舊節點接 Next 和 Random。查 nil 會得到 nil，剛好不用特別處理。面試先寫這個。
+```
+func copyRandomList(head *Node) *Node {
+	clone := make(map[*Node]*Node)
+	for p := head; p != nil; p = p.Next {
+		clone[p] = &Node{Val: p.Val}
+	}
+	for p := head; p != nil; p = p.Next {
+		clone[p].Next = clone[p.Next]
+		clone[p].Random = clone[p.Random]
+	}
+	return clone[head]
+}
+```
+* Interleaving Nodes(新節點插在舊節點後面) | 「舊節點的下一個就是它的複本」，等於把對應關係記在串列裡，省掉雜湊表。被要求 O(1) 空間時再寫。
+=== 148
+- Extra Array(值抄出來排序) | O(n log n) | O(n) | 會過
+抄到切片、排序、再寫回去。實務上夠用，但面試官想看的是串列操作。
+```
+func sortList(head *ListNode) *ListNode {
+	vals := []int{}
+	for p := head; p != nil; p = p.Next {
+		vals = append(vals, p.Val)
+	}
+	slices.Sort(vals)
+	p := head
+	for _, v := range vals {
+		p.Val = v
+		p = p.Next
+	}
+	return head
+}
+```
+* Top-down Merge Sort(遞迴合併排序) | 從中間切開、各自排好、再合併。用到「找中點」和「合併兩條串列」，不用另外抄值。
+- Bottom-up Merge Sort(由下往上合併) | O(n log n) | O(1) | 會過
+先兩兩合併長度 1 的小段，再合併長度 2、4、8……不用遞迴，所以空間真的是 O(1)。這是進階要求，比較難寫。
+```
+func sortList(head *ListNode) *ListNode {
+	n := 0
+	for p := head; p != nil; p = p.Next {
+		n++
+	}
+	dummy := &ListNode{Next: head}
+	for size := 1; size < n; size *= 2 {
+		tail, rest := dummy, dummy.Next
+		for rest != nil {
+			a := rest
+			b := cut(a, size)
+			rest = cut(b, size)
+			for a != nil || b != nil {
+				if b == nil || (a != nil && a.Val <= b.Val) {
+					tail.Next = a
+					a = a.Next
+				} else {
+					tail.Next = b
+					b = b.Next
+				}
+				tail = tail.Next
+			}
+		}
+	}
+	return dummy.Next
+}
+
+// cut 留下前 size 個節點，回傳剩下的開頭
+func cut(p *ListNode, size int) *ListNode {
+	for i := 1; i < size && p != nil; i++ {
+		p = p.Next
+	}
+	if p == nil {
+		return nil
+	}
+	rest := p.Next
+	p.Next = nil
+	return rest
+}
+```
+=== 23
+- Sorting(全部收集再排序) | O(N log N) | O(N) | 會過
+不管有幾條，節點全部倒出來排序再接回去。
+```
+func mergeKLists(lists []*ListNode) *ListNode {
+	nodes := []*ListNode{}
+	for _, p := range lists {
+		for ; p != nil; p = p.Next {
+			nodes = append(nodes, p)
+		}
+	}
+	slices.SortFunc(nodes, func(a, b *ListNode) int { return a.Val - b.Val })
+	dummy := &ListNode{}
+	tail := dummy
+	for _, n := range nodes {
+		tail.Next = n
+		tail = n
+	}
+	tail.Next = nil
+	return dummy.Next
+}
+```
+* Min Heap(最小堆積) | 每次只需要比 k 個「開頭」，堆積讓找最小變成 O(log k)。缺點是 Go 要自己寫五個方法。
+- Divide and Conquer(兩兩合併：分治) | O(N log k) | O(log k) | 會過
+一樣快，而且不用寫堆積，只要會「合併兩條串列」。用 Go 面試時，這版往往更好寫。
+```
+func mergeKLists(lists []*ListNode) *ListNode {
+	if len(lists) == 0 {
+		return nil
+	}
+	if len(lists) == 1 {
+		return lists[0]
+	}
+	mid := len(lists) / 2
+	return mergeTwo(mergeKLists(lists[:mid]), mergeKLists(lists[mid:]))
+}
+
+func mergeTwo(a, b *ListNode) *ListNode {
+	dummy := &ListNode{}
+	tail := dummy
+	for a != nil && b != nil {
+		if a.Val <= b.Val {
+			tail.Next = a
+			a = a.Next
+		} else {
+			tail.Next = b
+			b = b.Next
+		}
+		tail = tail.Next
+	}
+	if a != nil {
+		tail.Next = a
+	} else {
+		tail.Next = b
+	}
+	return dummy.Next
+}
+```
+=== 146
+- Slice(切片照使用順序排) | 每次操作 O(n) | O(capacity) | 可能超時
+最近用過的放最後面，滿了就丟第一個。每次都要在切片裡找和搬。
+```
+type LRUCache struct {
+	capacity int
+	items    []kv
+}
+
+type kv struct{ key, val int }
+
+func Constructor(capacity int) LRUCache { return LRUCache{capacity: capacity} }
+
+func (c *LRUCache) Get(key int) int {
+	for i, it := range c.items {
+		if it.key == key {
+			c.items = append(append(c.items[:i:i], c.items[i+1:]...), it)
+			return it.val
+		}
+	}
+	return -1
+}
+
+func (c *LRUCache) Put(key int, value int) {
+	if c.Get(key) != -1 {
+		c.items[len(c.items)-1].val = value
+		return
+	}
+	if len(c.items) == c.capacity {
+		c.items = c.items[1:]
+	}
+	c.items = append(c.items, kv{key, value})
+}
+```
+- Hash Map + container/list(map＋標準函式庫 container/list) | O(1) | O(capacity) | 會過
+map 負責快速找到，雙向串列負責快速搬到最前面。Go 內建雙向串列，工作上會這樣寫。
+```
+type LRUCache struct {
+	capacity int
+	order    *list.List
+	pos      map[int]*list.Element
+}
+
+type kv struct{ key, val int }
+
+func Constructor(capacity int) LRUCache {
+	return LRUCache{capacity, list.New(), make(map[int]*list.Element)}
+}
+
+func (c *LRUCache) Get(key int) int {
+	e, ok := c.pos[key]
+	if !ok {
+		return -1
+	}
+	c.order.MoveToFront(e)
+	return e.Value.(kv).val
+}
+
+func (c *LRUCache) Put(key int, value int) {
+	if e, ok := c.pos[key]; ok {
+		e.Value = kv{key, value}
+		c.order.MoveToFront(e)
+		return
+	}
+	if c.order.Len() == c.capacity {
+		last := c.order.Back()
+		delete(c.pos, last.Value.(kv).key)
+		c.order.Remove(last)
+	}
+	c.pos[key] = c.order.PushFront(kv{key, value})
+}
+```
+* Hash Map + Doubly Linked List(map＋自己寫雙向串列) | 和上一版同一個想法，但面試官多半要你自己寫串列。頭尾各放一個假節點，就不用處理 nil。

@@ -1,4 +1,4 @@
-// 46. 有毒植物 Poisonous Plants（困難）
+// 46. Poisonous Plants(有毒植物)（困難）
 // 題目：https://www.hackerrank.com/challenges/poisonous-plants/problem
 // 測試：go test ./practice/hackerrank/h46_poisonous_plants
 

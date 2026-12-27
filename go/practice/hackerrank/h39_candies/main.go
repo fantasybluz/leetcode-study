@@ -1,4 +1,4 @@
-// 39. 分糖果 Candies（中等）
+// 39. Candies(分糖果)（中等）
 // 題目：https://www.hackerrank.com/challenges/candies/problem
 // 測試：go test ./practice/hackerrank/h39_candies
 

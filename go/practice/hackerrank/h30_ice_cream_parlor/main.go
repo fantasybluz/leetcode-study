@@ -1,4 +1,4 @@
-// 30. 雜湊表：冰淇淋店 Hash Tables: Ice Cream Parlor（中等）
+// 30. Hash Tables: Ice Cream Parlor(雜湊表：冰淇淋店)（中等）
 // 題目：https://www.hackerrank.com/challenges/ctci-ice-cream-parlor/problem
 // 測試：go test ./practice/hackerrank/h30_ice_cream_parlor
 

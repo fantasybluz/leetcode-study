@@ -1,4 +1,4 @@
-// 46. 全排列 Permutations（中等）
+// 46. Permutations(全排列)（中等）
 // 題目：https://leetcode.com/problems/permutations/
 // 測試：go test ./practice/top100/p0046_permutations
 

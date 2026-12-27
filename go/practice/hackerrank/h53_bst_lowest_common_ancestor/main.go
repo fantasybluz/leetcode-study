@@ -1,4 +1,4 @@
-// 53. 二元搜尋樹的最低共同祖先 Binary Search Tree : Lowest Common Ancestor（簡單）
+// 53. Binary Search Tree : Lowest Common Ancestor(二元搜尋樹的最低共同祖先)（簡單）
 // 題目：https://www.hackerrank.com/challenges/binary-search-tree-lowest-common-ancestor/problem
 // 測試：go test ./practice/hackerrank/h53_bst_lowest_common_ancestor
 
@@ -15,9 +15,17 @@ type node struct {
 	left, right *node
 }
 
-// 依 HackerRank 的方式插入 BST：小於等於往左，大於往右
+// 依題目的方式插入 BST：小於等於往左，大於往右
 func insert(root *node, data int) *node {
-	panic("TODO: 在這裡寫你的解法")
+	if root == nil {
+		return &node{data: data}
+	}
+	if data <= root.data {
+		root.left = insert(root.left, data)
+	} else {
+		root.right = insert(root.right, data)
+	}
+	return root
 }
 
 // HackerRank 上只要實作這個函式

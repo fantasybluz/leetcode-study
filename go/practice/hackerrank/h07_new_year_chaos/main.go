@@ -1,4 +1,4 @@
-// 7. 新年大混亂 New Year Chaos（中等）
+// 7. New Year Chaos(新年大混亂)（中等）
 // 題目：https://www.hackerrank.com/challenges/new-year-chaos/problem
 // 測試：go test ./practice/hackerrank/h07_new_year_chaos
 

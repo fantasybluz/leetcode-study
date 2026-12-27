@@ -74,7 +74,7 @@ func readTitles(page string) map[int]string {
 	tag := regexp.MustCompile(`<[^>]*>`)
 	for _, m := range art.FindAllStringSubmatch(string(b), -1) {
 		id, _ := strconv.Atoi(m[1])
-		title := strings.Join(strings.Fields(html.UnescapeString(tag.ReplaceAllString(m[3], " "))), " ")
+		title := strings.TrimSpace(html.UnescapeString(tag.ReplaceAllString(m[3], "")))
 		res[id] = fmt.Sprintf("// %d. %s（%s）\n", id, title, m[2])
 		if l := link.FindStringSubmatch(m[0]); l != nil {
 			res[id] += "// 題目：" + l[1] + "\n"

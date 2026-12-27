@@ -1,4 +1,4 @@
-// 198. 打家劫舍 House Robber（中等）
+// 198. House Robber(打家劫舍)（中等）
 // 題目：https://leetcode.com/problems/house-robber/
 // 測試：go test ./practice/top100/p0198_house_robber
 

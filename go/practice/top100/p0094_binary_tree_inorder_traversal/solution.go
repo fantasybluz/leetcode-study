@@ -1,4 +1,4 @@
-// 94. 二元樹的中序走訪 Binary Tree Inorder Traversal（簡單）
+// 94. Binary Tree Inorder Traversal(二元樹的中序走訪)（簡單）
 // 題目：https://leetcode.com/problems/binary-tree-inorder-traversal/
 // 測試：go test ./practice/top100/p0094_binary_tree_inorder_traversal
 
