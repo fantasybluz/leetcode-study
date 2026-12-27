@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C++ / Java 語法練習本</title>
+<title>C++ / Java / Go 語法練習本</title>
 <style>
 :root{
   --bg:#fafaf7; --panel:#ffffff; --text:#1f2328; --muted:#5f6670; --line:#e3e3dc;
@@ -66,6 +66,9 @@ ul.compact li{margin:3px 0}
 .L.java{display:none}
 body.lang-java .L.cpp{display:none}
 body.lang-java .L.java{display:block}
+.L.go{display:none}
+body.lang-go .L.cpp{display:none}
+body.lang-go .L.go{display:block}
 .switch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
 .switch button{flex:1;padding:7px 0;border:0;background:var(--panel);color:var(--muted);font:600 14px/1 inherit;cursor:pointer}
 .switch button.on{background:var(--accent);color:#fff}
@@ -135,6 +138,9 @@ ul.compact li{margin:3px 0}
 .L.java{display:none}
 body.lang-java .L.cpp{display:none}
 body.lang-java .L.java{display:block}
+.L.go{display:none}
+body.lang-go .L.cpp{display:none}
+body.lang-go .L.go{display:block}
 .switch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
 .switch button{flex:1;padding:7px 0;border:0;background:var(--panel);color:var(--muted);font:600 14px/1 inherit;cursor:pointer}
 .switch button.on{background:var(--accent);color:#fff}
@@ -180,8 +186,11 @@ code,pre,.codebox pre{font-variant-ligatures:none;font-feature-settings:"liga" 0
 .tagfilter button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px}
 .opt{font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
 .opt input{margin-right:5px;vertical-align:-1px}
-table.guide td code{white-space:nowrap}
-body:not(.lang-java) .guide .colj, body.lang-java .guide .colc{opacity:.45}
+table.guide td code{overflow-wrap:anywhere;font-size:.82em}
+table.guide td:first-child{min-width:150px}
+table.guide td:last-child{white-space:nowrap}
+.guide .colc, .guide .colj, .guide .colg{opacity:.45}
+body:not(.lang-java):not(.lang-go) .guide .colc, body.lang-java .guide .colj, body.lang-go .guide .colg{opacity:1}
 @media (max-width:860px){.tags{margin-left:0}}
 
 .exp{margin:8px 0 0 44px;display:flex;gap:10px;align-items:flex-start}
@@ -193,12 +202,18 @@ table.cheat td code{white-space:pre-wrap}
 table.cheat tr.grp th{background:var(--tip-bg);color:var(--accent)}
 .cq{width:100%;max-width:360px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:14px;margin:6px 0}
 @media (max-width:860px){.exp{margin-left:0}}
+main{min-width:0}
+@media (max-width:860px){table{display:block;overflow-x:auto}}
+table.cheat td code{overflow-wrap:anywhere}
+table.cheat td:first-child{min-width:96px}
+@media (min-width:861px){table.cheat{width:max(100%,min(1240px,calc(100vw - 340px)))}}
+@media (max-width:860px){table.cheat td{min-width:150px}}
 </style></head>
 <body><div class="layout">
 <nav>
   <h1>語法練習本</h1>
-  <div class="sub">先自己寫，再看答案 · <a href="leetcode-handbook.html" style="color:var(--accent)">語法手冊</a> · <a href="leetcode-top100.html" style="color:var(--accent)">熱題 100</a></div>
-  <div class="switch" role="group" aria-label="切換語言"><button data-lang="cpp">C++</button><button data-lang="java">Java</button></div>
+  <div class="sub">先自己寫，再看答案 · <a href="leetcode-handbook.html" style="color:var(--accent)">語法手冊</a> · <a href="algorithm-visual.html" style="color:var(--accent)">圖解演算法</a> · <a href="leetcode-top100.html" style="color:var(--accent)">熱題 100</a></div>
+  <div class="switch" role="group" aria-label="切換語言"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="go">Go</button></div>
   <div class="progress" id="progText"></div><div class="bar"><i id="progBar"></i></div>
   <ol id="toc"></ol>
 </nav>
@@ -208,109 +223,364 @@ table.cheat tr.grp th{background:var(--tip-bg);color:var(--accent)}
 <ul class="compact">
 <li>每題是一個小小的語法任務，附有預期輸出。先在自己的編輯器(或 LeetCode Playground)寫出來，跑出一模一樣的輸出再看答案。</li>
 <li>★ 越多越難。每個主題的順序對應<a href="leetcode-handbook.html" style="color:var(--accent)">語法手冊</a>的章節編號。</li>
-<li>左上切換 C++ / Java 時，答案會跟著換；建議兩種語言各練一輪，對照速查表看差異。</li>
+<li>左上切換 C++ / Java / Go 時，答案會跟著換；建議想用的語言各練一輪，對照速查表看差異。</li>
+<li>選 Go 時會多一組「Go 專屬：必熟語法」，練的是 Go 和別的語言最不一樣的地方。</li>
 <li>所有答案都實際編譯、執行過，輸出與「預期輸出」完全一致。</li>
 </ul></section>
-<section id="cheat" data-title="C++ ⇄ Java 對照速查"><h2>C++ ⇄ Java 對照速查</h2><p class="lead">同一個操作，兩種語言並排。練習卡住時先來這裡找。</p><input type="search" id="cq" placeholder="篩選速查表…" class="cq"><table class="cheat"><thead><tr><th>操作</th><th>C++</th><th>Java</th><th>備註</th></tr></thead><tbody><tr class="grp"><th colspan="4">型別與溢位</th></tr>
-<tr><td>64 位元整數</td><td><code>long long x;</code></td><td><code>long x;</code></td><td>C++ 的 <code>long</code> 在 Windows 只有 32 位元，刷題一律用 <code>long long</code></td></tr>
-<tr><td>整數極值</td><td><code>INT_MAX / LLONG_MAX</code></td><td><code>Integer.MAX_VALUE / Long.MAX_VALUE</code></td><td></td></tr>
-<tr><td>乘法防溢位</td><td><code>1LL * a * b</code></td><td><code>1L * a * b</code></td><td>要在乘之前升型別;<code>(long long)(a * b)</code> 已經溢位</td></tr>
-<tr><td>非負餘數</td><td><code>((x % m) + m) % m</code></td><td><code>Math.floorMod(x, m)</code></td><td>兩種語言 <code>%</code> 對負數都回傳負值</td></tr>
-<tr class="grp"><th colspan="4">輸入輸出</th></tr>
-<tr><td>加速輸入輸出</td><td><code>ios::sync_with_stdio(false); cin.tie(nullptr);</code></td><td><code>BufferedReader br = new BufferedReader(new InputStreamReader(System.in));</code></td><td>C++ 加速後不要混用 <code>scanf</code>/<code>printf</code> 與 <code>cin</code>/<code>cout</code></td></tr>
-<tr><td>讀一個整數</td><td><code>cin &gt;&gt; n;</code></td><td><code>int n = Integer.parseInt(st.nextToken());</code></td><td>或 <code>Scanner</code> 的 <code>nextInt()</code>(較慢)</td></tr>
-<tr><td>讀整行</td><td><code>getline(cin, s);</code></td><td><code>String s = br.readLine();</code></td><td>讀完數字後該行換行還在，要先吃掉(<code>cin.ignore()</code> / <code>sc.nextLine()</code>)</td></tr>
-<tr><td>讀到檔案結尾</td><td><code>while (cin &gt;&gt; x) { ... }</code></td><td><code>while ((line = br.readLine()) != null) { ... }</code></td><td></td></tr>
-<tr><td>快速輸出</td><td><code>cout &lt;&lt; x &lt;&lt; &#x27;\n&#x27;;</code></td><td><code>PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.out)));</code></td><td>C++ 少用 <code>endl</code>(每次都 flush);Java 結束前一定要 <code>out.flush()</code></td></tr>
-<tr><td>格式化小數</td><td><code>printf(&quot;%.3f\n&quot;, x); 或 cout &lt;&lt; fixed &lt;&lt; setprecision(3) &lt;&lt; x;</code></td><td><code>System.out.printf(&quot;%.3f%n&quot;, x);</code></td><td></td></tr>
-<tr class="grp"><th colspan="4">字串</th></tr>
-<tr><td>長度</td><td><code>s.size()</code></td><td><code>s.length()</code></td><td>Java 陣列是 <code>a.length</code>(沒有括號)、List 是 <code>size()</code></td></tr>
-<tr><td>取第 i 個字元</td><td><code>s[i]</code></td><td><code>s.charAt(i)</code></td><td>Java 字串不可變，不能 <code>s.charAt(i) = c</code></td></tr>
-<tr><td>取子字串</td><td><code>s.substr(pos, len)</code></td><td><code>s.substring(begin, end)</code></td><td>Java 第二個參數是結束位置(不含)</td></tr>
-<tr><td>比較內容</td><td><code>a == b / a &lt; b</code></td><td><code>a.equals(b) / a.compareTo(b) &lt; 0</code></td><td>Java 的 <code>==</code> 比參照，不比內容</td></tr>
-<tr><td>尋找子字串</td><td><code>s.find(t) != string::npos</code></td><td><code>s.indexOf(t) != -1</code></td><td></td></tr>
-<tr><td>數字 ⇄ 字串</td><td><code>to_string(x) / stoi(s)、stoll(s)</code></td><td><code>String.valueOf(x) / Integer.parseInt(s)、Long.parseLong(s)</code></td><td></td></tr>
-<tr><td>逐字元接字串</td><td><code>s += c;</code></td><td><code>StringBuilder sb = new StringBuilder(); sb.append(c); sb.toString();</code></td><td>Java 在迴圈裡用 <code>+=</code> 接字串是 O(n²)</td></tr>
-<tr><td>依分隔字元切割</td><td><code>stringstream ss(s); while (getline(ss, tok, &#x27;,&#x27;)) { ... }</code></td><td><code>String[] parts = s.split(&quot;,&quot;);</code></td><td><code>split</code> 參數是正規表示式(切 <code>.</code> 要寫 <code>"\\."</code>),且結尾的空字串會被丟掉</td></tr>
-<tr><td>字元判斷與大小寫</td><td><code>isdigit(c) / isalpha(c) / toupper(c)</code></td><td><code>Character.isDigit(c) / Character.isLetter(c) / Character.toUpperCase(c)</code></td><td>整個字串轉大寫:C++ 逐字元 <code>toupper</code>,Java 用 <code>s.toUpperCase()</code></td></tr>
-<tr class="grp"><th colspan="4">陣列與動態陣列</th></tr>
-<tr><td>固定長度陣列</td><td><code>vector&lt;int&gt; a(n);</code></td><td><code>int[] a = new int[n];</code></td><td>兩者初值都是 0</td></tr>
-<tr><td>填入初值</td><td><code>vector&lt;int&gt; a(n, -1); 或 fill(a.begin(), a.end(), -1);</code></td><td><code>Arrays.fill(a, -1);</code></td><td></td></tr>
-<tr><td>二維陣列</td><td><code>vector&lt;vector&lt;int&gt;&gt; g(n, vector&lt;int&gt;(m, 0));</code></td><td><code>int[][] g = new int[n][m];</code></td><td><code>Arrays.fill</code> 只能填一維，二維要對每列各填一次</td></tr>
-<tr><td>動態陣列加入</td><td><code>vector&lt;int&gt; v; v.push_back(x);</code></td><td><code>List&lt;Integer&gt; v = new ArrayList&lt;&gt;(); v.add(x);</code></td><td></td></tr>
-<tr><td>刪除索引 i</td><td><code>v.erase(v.begin() + i);</code></td><td><code>v.remove(i);</code></td><td>Java 刪值要寫 <code>v.remove(Integer.valueOf(x))</code></td></tr>
-<tr><td>複製區間 [l, r)</td><td><code>vector&lt;int&gt; b(a.begin() + l, a.begin() + r);</code></td><td><code>int[] b = Arrays.copyOfRange(a, l, r);</code></td><td>Java <code>int[] b = a;</code> 只是指向同一個陣列，整份複製用 <code>a.clone()</code></td></tr>
-<tr class="grp"><th colspan="4">排序與自訂比較</th></tr>
-<tr><td>升冪排序</td><td><code>sort(a.begin(), a.end());</code></td><td><code>Arrays.sort(a); / Collections.sort(list);</code></td><td></td></tr>
-<tr><td>降冪排序</td><td><code>sort(a.begin(), a.end(), greater&lt;int&gt;()); 或 sort(a.rbegin(), a.rend());</code></td><td><code>Arrays.sort(boxed, Collections.reverseOrder());</code></td><td>Java <code>int[]</code> 不能傳比較器，要用 <code>Integer[]</code> 或 List</td></tr>
-<tr><td>自訂比較</td><td><code>sort(v.begin(), v.end(), [](const T&amp; x, const T&amp; y) { return x.k &lt; y.k; });</code></td><td><code>list.sort((x, y) -&gt; Integer.compare(x.k, y.k));</code></td><td>C++ 回傳 bool(x 是否排前面，相等要回傳 false);Java 回傳負數／0／正數，不要用相減</td></tr>
-<tr><td>多鍵排序</td><td><code>return tie(x.a, x.b) &lt; tie(y.a, y.b);</code></td><td><code>Comparator.comparingInt(P::a).thenComparingInt(P::b)</code></td><td></td></tr>
-<tr><td>穩定排序</td><td><code>stable_sort(...)</code></td><td><code>物件的 Arrays.sort / List.sort 本身就是穩定的</code></td><td>Java 基本型別陣列排序不保證穩定(本來也看不出差別)</td></tr>
-<tr class="grp"><th colspan="4">pair／tuple／record</th></tr>
-<tr><td>二元組</td><td><code>pair&lt;int, int&gt; p = {1, 2}; p.first</code></td><td><code>Map.entry(1, 2).getKey() 或 record P(int a, int b) {}</code></td><td>Java 沒有內建 pair</td></tr>
-<tr><td>多欄位組</td><td><code>tuple&lt;int, string, double&gt; t; get&lt;0&gt;(t)</code></td><td><code>record T(int a, String b, double c) {} → t.a()</code></td><td><code>record</code> 可宣告在方法內(區域 record)</td></tr>
-<tr><td>拆開欄位</td><td><code>auto [a, b] = p;</code></td><td><code>if (o instanceof P(int a, int b)) { ... }</code></td><td>Java 21 起的 record pattern;一般直接呼叫 <code>p.a()</code></td></tr>
-<tr><td>當雜湊表的 key</td><td><code>map&lt;pair&lt;int,int&gt;, int&gt;(unordered_map 需自訂雜湊)</code></td><td><code>Map&lt;P, Integer&gt;(P 是 record)</code></td><td>Java 不能拿 <code>int[]</code> 當 key(比的是參照);C++ 也可把兩數編成一個 long long</td></tr>
-<tr class="grp"><th colspan="4">雜湊表</th></tr>
-<tr><td>宣告</td><td><code>unordered_map&lt;string, int&gt; m;</code></td><td><code>Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();</code></td><td></td></tr>
-<tr><td>計數加一</td><td><code>m[k]++;</code></td><td><code>m.merge(k, 1, Integer::sum);</code></td><td>C++ 的 <code>m[k]</code> 不存在時會自動插入 0</td></tr>
-<tr><td>取值(預設值)</td><td><code>m.count(k) ? m[k] : 0</code></td><td><code>m.getOrDefault(k, 0)</code></td><td>Java <code>get</code> 找不到回傳 null,直接拆箱成 int 會丟 NullPointerException</td></tr>
-<tr><td>是否存在</td><td><code>m.count(k) 或 m.find(k) != m.end()</code></td><td><code>m.containsKey(k)</code></td><td>C++ 只是查詢就不要用 <code>m[k]</code>,會插入元素</td></tr>
-<tr><td>走訪</td><td><code>for (auto&amp; [k, v] : m)</code></td><td><code>for (var e : m.entrySet()) { e.getKey(); e.getValue(); }</code></td><td>雜湊表走訪順序不固定</td></tr>
-<tr><td>沒有就建立</td><td><code>m[k].push_back(x);</code></td><td><code>m.computeIfAbsent(k, z -&gt; new ArrayList&lt;&gt;()).add(x);</code></td><td></td></tr>
-<tr><td>雜湊集合</td><td><code>unordered_set&lt;int&gt; s; s.insert(x); s.count(x)</code></td><td><code>Set&lt;Integer&gt; s = new HashSet&lt;&gt;(); s.add(x); s.contains(x)</code></td><td>C++ <code>insert(x).second</code>、Java <code>add(x)</code> 回傳是否為新加入</td></tr>
-<tr><td>包裝型別比較</td><td><code>a == b</code></td><td><code>a.equals(b)</code></td><td>Java <code>Integer</code> 用 <code>==</code> 只在 -128～127 碰巧正確</td></tr>
-<tr class="grp"><th colspan="4">有序容器</th></tr>
-<tr><td>有序對照表／集合</td><td><code>map&lt;int, int&gt; / set&lt;int&gt;</code></td><td><code>TreeMap&lt;Integer, Integer&gt; / TreeSet&lt;Integer&gt;</code></td><td></td></tr>
-<tr><td>最小／最大</td><td><code>*s.begin() / *s.rbegin()</code></td><td><code>s.first() / s.last()(TreeMap 用 firstKey() / lastKey())</code></td><td>容器為空時 C++ 是未定義行為、Java 丟例外</td></tr>
-<tr><td>≥ x 的最小值</td><td><code>s.lower_bound(x)</code></td><td><code>s.ceiling(x)</code></td><td>TreeMap 用 <code>ceilingKey</code> / <code>ceilingEntry</code>;找不到 C++ 回傳 end()、Java 回傳 null。C++ 要用成員函式，<code>std::lower_bound</code> 對 set 是 O(n)</td></tr>
-<tr><td>&gt; x 的最小值</td><td><code>s.upper_bound(x)</code></td><td><code>s.higher(x)</code></td><td></td></tr>
-<tr><td>≤ x 的最大值</td><td><code>prev(s.upper_bound(x))</code></td><td><code>s.floor(x)</code></td><td>C++ 要先確認 <code>upper_bound</code> 不是 <code>begin()</code></td></tr>
-<tr><td>&lt; x 的最大值</td><td><code>prev(s.lower_bound(x))</code></td><td><code>s.lower(x)</code></td><td></td></tr>
-<tr><td>可重複集合</td><td><code>multiset&lt;int&gt; ms;</code></td><td><code>TreeMap&lt;Integer, Integer&gt; cnt;(值 → 次數)</code></td><td>Java 沒有 multiset</td></tr>
-<tr><td>只刪一個 x</td><td><code>ms.erase(ms.find(x));</code></td><td><code>if (cnt.merge(x, -1, Integer::sum) == 0) cnt.remove(x);</code></td><td>C++ <code>ms.erase(x)</code> 會刪掉全部的 x</td></tr>
-<tr class="grp"><th colspan="4">堆疊／佇列／雙端佇列</th></tr>
-<tr><td>堆疊</td><td><code>stack&lt;int&gt; st; st.push(x); st.top(); st.pop();</code></td><td><code>Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;(); st.push(x); st.peek(); st.pop();</code></td><td>C++ <code>pop()</code> 不回傳值;Java 不建議用舊的 <code>Stack</code> 類別</td></tr>
-<tr><td>佇列</td><td><code>queue&lt;int&gt; q; q.push(x); q.front(); q.pop();</code></td><td><code>Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;(); q.offer(x); q.peek(); q.poll();</code></td><td>Java <code>poll</code>/<code>peek</code> 空時回傳 null;<code>remove</code>/<code>element</code> 空時丟例外</td></tr>
-<tr><td>雙端佇列</td><td><code>deque&lt;int&gt; d; push_front / push_back / pop_front / pop_back / front / back</code></td><td><code>ArrayDeque&lt;Integer&gt; d; offerFirst / offerLast / pollFirst / pollLast / peekFirst / peekLast</code></td><td></td></tr>
-<tr><td>是否為空／大小</td><td><code>empty() / size()</code></td><td><code>isEmpty() / size()</code></td><td><code>ArrayDeque</code> 不能放 null</td></tr>
-<tr class="grp"><th colspan="4">堆積</th></tr>
-<tr><td>最大堆積</td><td><code>priority_queue&lt;int&gt; pq;</code></td><td><code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(Collections.reverseOrder());</code></td><td>預設方向相反:C++ 預設最大、Java 預設最小</td></tr>
-<tr><td>最小堆積</td><td><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; pq;</code></td><td><code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();</code></td><td></td></tr>
-<tr><td>放入／看頂端／取出</td><td><code>pq.push(x); pq.top(); pq.pop();</code></td><td><code>pq.offer(x); pq.peek(); pq.poll();</code></td><td>Java 用 for-each 走訪 PriorityQueue 的順序不是排序好的</td></tr>
-<tr><td>(距離, 節點) 最小堆積</td><td><code>priority_queue&lt;pair&lt;int,int&gt;, vector&lt;pair&lt;int,int&gt;&gt;, greater&lt;pair&lt;int,int&gt;&gt;&gt;</code></td><td><code>new PriorityQueue&lt;int[]&gt;((a, b) -&gt; Integer.compare(a[0], b[0]))</code></td><td></td></tr>
-<tr><td>自訂比較</td><td><code>auto cmp = [](const T&amp; a, const T&amp; b) { ... }; priority_queue&lt;T, vector&lt;T&gt;, decltype(cmp)&gt; pq(cmp);</code></td><td><code>new PriorityQueue&lt;T&gt;((a, b) -&gt; ...)</code></td><td>C++ 比較器 true 代表 a 優先度較低(和 sort 相反);Java 和 sort 同義</td></tr>
-<tr class="grp"><th colspan="4">常用演算法函式</th></tr>
-<tr><td>最大／最小</td><td><code>max(a, b) / min(a, b)</code></td><td><code>Math.max(a, b) / Math.min(a, b)</code></td><td>C++ 兩個參數型別要相同，例如 <code>max(0LL, x)</code></td></tr>
-<tr><td>陣列最大值</td><td><code>*max_element(a.begin(), a.end())</code></td><td><code>Arrays.stream(a).max().getAsInt() / Collections.max(list)</code></td><td></td></tr>
-<tr><td>總和</td><td><code>accumulate(a.begin(), a.end(), 0LL)</code></td><td><code>Arrays.stream(a).asLongStream().sum()</code></td><td>C++ 初值寫 <code>0</code> 會用 int 累加而溢位</td></tr>
-<tr><td>二分搜尋索引</td><td><code>lower_bound(a.begin(), a.end(), x) - a.begin()</code></td><td><code>自己寫 lowerBound</code></td><td><code>Arrays.binarySearch</code> 找不到回傳 -(插入點)-1,有重複值時不保證是第一個</td></tr>
-<tr><td>反轉</td><td><code>reverse(a.begin(), a.end());</code></td><td><code>Collections.reverse(list);</code></td><td>Java 基本型別陣列沒有內建反轉，要自己交換</td></tr>
-<tr><td>排序後去重</td><td><code>sort(...); v.erase(unique(v.begin(), v.end()), v.end());</code></td><td><code>Arrays.stream(a).distinct().sorted().toArray()</code></td><td></td></tr>
-<tr><td>最大公因數</td><td><code>gcd(a, b)(C++17,&lt;numeric&gt;)</code></td><td><code>自己寫遞迴，或 BigInteger.valueOf(a).gcd(BigInteger.valueOf(b))</code></td><td></td></tr>
-<tr class="grp"><th colspan="4">lambda 與遞迴</th></tr>
-<tr><td>宣告 lambda</td><td><code>auto f = [](int x) { return x * 2; };</code></td><td><code>IntUnaryOperator f = x -&gt; x * 2;</code></td><td>Java 必須指定函式介面型別</td></tr>
-<tr><td>呼叫</td><td><code>f(3)</code></td><td><code>f.applyAsInt(3)</code></td><td><code>Function</code> 用 <code>apply</code>、<code>Consumer</code> 用 <code>accept</code>、<code>Predicate</code> 用 <code>test</code></td></tr>
-<tr><td>捕捉外部變數</td><td><code>[&amp;] 參照捕捉 / [=] 複製捕捉</code></td><td><code>只能讀取 effectively final 的區域變數</code></td><td>Java 要修改可用長度 1 的陣列 <code>int[] c = {0}</code></td></tr>
-<tr><td>遞迴 lambda</td><td><code>function&lt;int(int)&gt; f = [&amp;](int n) { return n &lt;= 1 ? 1 : n * f(n - 1); };</code></td><td><code>IntUnaryOperator[] f = new IntUnaryOperator[1]; f[0] = n -&gt; n &lt;= 1 ? 1 : n * f[0].applyAsInt(n - 1);</code></td><td>C++ 也可寫 <code>auto f = [&amp;](auto&amp;&amp; self, int n) -&gt; int { ... };</code> 呼叫 <code>f(f, 5)</code>;Java 通常改寫成 static 方法</td></tr>
-<tr class="grp"><th colspan="4">鏈結串列與二元樹</th></tr>
-<tr><td>節點定義</td><td><code>struct Node { int val; Node* next; Node(int v) : val(v), next(nullptr) {} };</code></td><td><code>static class Node { int val; Node next; Node(int v) { val = v; } }</code></td><td>Java 放在 Main 裡要加 <code>static</code> 才能在 main 直接 new</td></tr>
-<tr><td>建立節點與存取</td><td><code>Node* p = new Node(1); p-&gt;val</code></td><td><code>Node p = new Node(1); p.val</code></td><td>C++ 指標用 <code>-&gt;</code>,物件／參照用 <code>.</code></td></tr>
-<tr><td>空指標</td><td><code>nullptr,判斷 if (!p)</code></td><td><code>null,判斷 if (p == null)</code></td><td>Java 不能把物件當條件寫 <code>if (p)</code></td></tr>
-<tr><td>遞迴修改子樹</td><td><code>root-&gt;left = insert(root-&gt;left, v); 或參數宣告 TreeNode*&amp;</code></td><td><code>root.left = insert(root.left, v);</code></td><td>Java 沒有參照傳遞，只能靠回傳值接回去</td></tr>
-<tr class="grp"><th colspan="4">位元運算</th></tr>
-<tr><td>1 的個數</td><td><code>__builtin_popcount(x) / __builtin_popcountll(x)</code></td><td><code>Integer.bitCount(x) / Long.bitCount(x)</code></td><td></td></tr>
-<tr><td>64 位元位移</td><td><code>1LL &lt;&lt; k</code></td><td><code>1L &lt;&lt; k</code></td><td>C++ <code>1 &lt;&lt; 40</code> 是未定義行為;Java <code>1 &lt;&lt; 40</code> 等於 <code>1 &lt;&lt; 8</code></td></tr>
-<tr><td>取第 k 位</td><td><code>(x &gt;&gt; k) &amp; 1</code></td><td><code>(x &gt;&gt; k) &amp; 1</code></td><td>Java 當條件要寫 <code>((x &gt;&gt; k) &amp; 1) != 0</code>;<code>&amp;</code> 優先順序比 <code>==</code> 低，記得加括號</td></tr>
-<tr><td>lowbit／去掉最低位 1</td><td><code>x &amp; -x / x &amp; (x - 1)</code></td><td><code>x &amp; -x / x &amp; (x - 1)</code></td><td></td></tr>
-<tr><td>邏輯右移</td><td><code>(unsigned)x &gt;&gt; k</code></td><td><code>x &gt;&gt;&gt; k</code></td><td><code>&gt;&gt;</code> 兩種語言對負數都是算術右移(補符號位)</td></tr>
-<tr><td>轉二進位字串</td><td><code>bitset&lt;32&gt;(x).to_string()</code></td><td><code>Integer.toBinaryString(x)</code></td><td>bitset 固定長度會補 0;Java 不補前導 0</td></tr></tbody></table></section>
-<section class="cat" id="t2" data-title="2. 型別與溢位"><h2>2. 型別與溢位 <span class="cnt"></span></h2>
+<section id="cheat" data-title="C++ ⇄ Java ⇄ Go 對照速查"><h2>C++ ⇄ Java ⇄ Go 對照速查</h2><p class="lead">同一個操作，三種語言並排。練習卡住時先來這裡找。</p><input type="search" id="cq" placeholder="篩選速查表…" class="cq"><table class="cheat"><thead><tr><th>操作</th><th>C++</th><th>Java</th><!--go--><th>Go</th><!--/go--><th>備註</th></tr></thead><tbody><tr class="grp"><th colspan="5">型別與溢位</th></tr>
+<tr><td>64 位元整數</td><td><code>long long x;</code></td><td><code>long x;</code></td><!--go--><td><code>var x int</code></td><!--/go--><td>C++ 的 <code>long</code> 在 Windows 只有 32 位元，刷題一律用 <code>long long</code><!--go-->；Go：<code>int</code> 在 64 位元平台就是 64 位元<!--/go--></td></tr>
+<tr><td>整數極值</td><td><code>INT_MAX / LLONG_MAX</code></td><td><code>Integer.MAX_VALUE / Long.MAX_VALUE</code></td><!--go--><td><code>math.MaxInt32 / math.MaxInt</code></td><!--/go--><td></td></tr>
+<tr><td>乘法防溢位</td><td><code>1LL * a * b</code></td><td><code>1L * a * b</code></td><!--go--><td><code>a * b（int）；int(a) * int(b)（int32）</code></td><!--/go--><td>要在乘之前升型別;<code>(long long)(a * b)</code> 已經溢位<!--go-->；Go：用 <code>int</code> 就不必特別處理<!--/go--></td></tr>
+<tr><td>非負餘數</td><td><code>((x % m) + m) % m</code></td><td><code>Math.floorMod(x, m)</code></td><!--go--><td><code>((x % m) + m) % m</code></td><!--/go--><td>兩種語言 <code>%</code> 對負數都回傳負值</td></tr>
+<tr class="grp"><th colspan="5">輸入輸出</th></tr>
+<tr><td>加速輸入輸出</td><td><code>ios::sync_with_stdio(false); cin.tie(nullptr);</code></td><td><code>BufferedReader br = new BufferedReader(new InputStreamReader(System.in));</code></td><!--go--><td><code>in := bufio.NewReader(os.Stdin)</code></td><!--/go--><td>C++ 加速後不要混用 <code>scanf</code>/<code>printf</code> 與 <code>cin</code>/<code>cout</code></td></tr>
+<tr><td>讀一個整數</td><td><code>cin &gt;&gt; n;</code></td><td><code>int n = Integer.parseInt(st.nextToken());</code></td><!--go--><td><code>fmt.Fscan(in, &amp;n)</code></td><!--/go--><td>或 <code>Scanner</code> 的 <code>nextInt()</code>(較慢)<!--go-->；Go：變數前要加 <code>&amp;</code><!--/go--></td></tr>
+<tr><td>讀整行</td><td><code>getline(cin, s);</code></td><td><code>String s = br.readLine();</code></td><!--go--><td><code>sc := bufio.NewScanner(os.Stdin); sc.Scan(); s := sc.Text()</code></td><!--/go--><td>讀完數字後該行換行還在，要先吃掉(<code>cin.ignore()</code> / <code>sc.nextLine()</code>)<!--go-->；Go：單行超過 64KB 要先 <code>sc.Buffer(...)</code><!--/go--></td></tr>
+<tr><td>讀到檔案結尾</td><td><code>while (cin &gt;&gt; x) { ... }</code></td><td><code>while ((line = br.readLine()) != null) { ... }</code></td><!--go--><td><code>for { if _, err := fmt.Fscan(in, &amp;x); err != nil { break } ... }</code></td><!--/go--><td></td></tr>
+<tr><td>快速輸出</td><td><code>cout &lt;&lt; x &lt;&lt; &#x27;\n&#x27;;</code></td><td><code>PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.out)));</code></td><!--go--><td><code>out := bufio.NewWriter(os.Stdout); defer out.Flush(); fmt.Fprintln(out, x)</code></td><!--/go--><td>C++ 少用 <code>endl</code>(每次都 flush);Java 結束前一定要 <code>out.flush()</code><!--go-->；Go：忘了 <code>Flush</code> 不會有輸出<!--/go--></td></tr>
+<tr><td>格式化小數</td><td><code>printf(&quot;%.3f\n&quot;, x); 或 cout &lt;&lt; fixed &lt;&lt; setprecision(3) &lt;&lt; x;</code></td><td><code>System.out.printf(&quot;%.3f%n&quot;, x);</code></td><!--go--><td><code>fmt.Printf(&quot;%.3f\n&quot;, x)</code></td><!--/go--><td></td></tr>
+<tr class="grp"><th colspan="5">字串</th></tr>
+<tr><td>長度</td><td><code>s.size()</code></td><td><code>s.length()</code></td><!--go--><td><code>len(s)</code></td><!--/go--><td>Java 陣列是 <code>a.length</code>(沒有括號)、List 是 <code>size()</code><!--go-->；Go：是位元組數；含中文要 <code>len([]rune(s))</code><!--/go--></td></tr>
+<tr><td>取第 i 個字元</td><td><code>s[i]</code></td><td><code>s.charAt(i)</code></td><!--go--><td><code>s[i]</code></td><!--/go--><td>Java 字串不可變，不能 <code>s.charAt(i) = c</code><!--go-->；Go：型別是 <code>byte</code>，字串不可變，要改先轉 <code>[]byte</code><!--/go--></td></tr>
+<tr><td>取子字串</td><td><code>s.substr(pos, len)</code></td><td><code>s.substring(begin, end)</code></td><!--go--><td><code>s[l:r]</code></td><!--/go--><td>Java 第二個參數是結束位置(不含)<!--go-->；Go：左閉右開<!--/go--></td></tr>
+<tr><td>比較內容</td><td><code>a == b / a &lt; b</code></td><td><code>a.equals(b) / a.compareTo(b) &lt; 0</code></td><!--go--><td><code>a == b / a &lt; b</code></td><!--/go--><td>Java 的 <code>==</code> 比參照，不比內容</td></tr>
+<tr><td>尋找子字串</td><td><code>s.find(t) != string::npos</code></td><td><code>s.indexOf(t) != -1</code></td><!--go--><td><code>strings.Contains(s, t) / strings.Index(s, t) != -1</code></td><!--/go--><td></td></tr>
+<tr><td>數字 ⇄ 字串</td><td><code>to_string(x) / stoi(s)、stoll(s)</code></td><td><code>String.valueOf(x) / Integer.parseInt(s)、Long.parseLong(s)</code></td><!--go--><td><code>strconv.Itoa(x) / x, _ := strconv.Atoi(s)</code></td><!--/go--><td><!--go-->Go：<code>string(65)</code> 是 <code>"A"</code><!--/go--></td></tr>
+<tr><td>逐字元接字串</td><td><code>s += c;</code></td><td><code>StringBuilder sb = new StringBuilder(); sb.append(c); sb.toString();</code></td><!--go--><td><code>var sb strings.Builder; sb.WriteByte(c); sb.String()</code></td><!--/go--><td>Java 在迴圈裡用 <code>+=</code> 接字串是 O(n²)</td></tr>
+<tr><td>依分隔字元切割</td><td><code>stringstream ss(s); while (getline(ss, tok, &#x27;,&#x27;)) { ... }</code></td><td><code>String[] parts = s.split(&quot;,&quot;);</code></td><!--go--><td><code>strings.Split(s, &quot;,&quot;) / strings.Fields(s)</code></td><!--/go--><td><code>split</code> 參數是正規表示式(切 <code>.</code> 要寫 <code>"\\."</code>),且結尾的空字串會被丟掉<!--go-->；Go：<code>Split</code> 保留所有空字串；<code>Fields</code> 依空白切並忽略空的<!--/go--></td></tr>
+<tr><td>字元判斷與大小寫</td><td><code>isdigit(c) / isalpha(c) / toupper(c)</code></td><td><code>Character.isDigit(c) / Character.isLetter(c) / Character.toUpperCase(c)</code></td><!--go--><td><code>c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27; / strings.ToUpper(s)</code></td><!--/go--><td>整個字串轉大寫:C++ 逐字元 <code>toupper</code>,Java 用 <code>s.toUpperCase()</code><!--go-->；Go：也可用 <code>unicode.IsDigit(r)</code><!--/go--></td></tr>
+<tr class="grp"><th colspan="5">陣列與動態陣列</th></tr>
+<tr><td>固定長度陣列</td><td><code>vector&lt;int&gt; a(n);</code></td><td><code>int[] a = new int[n];</code></td><!--go--><td><code>a := make([]int, n) / var a [26]int</code></td><!--/go--><td>兩者初值都是 0<!--go-->；Go：初值都是 0；<code>[26]int</code> 的長度必須是常數<!--/go--></td></tr>
+<tr><td>填入初值</td><td><code>vector&lt;int&gt; a(n, -1); 或 fill(a.begin(), a.end(), -1);</code></td><td><code>Arrays.fill(a, -1);</code></td><!--go--><td><code>for i := range a { a[i] = -1 }</code></td><!--/go--><td></td></tr>
+<tr><td>二維陣列</td><td><code>vector&lt;vector&lt;int&gt;&gt; g(n, vector&lt;int&gt;(m, 0));</code></td><td><code>int[][] g = new int[n][m];</code></td><!--go--><td><code>g := make([][]int, n); for i := range g { g[i] = make([]int, m) }</code></td><!--/go--><td><code>Arrays.fill</code> 只能填一維，二維要對每列各填一次</td></tr>
+<tr><td>動態陣列加入</td><td><code>vector&lt;int&gt; v; v.push_back(x);</code></td><td><code>List&lt;Integer&gt; v = new ArrayList&lt;&gt;(); v.add(x);</code></td><!--go--><td><code>v = append(v, x)</code></td><!--/go--><td><!--go-->Go：一定要接回來<!--/go--></td></tr>
+<tr><td>刪除索引 i</td><td><code>v.erase(v.begin() + i);</code></td><td><code>v.remove(i);</code></td><!--go--><td><code>v = append(v[:i], v[i+1:]...) / v = slices.Delete(v, i, i+1)</code></td><!--/go--><td>Java 刪值要寫 <code>v.remove(Integer.valueOf(x))</code></td></tr>
+<tr><td>複製區間 [l, r)</td><td><code>vector&lt;int&gt; b(a.begin() + l, a.begin() + r);</code></td><td><code>int[] b = Arrays.copyOfRange(a, l, r);</code></td><!--go--><td><code>b := slices.Clone(a[l:r])</code></td><!--/go--><td>Java <code>int[] b = a;</code> 只是指向同一個陣列，整份複製用 <code>a.clone()</code><!--go-->；Go：<code>b := a[l:r]</code> 會共用底層陣列<!--/go--></td></tr>
+<tr class="grp"><th colspan="5">排序與自訂比較</th></tr>
+<tr><td>升冪排序</td><td><code>sort(a.begin(), a.end());</code></td><td><code>Arrays.sort(a); / Collections.sort(list);</code></td><!--go--><td><code>slices.Sort(a) / sort.Ints(a)</code></td><!--/go--><td></td></tr>
+<tr><td>降冪排序</td><td><code>sort(a.begin(), a.end(), greater&lt;int&gt;()); 或 sort(a.rbegin(), a.rend());</code></td><td><code>Arrays.sort(boxed, Collections.reverseOrder());</code></td><!--go--><td><code>sort.Sort(sort.Reverse(sort.IntSlice(a)))</code></td><!--/go--><td>Java <code>int[]</code> 不能傳比較器，要用 <code>Integer[]</code> 或 List</td></tr>
+<tr><td>自訂比較</td><td><code>sort(v.begin(), v.end(), [](const T&amp; x, const T&amp; y) { return x.k &lt; y.k; });</code></td><td><code>list.sort((x, y) -&gt; Integer.compare(x.k, y.k));</code></td><!--go--><td><code>sort.Slice(v, func(i, j int) bool { return v[i].k &lt; v[j].k })</code></td><!--/go--><td>C++ 回傳 bool(x 是否排前面，相等要回傳 false);Java 回傳負數／0／正數，不要用相減<!--go-->；Go：<code>i</code>、<code>j</code> 是索引<!--/go--></td></tr>
+<tr><td>多鍵排序</td><td><code>return tie(x.a, x.b) &lt; tie(y.a, y.b);</code></td><td><code>Comparator.comparingInt(P::a).thenComparingInt(P::b)</code></td><!--go--><td><code>if v[i].a != v[j].a { return v[i].a &lt; v[j].a }; return v[i].b &lt; v[j].b</code></td><!--/go--><td></td></tr>
+<tr><td>穩定排序</td><td><code>stable_sort(...)</code></td><td><code>物件的 Arrays.sort / List.sort 本身就是穩定的</code></td><!--go--><td><code>sort.SliceStable(v, less)</code></td><!--/go--><td>Java 基本型別陣列排序不保證穩定(本來也看不出差別)<!--go-->；Go：<code>sort.Slice</code> 不穩定<!--/go--></td></tr>
+<tr class="grp"><th colspan="5">pair／tuple／record</th></tr>
+<tr><td>二元組</td><td><code>pair&lt;int, int&gt; p = {1, 2}; p.first</code></td><td><code>Map.entry(1, 2).getKey() 或 record P(int a, int b) {}</code></td><!--go--><td><code>type P struct{ a, b int } / p := [2]int{1, 2}</code></td><!--/go--><td>Java 沒有內建 pair</td></tr>
+<tr><td>多欄位組</td><td><code>tuple&lt;int, string, double&gt; t; get&lt;0&gt;(t)</code></td><td><code>record T(int a, String b, double c) {} → t.a()</code></td><!--go--><td><code>type T struct { a int; b string; c float64 }</code></td><!--/go--><td><code>record</code> 可宣告在方法內(區域 record)</td></tr>
+<tr><td>拆開欄位</td><td><code>auto [a, b] = p;</code></td><td><code>if (o instanceof P(int a, int b)) { ... }</code></td><!--go--><td><code>a, b := p.a, p.b</code></td><!--/go--><td>Java 21 起的 record pattern;一般直接呼叫 <code>p.a()</code><!--go-->；Go：函式可以直接回傳多個值<!--/go--></td></tr>
+<tr><td>當雜湊表的 key</td><td><code>map&lt;pair&lt;int,int&gt;, int&gt;(unordered_map 需自訂雜湊)</code></td><td><code>Map&lt;P, Integer&gt;(P 是 record)</code></td><!--go--><td><code>map[P]int / map[[2]int]int</code></td><!--/go--><td>Java 不能拿 <code>int[]</code> 當 key(比的是參照);C++ 也可把兩數編成一個 long long<!--go-->；Go：slice 不能當 key<!--/go--></td></tr>
+<tr class="grp"><th colspan="5">雜湊表</th></tr>
+<tr><td>宣告</td><td><code>unordered_map&lt;string, int&gt; m;</code></td><td><code>Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();</code></td><!--go--><td><code>m := map[string]int{}</code></td><!--/go--><td><!--go-->Go：<code>var m map[string]int</code> 是 nil，寫入會 panic<!--/go--></td></tr>
+<tr><td>計數加一</td><td><code>m[k]++;</code></td><td><code>m.merge(k, 1, Integer::sum);</code></td><!--go--><td><code>m[k]++</code></td><!--/go--><td>C++ 的 <code>m[k]</code> 不存在時會自動插入 0</td></tr>
+<tr><td>取值(預設值)</td><td><code>m.count(k) ? m[k] : 0</code></td><td><code>m.getOrDefault(k, 0)</code></td><!--go--><td><code>m[k]</code></td><!--/go--><td>Java <code>get</code> 找不到回傳 null,直接拆箱成 int 會丟 NullPointerException<!--go-->；Go：不存在時回傳零值，不會插入<!--/go--></td></tr>
+<tr><td>是否存在</td><td><code>m.count(k) 或 m.find(k) != m.end()</code></td><td><code>m.containsKey(k)</code></td><!--go--><td><code>if v, ok := m[k]; ok { ... }</code></td><!--/go--><td>C++ 只是查詢就不要用 <code>m[k]</code>,會插入元素</td></tr>
+<tr><td>走訪</td><td><code>for (auto&amp; [k, v] : m)</code></td><td><code>for (var e : m.entrySet()) { e.getKey(); e.getValue(); }</code></td><!--go--><td><code>for k, v := range m { ... }</code></td><!--/go--><td>雜湊表走訪順序不固定</td></tr>
+<tr><td>沒有就建立</td><td><code>m[k].push_back(x);</code></td><td><code>m.computeIfAbsent(k, z -&gt; new ArrayList&lt;&gt;()).add(x);</code></td><!--go--><td><code>m[k] = append(m[k], x)</code></td><!--/go--><td></td></tr>
+<tr><td>雜湊集合</td><td><code>unordered_set&lt;int&gt; s; s.insert(x); s.count(x)</code></td><td><code>Set&lt;Integer&gt; s = new HashSet&lt;&gt;(); s.add(x); s.contains(x)</code></td><!--go--><td><code>s := map[int]bool{}; s[x] = true; if s[x] { ... }</code></td><!--/go--><td>C++ <code>insert(x).second</code>、Java <code>add(x)</code> 回傳是否為新加入<!--go-->；Go：刪除用 <code>delete(s, x)</code><!--/go--></td></tr>
+<tr><td>包裝型別比較</td><td><code>a == b</code></td><td><code>a.equals(b)</code></td><!--go--><td><code>a == b</code></td><!--/go--><td>Java <code>Integer</code> 用 <code>==</code> 只在 -128～127 碰巧正確<!--go-->；Go：沒有包裝型別<!--/go--></td></tr>
+<tr class="grp"><th colspan="5">有序容器</th></tr>
+<tr><td>有序對照表／集合</td><td><code>map&lt;int, int&gt; / set&lt;int&gt;</code></td><td><code>TreeMap&lt;Integer, Integer&gt; / TreeSet&lt;Integer&gt;</code></td><!--go--><td><code>map + 排序後的 key / 有序 slice</code></td><!--/go--><td><!--go-->Go：標準函式庫沒有<!--/go--></td></tr>
+<tr><td>最小／最大</td><td><code>*s.begin() / *s.rbegin()</code></td><td><code>s.first() / s.last()(TreeMap 用 firstKey() / lastKey())</code></td><!--go--><td><code>s[0] / s[len(s)-1]（有序 slice）</code></td><!--/go--><td>容器為空時 C++ 是未定義行為、Java 丟例外</td></tr>
+<tr><td>≥ x 的最小值</td><td><code>s.lower_bound(x)</code></td><td><code>s.ceiling(x)</code></td><!--go--><td><code>i := sort.SearchInts(s, x); s[i]</code></td><!--/go--><td>TreeMap 用 <code>ceilingKey</code> / <code>ceilingEntry</code>;找不到 C++ 回傳 end()、Java 回傳 null。C++ 要用成員函式，<code>std::lower_bound</code> 對 set 是 O(n)<!--go-->；Go：先檢查 <code>i &lt; len(s)</code><!--/go--></td></tr>
+<tr><td>&gt; x 的最小值</td><td><code>s.upper_bound(x)</code></td><td><code>s.higher(x)</code></td><!--go--><td><code>i := sort.SearchInts(s, x+1); s[i]</code></td><!--/go--><td></td></tr>
+<tr><td>≤ x 的最大值</td><td><code>prev(s.upper_bound(x))</code></td><td><code>s.floor(x)</code></td><!--go--><td><code>i := sort.SearchInts(s, x+1) - 1; s[i]</code></td><!--/go--><td>C++ 要先確認 <code>upper_bound</code> 不是 <code>begin()</code><!--go-->；Go：先檢查 <code>i &gt;= 0</code><!--/go--></td></tr>
+<tr><td>&lt; x 的最大值</td><td><code>prev(s.lower_bound(x))</code></td><td><code>s.lower(x)</code></td><!--go--><td><code>i := sort.SearchInts(s, x) - 1; s[i]</code></td><!--/go--><td></td></tr>
+<tr><td>可重複集合</td><td><code>multiset&lt;int&gt; ms;</code></td><td><code>TreeMap&lt;Integer, Integer&gt; cnt;(值 → 次數)</code></td><!--go--><td><code>s = slices.Insert(s, sort.SearchInts(s, x), x)</code></td><!--/go--><td>Java 沒有 multiset<!--go-->；Go：插入 O(n)<!--/go--></td></tr>
+<tr><td>只刪一個 x</td><td><code>ms.erase(ms.find(x));</code></td><td><code>if (cnt.merge(x, -1, Integer::sum) == 0) cnt.remove(x);</code></td><!--go--><td><code>i := sort.SearchInts(s, x); s = slices.Delete(s, i, i+1)</code></td><!--/go--><td>C++ <code>ms.erase(x)</code> 會刪掉全部的 x</td></tr>
+<tr class="grp"><th colspan="5">堆疊／佇列／雙端佇列</th></tr>
+<tr><td>堆疊</td><td><code>stack&lt;int&gt; st; st.push(x); st.top(); st.pop();</code></td><td><code>Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;(); st.push(x); st.peek(); st.pop();</code></td><!--go--><td><code>st = append(st, x); st[len(st)-1]; st = st[:len(st)-1]</code></td><!--/go--><td>C++ <code>pop()</code> 不回傳值;Java 不建議用舊的 <code>Stack</code> 類別</td></tr>
+<tr><td>佇列</td><td><code>queue&lt;int&gt; q; q.push(x); q.front(); q.pop();</code></td><td><code>Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;(); q.offer(x); q.peek(); q.poll();</code></td><!--go--><td><code>q = append(q, x); q[0]; q = q[1:]</code></td><!--/go--><td>Java <code>poll</code>/<code>peek</code> 空時回傳 null;<code>remove</code>/<code>element</code> 空時丟例外</td></tr>
+<tr><td>雙端佇列</td><td><code>deque&lt;int&gt; d; push_front / push_back / pop_front / pop_back / front / back</code></td><td><code>ArrayDeque&lt;Integer&gt; d; offerFirst / offerLast / pollFirst / pollLast / peekFirst / peekLast</code></td><!--go--><td><code>d = append(d, x) / d[1:] / d[:len(d)-1] / d[0] / d[len(d)-1]</code></td><!--/go--><td><!--go-->Go：從前端加入是 O(n)<!--/go--></td></tr>
+<tr><td>是否為空／大小</td><td><code>empty() / size()</code></td><td><code>isEmpty() / size()</code></td><!--go--><td><code>len(q) == 0 / len(q)</code></td><!--/go--><td><code>ArrayDeque</code> 不能放 null</td></tr>
+<tr class="grp"><th colspan="5">堆積</th></tr>
+<tr><td>最大堆積</td><td><code>priority_queue&lt;int&gt; pq;</code></td><td><code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(Collections.reverseOrder());</code></td><!--go--><td><code>container/heap，Less 寫成 h[i] &gt; h[j]</code></td><!--/go--><td>預設方向相反:C++ 預設最大、Java 預設最小</td></tr>
+<tr><td>最小堆積</td><td><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; pq;</code></td><td><code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();</code></td><!--go--><td><code>container/heap，Less 寫成 h[i] &lt; h[j]</code></td><!--/go--><td><!--go-->Go：要自己寫五個方法，見手冊 11 章<!--/go--></td></tr>
+<tr><td>放入／看頂端／取出</td><td><code>pq.push(x); pq.top(); pq.pop();</code></td><td><code>pq.offer(x); pq.peek(); pq.poll();</code></td><!--go--><td><code>heap.Push(h, x); (*h)[0]; heap.Pop(h).(int)</code></td><!--/go--><td>Java 用 for-each 走訪 PriorityQueue 的順序不是排序好的<!--go-->；Go：不是 <code>h.Push(x)</code><!--/go--></td></tr>
+<tr><td>(距離, 節點) 最小堆積</td><td><code>priority_queue&lt;pair&lt;int,int&gt;, vector&lt;pair&lt;int,int&gt;&gt;, greater&lt;pair&lt;int,int&gt;&gt;&gt;</code></td><td><code>new PriorityQueue&lt;int[]&gt;((a, b) -&gt; Integer.compare(a[0], b[0]))</code></td><!--go--><td><code>type item struct{ dist, node int }，Less 比 h[i].dist &lt; h[j].dist</code></td><!--/go--><td></td></tr>
+<tr><td>自訂比較</td><td><code>auto cmp = [](const T&amp; a, const T&amp; b) { ... }; priority_queue&lt;T, vector&lt;T&gt;, decltype(cmp)&gt; pq(cmp);</code></td><td><code>new PriorityQueue&lt;T&gt;((a, b) -&gt; ...)</code></td><!--go--><td><code>func (h H) Less(i, j int) bool { ... }</code></td><!--/go--><td>C++ 比較器 true 代表 a 優先度較低(和 sort 相反);Java 和 sort 同義<!--go-->；Go：和排序同義<!--/go--></td></tr>
+<tr class="grp"><th colspan="5">常用演算法函式</th></tr>
+<tr><td>最大／最小</td><td><code>max(a, b) / min(a, b)</code></td><td><code>Math.max(a, b) / Math.min(a, b)</code></td><!--go--><td><code>max(a, b, c) / min(a, b)</code></td><!--/go--><td>C++ 兩個參數型別要相同，例如 <code>max(0LL, x)</code><!--go-->；Go：Go 1.21 起內建；<code>math.Max</code> 只收 float64<!--/go--></td></tr>
+<tr><td>陣列最大值</td><td><code>*max_element(a.begin(), a.end())</code></td><td><code>Arrays.stream(a).max().getAsInt() / Collections.max(list)</code></td><!--go--><td><code>slices.Max(a)</code></td><!--/go--><td></td></tr>
+<tr><td>總和</td><td><code>accumulate(a.begin(), a.end(), 0LL)</code></td><td><code>Arrays.stream(a).asLongStream().sum()</code></td><!--go--><td><code>for _, x := range a { sum += x }</code></td><!--/go--><td>C++ 初值寫 <code>0</code> 會用 int 累加而溢位</td></tr>
+<tr><td>二分搜尋索引</td><td><code>lower_bound(a.begin(), a.end(), x) - a.begin()</code></td><td><code>自己寫 lowerBound</code></td><!--go--><td><code>sort.SearchInts(a, x) / sort.Search(n, func(i int) bool { return a[i] &gt;= x })</code></td><!--/go--><td><code>Arrays.binarySearch</code> 找不到回傳 -(插入點)-1,有重複值時不保證是第一個</td></tr>
+<tr><td>反轉</td><td><code>reverse(a.begin(), a.end());</code></td><td><code>Collections.reverse(list);</code></td><!--go--><td><code>slices.Reverse(a)</code></td><!--/go--><td>Java 基本型別陣列沒有內建反轉，要自己交換</td></tr>
+<tr><td>排序後去重</td><td><code>sort(...); v.erase(unique(v.begin(), v.end()), v.end());</code></td><td><code>Arrays.stream(a).distinct().sorted().toArray()</code></td><!--go--><td><code>slices.Sort(v); v = slices.Compact(v)</code></td><!--/go--><td></td></tr>
+<tr><td>最大公因數</td><td><code>gcd(a, b)(C++17,&lt;numeric&gt;)</code></td><td><code>自己寫遞迴，或 BigInteger.valueOf(a).gcd(BigInteger.valueOf(b))</code></td><!--go--><td><code>for b != 0 { a, b = b, a%b }</code></td><!--/go--><td></td></tr>
+<tr class="grp"><th colspan="5">lambda 與遞迴</th></tr>
+<tr><td>宣告 lambda</td><td><code>auto f = [](int x) { return x * 2; };</code></td><td><code>IntUnaryOperator f = x -&gt; x * 2;</code></td><!--go--><td><code>f := func(x int) int { return x * 2 }</code></td><!--/go--><td>Java 必須指定函式介面型別</td></tr>
+<tr><td>呼叫</td><td><code>f(3)</code></td><td><code>f.applyAsInt(3)</code></td><!--go--><td><code>f(3)</code></td><!--/go--><td><code>Function</code> 用 <code>apply</code>、<code>Consumer</code> 用 <code>accept</code>、<code>Predicate</code> 用 <code>test</code></td></tr>
+<tr><td>捕捉外部變數</td><td><code>[&amp;] 參照捕捉 / [=] 複製捕捉</code></td><td><code>只能讀取 effectively final 的區域變數</code></td><!--go--><td><code>直接讀寫外部變數</code></td><!--/go--><td>Java 要修改可用長度 1 的陣列 <code>int[] c = {0}</code></td></tr>
+<tr><td>遞迴 lambda</td><td><code>function&lt;int(int)&gt; f = [&amp;](int n) { return n &lt;= 1 ? 1 : n * f(n - 1); };</code></td><td><code>IntUnaryOperator[] f = new IntUnaryOperator[1]; f[0] = n -&gt; n &lt;= 1 ? 1 : n * f[0].applyAsInt(n - 1);</code></td><!--go--><td><code>var f func(int) int; f = func(n int) int { if n &lt;= 1 { return 1 }; return n * f(n-1) }</code></td><!--/go--><td>C++ 也可寫 <code>auto f = [&amp;](auto&amp;&amp; self, int n) -&gt; int { ... };</code> 呼叫 <code>f(f, 5)</code>;Java 通常改寫成 static 方法<!--go-->；Go：要先宣告再指派<!--/go--></td></tr>
+<tr class="grp"><th colspan="5">鏈結串列與二元樹</th></tr>
+<tr><td>節點定義</td><td><code>struct Node { int val; Node* next; Node(int v) : val(v), next(nullptr) {} };</code></td><td><code>static class Node { int val; Node next; Node(int v) { val = v; } }</code></td><!--go--><td><code>type Node struct { Val int; Next *Node }</code></td><!--/go--><td>Java 放在 Main 裡要加 <code>static</code> 才能在 main 直接 new</td></tr>
+<tr><td>建立節點與存取</td><td><code>Node* p = new Node(1); p-&gt;val</code></td><td><code>Node p = new Node(1); p.val</code></td><!--go--><td><code>p := &amp;Node{Val: 1}; p.Val</code></td><!--/go--><td>C++ 指標用 <code>-&gt;</code>,物件／參照用 <code>.</code><!--go-->；Go：指標也用 <code>.</code><!--/go--></td></tr>
+<tr><td>空指標</td><td><code>nullptr,判斷 if (!p)</code></td><td><code>null,判斷 if (p == null)</code></td><!--go--><td><code>nil，判斷 if p == nil</code></td><!--/go--><td>Java 不能把物件當條件寫 <code>if (p)</code></td></tr>
+<tr><td>遞迴修改子樹</td><td><code>root-&gt;left = insert(root-&gt;left, v); 或參數宣告 TreeNode*&amp;</code></td><td><code>root.left = insert(root.left, v);</code></td><!--go--><td><code>root.Left = insert(root.Left, v)</code></td><!--/go--><td>Java 沒有參照傳遞，只能靠回傳值接回去</td></tr>
+<tr class="grp"><th colspan="5">位元運算</th></tr>
+<tr><td>1 的個數</td><td><code>__builtin_popcount(x) / __builtin_popcountll(x)</code></td><td><code>Integer.bitCount(x) / Long.bitCount(x)</code></td><!--go--><td><code>bits.OnesCount(uint(x))</code></td><!--/go--><td></td></tr>
+<tr><td>64 位元位移</td><td><code>1LL &lt;&lt; k</code></td><td><code>1L &lt;&lt; k</code></td><!--go--><td><code>1 &lt;&lt; k</code></td><!--/go--><td>C++ <code>1 &lt;&lt; 40</code> 是未定義行為;Java <code>1 &lt;&lt; 40</code> 等於 <code>1 &lt;&lt; 8</code></td></tr>
+<tr><td>取第 k 位</td><td><code>(x &gt;&gt; k) &amp; 1</code></td><td><code>(x &gt;&gt; k) &amp; 1</code></td><!--go--><td><code>x &gt;&gt; k &amp; 1</code></td><!--/go--><td>Java 當條件要寫 <code>((x &gt;&gt; k) &amp; 1) != 0</code>;<code>&amp;</code> 優先順序比 <code>==</code> 低，記得加括號<!--go-->；Go：<code>&amp;</code> 優先於 <code>==</code>，不用括號<!--/go--></td></tr>
+<tr><td>lowbit／去掉最低位 1</td><td><code>x &amp; -x / x &amp; (x - 1)</code></td><td><code>x &amp; -x / x &amp; (x - 1)</code></td><!--go--><td><code>x &amp; -x / x &amp; (x - 1)</code></td><!--/go--><td><!--go-->Go：取反是 <code>^x</code><!--/go--></td></tr>
+<tr><td>邏輯右移</td><td><code>(unsigned)x &gt;&gt; k</code></td><td><code>x &gt;&gt;&gt; k</code></td><!--go--><td><code>uint32(x) &gt;&gt; k（x 是 int32）</code></td><!--/go--><td><code>&gt;&gt;</code> 兩種語言對負數都是算術右移(補符號位)</td></tr>
+<tr><td>轉二進位字串</td><td><code>bitset&lt;32&gt;(x).to_string()</code></td><td><code>Integer.toBinaryString(x)</code></td><!--go--><td><code>strconv.FormatInt(int64(x), 2)</code></td><!--/go--><td>bitset 固定長度會補 0;Java 不補前導 0<!--go-->；Go：或 <code>fmt.Sprintf("%b", x)</code><!--/go--></td></tr></tbody></table></section>
+<!--go--><section class="cat L go" id="tgo" data-title="★ Go 專屬：必熟語法"><h2>★ Go 專屬：必熟語法 <span class="cnt"></span></h2>
+<p class="lead">這 12 題只針對 Go 和別的語言不一樣、又最常寫錯的地方。對應<a href="leetcode-handbook.html#gofluent" style="color:var(--accent)">手冊的必熟語法清單</a>，建議練到不看提示就能寫出來。</p>
+<article class="prob drill" data-id="go-1">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-1" aria-label="標記 go-1 為練過"></label>
+<span class="num">go-1</span><h3><code>a := []int{1, 2, 3, 4, 5}</code>。用<b>一行</b>多重指派交換第一個和最後一個元素後印出，再用雙指標把整個 slice 原地反轉後印出（直接用 <code>Println</code> 印 slice）。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>[5 2 3 4 1]
+[1 4 3 2 5]</pre></div>
+<details><summary>提示</summary><p>多重指派 <code>a[i], a[j] = a[j], a[i]</code>。for 的更新式也要寫成 <code>l, r = l+1, r-1</code>，沒有逗號運算子。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+a := []int{1, 2, 3, 4, 5}
+a[0], a[len(a)-1] = a[len(a)-1], a[0]
+fmt.Println(a)
+for l, r := 0, len(a)-1; l < r; l, r = l+1, r-1 {
+	a[l], a[r] = a[r], a[l]
+}
+fmt.Println(a)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-2">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-2" aria-label="標記 go-2 為練過"></label>
+<span class="num">go-2</span><h3><code>m := map[string]int{"zero": 0}</code>。用 comma ok 查 <code>"zero"</code> 和 <code>"none"</code>，各印一行「值 是否存在」，最後印 map 大小。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>0 true
+0 false
+1</pre></div>
+<details><summary>提示</summary><p><code>v, ok := m[k]</code>。兩個值都是 0，只有 <code>ok</code> 能分辨。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+m := map[string]int{"zero": 0}
+for _, k := range []string{"zero", "none"} {
+	v, ok := m[k]
+	fmt.Println(v, ok)
+}
+fmt.Println(len(m)) // 讀取不會插入
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-3">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-3" aria-label="標記 go-3 為練過"></label>
+<span class="num">go-3</span><h3><code>a := []int{1, 2, 3, 4}</code>，取 <code>b := a[:2]</code> 並 <code>append(b, 99)</code>，印出 <code>a</code>。再重來一次，這次讓 <code>append</code> <b>不會</b>影響 <code>a</code>，印出 <code>a</code> 和 <code>b</code>。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>[1 2 99 4]
+[1 2 3 4] [1 2 99]</pre></div>
+<details><summary>提示</summary><p>子 slice 容量還夠時，append 會直接寫進原本的底層陣列。用 <code>slices.Clone</code> 或三個索引的切片 <code>a[:2:2]</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+a := []int{1, 2, 3, 4}
+b := a[:2]
+b = append(b, 99)
+fmt.Println(a)
+
+a = []int{1, 2, 3, 4}
+b = append(a[:2:2], 99) // 容量限制成 2，append 只好另外配置
+fmt.Println(a, b)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-4">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-4" aria-label="標記 go-4 為練過"></label>
+<span class="num">go-4</span><h3>用回溯列出 <code>{1, 2, 3}</code> 中<b>選 2 個</b>的所有組合，存進 <code>[][]int</code> 後一次印出。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>[[1 2] [1 3] [2 3]]</pre></div>
+<details><summary>提示</summary><p>存答案時一定要複製：<code>append([]int{}, path...)</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+nums, res, path := []int{1, 2, 3}, [][]int{}, []int{}
+var dfs func(start int)
+dfs = func(start int) {
+	if len(path) == 2 {
+		res = append(res, append([]int{}, path...))
+		return
+	}
+	for i := start; i < len(nums); i++ {
+		path = append(path, nums[i])
+		dfs(i + 1)
+		path = path[:len(path)-1]
+	}
+}
+dfs(0)
+fmt.Println(res)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-5">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-5" aria-label="標記 go-5 為練過"></label>
+<span class="num">go-5</span><h3>把 <code>eat tea tan ate nat bat</code> 依「字母相同」分組，用 <code>[26]int</code> 當 map 的 key。依每組第一個單字第一次出現的順序，每行印一組（直接印 slice）。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>[eat tea ate]
+[tan nat]
+[bat]</pre></div>
+<details><summary>提示</summary><p>陣列可以當 key，slice 不行。map 順序不固定，所以要另外記下 key 出現的順序。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+groups := map[[26]int][]string{}
+order := [][26]int{}
+for _, w := range strings.Fields("eat tea tan ate nat bat") {
+	var key [26]int
+	for _, c := range w {
+		key[c-'a']++
+	}
+	if _, ok := groups[key]; !ok {
+		order = append(order, key)
+	}
+	groups[key] = append(groups[key], w)
+}
+for _, k := range order {
+	fmt.Println(groups[k])
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-6">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-6" aria-label="標記 go-6 為練過"></label>
+<span class="num">go-6</span><h3><code>s := "a1b2"</code>。把每個小寫字母換成下一個字母、每個數字加 1，印出新字串。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>b2c3</pre></div>
+<details><summary>提示</summary><p>string 不能修改，先轉 <code>[]byte</code>，改完再用 <code>string(b)</code> 轉回來。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+b := []byte("a1b2")
+for i := range b {
+	b[i]++ // byte 可以直接加減
+}
+fmt.Println(string(b))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-7">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-7" aria-label="標記 go-7 為練過"></label>
+<span class="num">go-7</span><h3>定義 <code>Stack</code>（內部是 <code>[]int</code>），有 <code>Push</code>、<code>Pop</code>、<code>Len</code> 三個方法。放入 1、2、3，彈出一個並印出，再印剩下幾個。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>3
+2</pre></div>
+<details><summary>提示</summary><p>會修改內容的方法要用指標接收者 <code>(s *Stack)</code>，否則只改到複本。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+type Stack struct{ data []int }
+
+func (s *Stack) Push(x int) { s.data = append(s.data, x) }
+func (s *Stack) Len() int   { return len(s.data) }
+func (s *Stack) Pop() int {
+	x := s.data[len(s.data)-1]
+	s.data = s.data[:len(s.data)-1]
+	return x
+}
+
+func main() {
+	s := &Stack{}
+	for i := 1; i <= 3; i++ {
+		s.Push(i)
+	}
+	fmt.Println(s.Pop())
+	fmt.Println(s.Len())
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>fmt</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-8">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-8" aria-label="標記 go-8 為練過"></label>
+<span class="num">go-8</span><h3><b>默寫題</b>：不看資料寫出 <code>container/heap</code> 的五個方法，用大小為 k 的最小堆找出 <code>{3, 2, 1, 5, 6, 4}</code> 第 2 大的數。</h3><span class="lv" title="難度">★★★</span></header>
+<div class="exp"><span>預期輸出</span><pre>5</pre></div>
+<details><summary>提示</summary><p>Len、Less、Swap 用值接收者；Push、Pop 用指標接收者。呼叫的是 <code>heap.Push(h, x)</code>，不是 <code>h.Push(x)</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+type minHeap []int
+
+func (h minHeap) Len() int           { return len(h) }
+func (h minHeap) Less(i, j int) bool { return h[i] < h[j] }
+func (h minHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *minHeap) Push(x any)        { *h = append(*h, x.(int)) }
+func (h *minHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	k := 2
+	h := &minHeap{}
+	for _, x := range []int{3, 2, 1, 5, 6, 4} {
+		heap.Push(h, x)
+		if h.Len() > k {
+			heap.Pop(h)
+		}
+	}
+	fmt.Println((*h)[0])
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>container/heap</code>、<code>fmt</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-9">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-9" aria-label="標記 go-9 為練過"></label>
+<span class="num">go-9</span><h3>在 3×3 網格中找出第一組（由上而下、由左而右）滿足 <code>i*j == 2</code> 的 <code>(i, j)</code>，印出後<b>一次跳出兩層迴圈</b>，最後印 <code>done</code>。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>1 2
+done</pre></div>
+<details><summary>提示</summary><p>在外層 <code>for</code> 前加標籤，用 <code>break 標籤名</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+outer:
+	for i := 0; i < 3; i++ {
+		for j := 0; j < 3; j++ {
+			if i*j == 2 {
+				fmt.Println(i, j)
+				break outer
+			}
+		}
+	}
+	fmt.Println("done")
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-10">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-10" aria-label="標記 go-10 為練過"></label>
+<span class="num">go-10</span><h3>用 <code>sort.Search</code>「二分答案」：有香蕉 <code>{3, 6, 7, 11}</code>，每小時吃 k 根（一堆吃不滿一小時也算一小時），求 8 小時內吃完的最小 k。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>4</pre></div>
+<details><summary>提示</summary><p>條件要是「前面都 false、後面都 true」。<code>sort.Search(n, f)</code> 從 0 找起，k 從 1 開始，所以位移 1。無條件進位是 <code>(p + k - 1) / k</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+piles := []int{3, 6, 7, 11}
+k := 1 + sort.Search(slices.Max(piles), func(i int) bool {
+	speed, hours := i+1, 0
+	for _, p := range piles {
+		hours += (p + speed - 1) / speed
+	}
+	return hours <= 8
+})
+fmt.Println(k)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>slices</code>、<code>sort</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-11">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-11" aria-label="標記 go-11 為練過"></label>
+<span class="num">go-11</span><h3><code>words := []string{"go", "is", "fun"}</code>。用 <code>strings.Builder</code> 接成 <code>go is fun</code> 印出，並印出長度。</h3><span class="lv" title="難度">★☆☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>go is fun
+9</pre></div>
+<details><summary>提示</summary><p>第一個以外的單字前面才加空白。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+words := []string{"go", "is", "fun"}
+var sb strings.Builder
+for i, w := range words {
+	if i > 0 {
+		sb.WriteByte(' ')
+	}
+	sb.WriteString(w)
+}
+fmt.Println(sb.String())
+fmt.Println(sb.Len())
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div>
+</details></article>
+<article class="prob drill" data-id="go-12">
+<header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="go-12" aria-label="標記 go-12 為練過"></label>
+<span class="num">go-12</span><h3>寫 <code>addTail(a []int, x int)</code>，用<b>指標參數</b>讓呼叫端的 slice 真的變長。對 <code>{1, 2}</code> 加入 3 後印出。</h3><span class="lv" title="難度">★★☆</span></header>
+<div class="exp"><span>預期輸出</span><pre>[1 2 3]</pre></div>
+<details><summary>提示</summary><p>參數型別是 <code>*[]int</code>，函式裡寫 <code>*a = append(*a, x)</code>，呼叫時傳 <code>&amp;a</code>。</p></details>
+<details class="sol"><summary>參考答案</summary>
+<div class="L go"><script type="text/plain" class="go">
+func addTail(a *[]int, x int) { *a = append(*a, x) }
+
+func main() {
+	a := []int{1, 2}
+	addTail(&a, 3)
+	fmt.Println(a)
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>fmt</code>。</p></div>
+</details></article>
+</section>
+<!--/go--><section class="cat" id="t2" data-title="2. 型別與溢位"><h2>2. 型別與溢位 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="2-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="2-1" aria-label="標記 2-1 為練過"></label>
 <span class="num">2-1</span><h3>宣告 <code>int a = 100000</code>,計算 a*a 的正確結果並印出(不能溢位)。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>10000000000</pre></div>
-<details><summary>提示</summary><p>先把其中一個轉成 64 位元整數再乘。<code>long long r = a * a;</code> 是先用 int 乘完才轉型，已經溢位。</p></details>
+<details><summary>提示</summary><p>先把其中一個轉成 64 位元整數再乘。<code>long long r = a * a;</code> 是先用 int 乘完才轉型，已經溢位。</p><!--go--><p class="L go"><b>Go</b>：Go 的 int 在 64 位元平台就是 64 位元，直接乘不會溢位；用 int32 才要先轉型。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 int a = 100000;
@@ -321,7 +591,11 @@ cout << r << "\n";
 int a = 100000;
 long r = 1L * a * a;   // 先升成 long 再乘
 System.out.println(r);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := 100000
+fmt.Println(a * a) // int 是 64 位元，不用另外轉型
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="2-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="2-2" aria-label="標記 2-2 為練過"></label>
@@ -329,7 +603,7 @@ System.out.println(r);
 <div class="exp"><span>預期輸出</span><pre>-3
 -1
 1</pre></div>
-<details><summary>提示</summary><p>兩種語言整數除法都向 0 取整，負數取餘數會是負的。非負餘數可用 <code>((x % m) + m) % m</code>;Java 另有 <code>Math.floorMod</code>。</p></details>
+<details><summary>提示</summary><p>各語言整數除法都向 0 取整，負數取餘數會是負的。非負餘數可用 <code>((x % m) + m) % m</code>;Java 另有 <code>Math.floorMod</code>。</p><!--go--><p class="L go"><b>Go</b>：和 C++、Java 一樣向 0 取整。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 int x = -7, m = 2;
@@ -342,7 +616,13 @@ int x = -7, m = 2;
 System.out.println(x / m);
 System.out.println(x % m);
 System.out.println(Math.floorMod(x, m));   // 非負餘數
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+x, m := -7, 2
+fmt.Println(x / m)
+fmt.Println(x % m)
+fmt.Println((x%m + m) % m) // 非負餘數
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="2-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="2-3" aria-label="標記 2-3 為練過"></label>
@@ -350,7 +630,7 @@ System.out.println(Math.floorMod(x, m));   // 非負餘數
 <div class="exp"><span>預期輸出</span><pre>1099511627776
 2147483647
 9223372036854775807</pre></div>
-<details><summary>提示</summary><p>C++ 要寫 <code>1LL &lt;&lt; 40</code>(<code>1 &lt;&lt; 40</code> 是未定義行為);Java 要寫 <code>1L &lt;&lt; 40</code>(<code>1 &lt;&lt; 40</code> 只會位移 40%32=8 位，得到 256)。最大值用 <code>INT_MAX</code>/<code>LLONG_MAX</code> 和 <code>Integer.MAX_VALUE</code>/<code>Long.MAX_VALUE</code>。</p></details>
+<details><summary>提示</summary><p>C++ 要寫 <code>1LL &lt;&lt; 40</code>(<code>1 &lt;&lt; 40</code> 是未定義行為);Java 要寫 <code>1L &lt;&lt; 40</code>(<code>1 &lt;&lt; 40</code> 只會位移 40%32=8 位，得到 256)。最大值用 <code>INT_MAX</code>/<code>LLONG_MAX</code> 和 <code>Integer.MAX_VALUE</code>/<code>Long.MAX_VALUE</code>。</p><!--go--><p class="L go"><b>Go</b>：極值在 <code>math</code> 套件：<code>math.MaxInt32</code>、<code>math.MaxInt64</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 cout << (1LL << 40) << "\n";
@@ -361,7 +641,12 @@ cout << LLONG_MAX << "\n";
 System.out.println(1L << 40);
 System.out.println(Integer.MAX_VALUE);
 System.out.println(Long.MAX_VALUE);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+fmt.Println(1 << 40)
+fmt.Println(math.MaxInt32)
+fmt.Println(math.MaxInt64)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>math</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="2-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="2-4" aria-label="標記 2-4 為練過"></label>
@@ -370,7 +655,7 @@ System.out.println(Long.MAX_VALUE);
 c 99
 3
 3.333</pre></div>
-<details><summary>提示</summary><p>乘法前先轉 64 位元。Java 的 <code>'a' + 2</code> 結果是 int,要 <code>(char)</code> 轉回來;C++ <code>char c = 'a' + 2</code> 可直接存，印整數值要轉 <code>int</code>。浮點除法至少一邊要是 double,格式化用 <code>printf("%.3f")</code>。</p></details>
+<details><summary>提示</summary><p>乘法前先轉 64 位元。Java 的 <code>'a' + 2</code> 結果是 int,要 <code>(char)</code> 轉回來;C++ <code>char c = 'a' + 2</code> 可直接存，印整數值要轉 <code>int</code>。浮點除法至少一邊要是 double,格式化用 <code>printf("%.3f")</code>。</p><!--go--><p class="L go"><b>Go</b>：字元加整數得到 <code>rune</code>，印出來是數字；要印字元用 <code>string(c)</code> 或 <code>%c</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 const int MOD = 1000000007;
@@ -389,13 +674,22 @@ char c = (char) ('a' + 2);   // int 要轉回 char
 System.out.println(c + " " + (int) c);
 System.out.println(10 / 3);
 System.out.printf("%.3f\n", 10.0 / 3);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+const MOD = 1_000_000_007
+a, b := int32(123456789), int32(987654321)
+fmt.Println(int(a) * int(b) % MOD) // 先轉成 64 位元再乘
+c := 'a' + 2
+fmt.Println(string(c), c)
+fmt.Println(10 / 3)
+fmt.Printf("%.3f\n", 10.0/3)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t3" data-title="3. 輸入輸出"><h2>3. 輸入輸出 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="3-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="3-1" aria-label="標記 3-1 為練過"></label>
 <span class="num">3-1</span><h3>輸入字串是 <code>"3 5"</code>,讀進兩個整數，印出它們的和。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>8</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>istringstream in("3 5"); in &gt;&gt; a &gt;&gt; b;</code>;Java 用 <code>new Scanner("3 5")</code> 搭配 <code>nextInt()</code>。實際刷題時把 <code>in</code> 換成 <code>cin</code>、字串換成 <code>System.in</code> 即可。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>istringstream in("3 5"); in &gt;&gt; a &gt;&gt; b;</code>;Java 用 <code>new Scanner("3 5")</code> 搭配 <code>nextInt()</code>。實際刷題時把 <code>in</code> 換成 <code>cin</code>、字串換成 <code>System.in</code> 即可。</p><!--go--><p class="L go"><b>Go</b>：用 <code>fmt.Fscan</code> 從 reader 讀，變數前面要加 <code>&amp;</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 istringstream in("3 5");
@@ -407,7 +701,13 @@ cout << a + b << "\n";
 Scanner sc = new Scanner("3 5");
 int a = sc.nextInt(), b = sc.nextInt();
 System.out.println(a + b);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+in := strings.NewReader("3 5") // 實際刷題時換成 bufio.NewReader(os.Stdin)
+var a, b int
+fmt.Fscan(in, &a, &b)
+fmt.Println(a + b)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="3-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="3-2" aria-label="標記 3-2 為練過"></label>
@@ -440,14 +740,27 @@ for (int i = 0; i < n; i++) {
     mx = Math.max(mx, x);
 }
 System.out.println(sum + " " + mx);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+in := strings.NewReader("4\n3 9 2 7")
+var n int
+fmt.Fscan(in, &n)
+sum, mx := 0, math.MinInt
+for i := 0; i < n; i++ {
+	var x int
+	fmt.Fscan(in, &x)
+	sum += x
+	mx = max(mx, x)
+}
+fmt.Println(sum, mx)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>math</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="3-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="3-3" aria-label="標記 3-3 為練過"></label>
 <span class="num">3-3</span><h3>輸入是 <code>"2\nhello world\nfoo bar baz"</code>:先讀整數 n,再讀 n 行(每行含空白)，每行印出該行的單字數。</h3><span class="lv" title="難度">★★☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>2
 3</pre></div>
-<details><summary>提示</summary><p>讀完數字後，該行的換行還留在緩衝區。C++ 要先 <code>in.ignore()</code> 或多讀一次 <code>getline</code>;Java <code>nextInt()</code> 後要先 <code>nextLine()</code> 吃掉換行。</p></details>
+<details><summary>提示</summary><p>讀完數字後，該行的換行還留在緩衝區。C++ 要先 <code>in.ignore()</code> 或多讀一次 <code>getline</code>;Java <code>nextInt()</code> 後要先 <code>nextLine()</code> 吃掉換行。</p><!--go--><p class="L go"><b>Go</b>：有整行輸入時，全程用 <code>bufio.Scanner</code> 逐行讀，就沒有殘留換行的問題。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 istringstream in("2\nhello world\nfoo bar baz");
@@ -473,7 +786,16 @@ for (int i = 0; i < n; i++) {
     String[] words = line.trim().split("\\s+");
     System.out.println(words.length);
 }
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+sc := bufio.NewScanner(strings.NewReader("2\nhello world\nfoo bar baz"))
+sc.Scan()
+n, _ := strconv.Atoi(sc.Text())
+for i := 0; i < n; i++ {
+	sc.Scan()
+	fmt.Println(len(strings.Fields(sc.Text())))
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>bufio</code>、<code>fmt</code>、<code>strconv</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="3-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="3-4" aria-label="標記 3-4 為練過"></label>
@@ -481,7 +803,7 @@ for (int i = 0; i < n; i++) {
 <div class="exp"><span>預期輸出</span><pre>2
 12
 30</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>while (in &gt;&gt; a &gt;&gt; b)</code> 讀到 EOF。Java <code>readLine()</code> 讀到結尾回傳 <code>null</code>;<code>PrintWriter</code> 最後一定要 <code>flush()</code>(或 <code>close()</code>),否則可能什麼都沒印。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>while (in &gt;&gt; a &gt;&gt; b)</code> 讀到 EOF。Java <code>readLine()</code> 讀到結尾回傳 <code>null</code>;<code>PrintWriter</code> 最後一定要 <code>flush()</code>(或 <code>close()</code>),否則可能什麼都沒印。</p><!--go--><p class="L go"><b>Go</b>：<code>Fscan</code> 讀到結尾會回傳錯誤，用它當結束條件。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 istringstream in("1 2\n3 4\n5 6");
@@ -501,14 +823,26 @@ while ((line = br.readLine()) != null) {
     out.println(a * b);
 }
 out.flush();   // 忘了 flush 就不會輸出
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+in := bufio.NewReader(strings.NewReader("1 2\n3 4\n5 6"))
+out := bufio.NewWriter(os.Stdout)
+defer out.Flush() // 忘了 Flush 就不會輸出
+for {
+	var a, b int
+	if _, err := fmt.Fscan(in, &a, &b); err != nil {
+		break
+	}
+	fmt.Fprintln(out, a*b)
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>bufio</code>、<code>fmt</code>、<code>os</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t4" data-title="4. 字串"><h2>4. 字串 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="4-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="4-1" aria-label="標記 4-1 為練過"></label>
 <span class="num">4-1</span><h3><code>s = "hello world"</code>。印出從索引 6 開始到結尾的子字串，以及從索引 3 開始、長度 4 的子字串。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>world
 lo w</pre></div>
-<details><summary>提示</summary><p>C++ <code>substr(pos, len)</code> 第二個參數是長度;Java <code>substring(begin, end)</code> 第二個參數是結束位置(不含)。</p></details>
+<details><summary>提示</summary><p>C++ <code>substr(pos, len)</code> 第二個參數是長度;Java <code>substring(begin, end)</code> 第二個參數是結束位置(不含)。</p><!--go--><p class="L go"><b>Go</b>：切片 <code>s[l:r]</code> 是左閉右開。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 string s = "hello world";
@@ -519,14 +853,19 @@ cout << s.substr(3, 4) << "\n";   // 從 3 開始取 4 個
 String s = "hello world";
 System.out.println(s.substring(6));
 System.out.println(s.substring(3, 7));   // [3, 7)
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+s := "hello world"
+fmt.Println(s[6:])
+fmt.Println(s[3:7]) // [3, 7)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="4-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="4-2" aria-label="標記 4-2 為練過"></label>
 <span class="num">4-2</span><h3><code>a = "abc"</code>,<code>b</code> 在執行期由 <code>"ab"</code> 接上 <code>"c"</code> 組成。印出 a 和 b 內容是否相同，再印出 <code>"apple"</code> 的字典序是否小於 <code>"banana"</code>(印 true/false)。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>true
 true</pre></div>
-<details><summary>提示</summary><p>C++ <code>std::string</code> 可直接用 <code>==</code>、<code>&lt;</code> 比較內容(印 true/false 要 <code>boolalpha</code>)。Java 比內容一定要用 <code>equals</code>,<code>==</code> 比的是參照;大小用 <code>compareTo</code>。</p></details>
+<details><summary>提示</summary><p>C++ <code>std::string</code> 可直接用 <code>==</code>、<code>&lt;</code> 比較內容(印 true/false 要 <code>boolalpha</code>)。Java 比內容一定要用 <code>equals</code>,<code>==</code> 比的是參照;大小用 <code>compareTo</code>。</p><!--go--><p class="L go"><b>Go</b>：Go 的 <code>==</code>、<code>&lt;</code> 直接比較字串內容。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 string a = "abc";
@@ -540,7 +879,14 @@ String a = "abc";
 String b = new StringBuilder("ab").append("c").toString();
 System.out.println(a.equals(b));   // 不要用 a == b
 System.out.println("apple".compareTo("banana") < 0);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := "abc"
+b := "ab"
+b += "c"
+fmt.Println(a == b)
+fmt.Println("apple" < "banana")
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="4-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="4-3" aria-label="標記 4-3 為練過"></label>
@@ -548,7 +894,7 @@ System.out.println("apple".compareTo("banana") < 0);
 <div class="exp"><span>預期輸出</span><pre>321olleH
 HELLO123
 3</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>reverse</code>、<code>toupper</code>(逐字元)、<code>isdigit</code>;Java 字串不可變，反轉用 <code>new StringBuilder(s).reverse()</code>,大寫用 <code>toUpperCase()</code>,判斷數字用 <code>Character.isDigit</code>。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>reverse</code>、<code>toupper</code>(逐字元)、<code>isdigit</code>;Java 字串不可變，反轉用 <code>new StringBuilder(s).reverse()</code>,大寫用 <code>toUpperCase()</code>,判斷數字用 <code>Character.isDigit</code>。</p><!--go--><p class="L go"><b>Go</b>：沒有內建的字串反轉：轉成 <code>[]byte</code> 再 <code>slices.Reverse</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 string s = "Hello123";
@@ -569,7 +915,21 @@ System.out.println(s.toUpperCase());
 int d = 0;
 for (char c : s.toCharArray()) if (Character.isDigit(c)) d++;
 System.out.println(d);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+s := "Hello123"
+b := []byte(s)
+slices.Reverse(b)
+fmt.Println(string(b))
+fmt.Println(strings.ToUpper(s))
+d := 0
+for _, c := range s {
+	if c >= '0' && c <= '9' {
+		d++
+	}
+}
+fmt.Println(d)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>slices</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="4-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="4-4" aria-label="標記 4-4 為練過"></label>
@@ -577,7 +937,7 @@ System.out.println(d);
 <div class="exp"><span>預期輸出</span><pre>4
 60
 10-20-30</pre></div>
-<details><summary>提示</summary><p>C++ 沒有 split,用 <code>getline(ss, tok, ',')</code> 逐段讀;Java <code>split(",")</code> 中間的空字串會保留(結尾的空字串才會被丟掉)。轉整數用 <code>stoi</code> / <code>Integer.parseInt</code>;Java 接字串用 <code>String.join</code> 或 <code>StringBuilder</code>,不要在迴圈裡 <code>+=</code>。</p></details>
+<details><summary>提示</summary><p>C++ 沒有 split,用 <code>getline(ss, tok, ',')</code> 逐段讀;Java <code>split(",")</code> 中間的空字串會保留(結尾的空字串才會被丟掉)。轉整數用 <code>stoi</code> / <code>Integer.parseInt</code>;Java 接字串用 <code>String.join</code> 或 <code>StringBuilder</code>,不要在迴圈裡 <code>+=</code>。</p><!--go--><p class="L go"><b>Go</b>：<code>strings.Split</code> 會保留空欄位；<code>strings.Fields</code> 則是依空白切並忽略空的。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 string s = "10,20,,30";
@@ -610,13 +970,29 @@ for (String p : parts) {
 }
 System.out.println(sum);
 System.out.println(String.join("-", keep));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+parts := strings.Split("10,20,,30", ",")
+fmt.Println(len(parts))
+sum := 0
+keep := []string{}
+for _, p := range parts {
+	if p == "" {
+		continue
+	}
+	x, _ := strconv.Atoi(p)
+	sum += x
+	keep = append(keep, p)
+}
+fmt.Println(sum)
+fmt.Println(strings.Join(keep, "-"))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strconv</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t5" data-title="5. 陣列與動態陣列"><h2>5. 陣列與動態陣列 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="5-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="5-1" aria-label="標記 5-1 為練過"></label>
 <span class="num">5-1</span><h3>建立長度 5、初值全為 0 的整數陣列，令 <code>a[i] = i * i</code>,以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>0 1 4 9 16</pre></div>
-<details><summary>提示</summary><p>C++ <code>vector&lt;int&gt; a(5);</code> 會初始化為 0;Java <code>new int[5]</code> 也會預設為 0。注意最後一個數後面不要多印空白。</p></details>
+<details><summary>提示</summary><p>C++ <code>vector&lt;int&gt; a(5);</code> 會初始化為 0;Java <code>new int[5]</code> 也會預設為 0。注意最後一個數後面不要多印空白。</p><!--go--><p class="L go"><b>Go</b>：印 slice 會帶中括號；要純空白分隔，刷題時可以逐個印。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> a(5);
@@ -632,7 +1008,20 @@ for (int i = 0; i < 5; i++) {
     sb.append(a[i]);
 }
 System.out.println(sb);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := make([]int, 5)
+for i := range a {
+	a[i] = i * i
+}
+for i, x := range a {
+	if i > 0 {
+		fmt.Print(" ")
+	}
+	fmt.Print(x)
+}
+fmt.Println()
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="5-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="5-2" aria-label="標記 5-2 為練過"></label>
@@ -640,7 +1029,7 @@ System.out.println(sb);
 <div class="exp"><span>預期輸出</span><pre>-1 -1 -1 -1
 -1 -1 7 -1
 -1 -1 -1 -1</pre></div>
-<details><summary>提示</summary><p>C++ <code>vector&lt;vector&lt;int&gt;&gt; g(3, vector&lt;int&gt;(4, -1));</code>。Java <code>new int[3][4]</code> 預設是 0,要對每一列 <code>Arrays.fill(row, -1)</code>(<code>Arrays.fill</code> 不能直接填二維)。</p></details>
+<details><summary>提示</summary><p>C++ <code>vector&lt;vector&lt;int&gt;&gt; g(3, vector&lt;int&gt;(4, -1));</code>。Java <code>new int[3][4]</code> 預設是 0,要對每一列 <code>Arrays.fill(row, -1)</code>(<code>Arrays.fill</code> 不能直接填二維)。</p><!--go--><p class="L go"><b>Go</b>：二維 slice 每一列都要自己 <code>make</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<vector<int>> g(3, vector<int>(4, -1));
@@ -661,14 +1050,27 @@ for (int[] row : g) {
     }
     System.out.println(sb);
 }
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+g := make([][]int, 3)
+for i := range g {
+	g[i] = make([]int, 4)
+	for j := range g[i] {
+		g[i][j] = -1
+	}
+}
+g[1][2] = 7
+for _, row := range g {
+	fmt.Println(strings.Trim(fmt.Sprint(row), "[]")) // 小技巧：去掉中括號就是空白分隔
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="5-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="5-3" aria-label="標記 5-3 為練過"></label>
 <span class="num">5-3</span><h3>動態陣列初值 {1, 2, 3}。依序：尾端加入 4、在索引 1 插入 9、刪除索引 2 的元素、刪除最後一個元素，印出結果。接著刪除「值為 9」的元素，再印一次。</h3><span class="lv" title="難度">★★☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>1 9 3
 1 3</pre></div>
-<details><summary>提示</summary><p>C++ <code>insert(v.begin()+i, x)</code>、<code>erase(v.begin()+i)</code>、<code>pop_back()</code>;刪值用 <code>erase(find(...))</code>。Java <code>ArrayList&lt;Integer&gt;</code> 的 <code>remove(2)</code> 是刪索引，刪值要寫 <code>remove(Integer.valueOf(9))</code>。</p></details>
+<details><summary>提示</summary><p>C++ <code>insert(v.begin()+i, x)</code>、<code>erase(v.begin()+i)</code>、<code>pop_back()</code>;刪值用 <code>erase(find(...))</code>。Java <code>ArrayList&lt;Integer&gt;</code> 的 <code>remove(2)</code> 是刪索引，刪值要寫 <code>remove(Integer.valueOf(9))</code>。</p><!--go--><p class="L go"><b>Go</b>：<code>slices.Insert</code>、<code>slices.Delete</code> 都回傳新的 slice，要接回來。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> v = {1, 2, 3};
@@ -689,7 +1091,17 @@ v.remove(v.size() - 1);
 System.out.println(v.stream().map(String::valueOf).collect(Collectors.joining(" ")));
 v.remove(Integer.valueOf(9));   // Integer 參數 = 刪值
 System.out.println(v.stream().map(String::valueOf).collect(Collectors.joining(" ")));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+v := []int{1, 2, 3}
+v = append(v, 4)
+v = slices.Insert(v, 1, 9)
+v = slices.Delete(v, 2, 3) // 刪掉 [2, 3)
+v = v[:len(v)-1]
+fmt.Println(strings.Trim(fmt.Sprint(v), "[]"))
+v = slices.DeleteFunc(v, func(x int) bool { return x == 9 }) // 依值刪除
+fmt.Println(strings.Trim(fmt.Sprint(v), "[]"))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>slices</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="5-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="5-4" aria-label="標記 5-4 為練過"></label>
@@ -697,7 +1109,7 @@ System.out.println(v.stream().map(String::valueOf).collect(Collectors.joining(" 
 <div class="exp"><span>預期輸出</span><pre>3 8 1
 26
 5</pre></div>
-<details><summary>提示</summary><p>C++ 用迭代器區間建構 <code>vector&lt;int&gt; sub(a.begin()+1, a.begin()+4)</code>,<code>vector</code> 指定 <code>=</code> 就是複製。Java 用 <code>Arrays.copyOfRange(a, 1, 4)</code>(結束不含)，複製整個陣列用 <code>a.clone()</code>;直接 <code>int[] b = a</code> 只是同一個陣列。總和用 <code>accumulate</code> / <code>Arrays.stream(a).sum()</code>。</p></details>
+<details><summary>提示</summary><p>C++ 用迭代器區間建構 <code>vector&lt;int&gt; sub(a.begin()+1, a.begin()+4)</code>,<code>vector</code> 指定 <code>=</code> 就是複製。Java 用 <code>Arrays.copyOfRange(a, 1, 4)</code>(結束不含)，複製整個陣列用 <code>a.clone()</code>;直接 <code>int[] b = a</code> 只是同一個陣列。總和用 <code>accumulate</code> / <code>Arrays.stream(a).sum()</code>。</p><!--go--><p class="L go"><b>Go</b>：<code>b := a</code> 會共用底層陣列，要用 <code>slices.Clone</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> a = {5, 3, 8, 1, 9};
@@ -716,14 +1128,26 @@ System.out.println(Arrays.stream(a).asLongStream().sum());
 int[] b = a.clone();   // 複製；寫 b = a 會指向同一個陣列
 b[0] = 100;
 System.out.println(a[0]);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := []int{5, 3, 8, 1, 9}
+fmt.Println(strings.Trim(fmt.Sprint(a[1:4]), "[]"))
+sum := 0
+for _, x := range a {
+	sum += x
+}
+fmt.Println(sum)
+b := slices.Clone(a)
+b[0] = 100
+fmt.Println(a[0])
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>slices</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t6" data-title="6. 排序與自訂比較"><h2>6. 排序與自訂比較 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="6-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="6-1" aria-label="標記 6-1 為練過"></label>
 <span class="num">6-1</span><h3><code>a = {5, 2, 9, 1}</code>。先升冪排序印出，再降冪排序印出。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>1 2 5 9
 9 5 2 1</pre></div>
-<details><summary>提示</summary><p>C++ 降冪可用 <code>sort(a.begin(), a.end(), greater&lt;int&gt;())</code>。Java <code>int[]</code> 不能傳比較器，要改用 <code>Integer[]</code> 搭配 <code>Collections.reverseOrder()</code>(或升冪後自己反轉)。</p></details>
+<details><summary>提示</summary><p>C++ 降冪可用 <code>sort(a.begin(), a.end(), greater&lt;int&gt;())</code>。Java <code>int[]</code> 不能傳比較器，要改用 <code>Integer[]</code> 搭配 <code>Collections.reverseOrder()</code>(或升冪後自己反轉)。</p><!--go--><p class="L go"><b>Go</b>：降冪：<code>sort.Sort(sort.Reverse(sort.IntSlice(a)))</code>，或升冪後 <code>slices.Reverse</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> a = {5, 2, 9, 1};
@@ -738,13 +1162,20 @@ Arrays.sort(a);
 System.out.println(Arrays.stream(a).map(String::valueOf).collect(Collectors.joining(" ")));
 Arrays.sort(a, Collections.reverseOrder());
 System.out.println(Arrays.stream(a).map(String::valueOf).collect(Collectors.joining(" ")));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := []int{5, 2, 9, 1}
+slices.Sort(a)
+fmt.Println(strings.Trim(fmt.Sprint(a), "[]"))
+sort.Sort(sort.Reverse(sort.IntSlice(a)))
+fmt.Println(strings.Trim(fmt.Sprint(a), "[]"))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>slices</code>、<code>sort</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="6-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="6-2" aria-label="標記 6-2 為練過"></label>
 <span class="num">6-2</span><h3>字串 {"pear", "fig", "apple", "kiwi", "banana"} 依長度由短到長排序，長度相同時依字典序，以空白分隔印出。</h3><span class="lv" title="難度">★★☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>fig kiwi pear apple banana</pre></div>
-<details><summary>提示</summary><p>C++ 傳 lambda <code>[](const string&amp; x, const string&amp; y){ ... }</code>,回傳「x 是否該排在 y 前面」。Java 可用 <code>Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder())</code>。</p></details>
+<details><summary>提示</summary><p>C++ 傳 lambda <code>[](const string&amp; x, const string&amp; y){ ... }</code>,回傳「x 是否該排在 y 前面」。Java 可用 <code>Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder())</code>。</p><!--go--><p class="L go"><b>Go</b>：<code>sort.Slice</code> 的參數是索引，回傳「i 是否排在 j 前面」。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<string> v = {"pear", "fig", "apple", "kiwi", "banana"};
@@ -758,7 +1189,17 @@ for (int i = 0; i < (int)v.size(); i++) cout << v[i] << (i + 1 < (int)v.size() ?
 List<String> v = new ArrayList<>(List.of("pear", "fig", "apple", "kiwi", "banana"));
 v.sort(Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder()));
 System.out.println(String.join(" ", v));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+v := []string{"pear", "fig", "apple", "kiwi", "banana"}
+sort.Slice(v, func(i, j int) bool {
+	if len(v[i]) != len(v[j]) {
+		return len(v[i]) < len(v[j])
+	}
+	return v[i] < v[j]
+})
+fmt.Println(strings.Join(v, " "))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="6-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="6-3" aria-label="標記 6-3 為練過"></label>
@@ -781,13 +1222,25 @@ for (auto &r : a) cout << r[0] << " " << r[1] << "\n";
 int[][] a = {{1, 5}, {2, 3}, {1, 7}, {2, 9}};
 Arrays.sort(a, (x, y) -> x[0] != y[0] ? Integer.compare(x[0], y[0]) : Integer.compare(y[1], x[1]));
 for (int[] r : a) System.out.println(r[0] + " " + r[1]);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := [][]int{{1, 5}, {2, 3}, {1, 7}, {2, 9}}
+sort.Slice(a, func(i, j int) bool {
+	if a[i][0] != a[j][0] {
+		return a[i][0] < a[j][0]
+	}
+	return a[i][1] > a[j][1]
+})
+for _, r := range a {
+	fmt.Println(r[0], r[1])
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="6-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="6-4" aria-label="標記 6-4 為練過"></label>
 <span class="num">6-4</span><h3><code>v = {30, 10, 20, 10}</code>。不要動 v,產生索引陣列並依 v 的值升冪排序，值相同時索引小的在前，印出排序後的索引。</h3><span class="lv" title="難度">★★★</span></header>
 <div class="exp"><span>預期輸出</span><pre>1 3 2 0</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>iota</code> 產生 0..n-1,再用 <code>stable_sort</code> 加 lambda 捕捉 v。Java 要用 <code>Integer[]</code> 才能傳比較器，物件陣列的 <code>Arrays.sort</code> 本身是穩定排序。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>iota</code> 產生 0..n-1,再用 <code>stable_sort</code> 加 lambda 捕捉 v。Java 要用 <code>Integer[]</code> 才能傳比較器，物件陣列的 <code>Arrays.sort</code> 本身是穩定排序。</p><!--go--><p class="L go"><b>Go</b>：<code>sort.Slice</code> 不穩定；要保留原順序用 <code>sort.SliceStable</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> v = {30, 10, 20, 10};
@@ -802,13 +1255,22 @@ Integer[] idx = new Integer[v.length];
 for (int i = 0; i < v.length; i++) idx[i] = i;
 Arrays.sort(idx, Comparator.comparingInt(i -> v[i]));   // 物件排序是穩定的
 System.out.println(Arrays.stream(idx).map(String::valueOf).collect(Collectors.joining(" ")));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+v := []int{30, 10, 20, 10}
+idx := make([]int, len(v))
+for i := range idx {
+	idx[i] = i
+}
+sort.SliceStable(idx, func(i, j int) bool { return v[idx[i]] < v[idx[j]] })
+fmt.Println(strings.Trim(fmt.Sprint(idx), "[]"))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t7" data-title="7. pair／tuple／record"><h2>7. pair／tuple／record <span class="cnt"></span></h2>
 <article class="prob drill" data-id="7-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="7-1" aria-label="標記 7-1 為練過"></label>
 <span class="num">7-1</span><h3>把名字 <code>"amy"</code> 和分數 90 包成一組，印出 <code>名字 分數</code>。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>amy 90</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>pair&lt;string,int&gt;</code>,欄位是 <code>first</code>/<code>second</code>。Java 沒有 pair,可用 <code>Map.entry(k, v)</code>(<code>getKey()</code>/<code>getValue()</code>)或自己定義 <code>record</code>。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>pair&lt;string,int&gt;</code>,欄位是 <code>first</code>/<code>second</code>。Java 沒有 pair,可用 <code>Map.entry(k, v)</code>(<code>getKey()</code>/<code>getValue()</code>)或自己定義 <code>record</code>。</p><!--go--><p class="L go"><b>Go</b>：沒有 pair，直接宣告 struct。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 pair<string, int> p = {"amy", 90};
@@ -817,7 +1279,15 @@ cout << p.first << " " << p.second << "\n";
 <div class="L java"><script type="text/plain" class="java">
 Map.Entry<String, Integer> p = Map.entry("amy", 90);
 System.out.println(p.getKey() + " " + p.getValue());
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type person struct {
+	name  string
+	score int
+}
+p := person{"amy", 90}
+fmt.Println(p.name, p.score)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="7-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="7-2" aria-label="標記 7-2 為練過"></label>
@@ -838,7 +1308,20 @@ record P(int x, int y) {}
 List<P> v = new ArrayList<>(List.of(new P(3, 1), new P(1, 2), new P(3, 0), new P(1, 1)));
 v.sort(Comparator.comparingInt(P::x).thenComparingInt(P::y));
 for (P p : v) System.out.println(p.x() + " " + p.y());
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type point struct{ x, y int }
+v := []point{{3, 1}, {1, 2}, {3, 0}, {1, 1}}
+sort.Slice(v, func(i, j int) bool {
+	if v[i].x != v[j].x {
+		return v[i].x < v[j].x
+	}
+	return v[i].y < v[j].y
+})
+for _, p := range v {
+	fmt.Println(p.x, p.y)
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="7-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="7-3" aria-label="標記 7-3 為練過"></label>
@@ -846,7 +1329,7 @@ for (P p : v) System.out.println(p.x() + " " + p.y());
 <div class="exp"><span>預期輸出</span><pre>bob 3 1.5
 a=1
 b=2</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>tuple</code> 與 <code>get&lt;0&gt;(t)</code>,或結構化綁定 <code>auto [name, cnt, w] = t;</code>、<code>for (auto &amp;[k, v] : m)</code>。Java 用 <code>record</code> 的存取方法 <code>name()</code>,走訪 map 用 <code>entrySet()</code>;要依 key 排序就用 <code>TreeMap</code>。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>tuple</code> 與 <code>get&lt;0&gt;(t)</code>,或結構化綁定 <code>auto [name, cnt, w] = t;</code>、<code>for (auto &amp;[k, v] : m)</code>。Java 用 <code>record</code> 的存取方法 <code>name()</code>,走訪 map 用 <code>entrySet()</code>;要依 key 排序就用 <code>TreeMap</code>。</p><!--go--><p class="L go"><b>Go</b>：map 走訪順序不固定，要先取出 key 排序。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 tuple<string, int, double> t = {"bob", 3, 1.5};
@@ -861,14 +1344,31 @@ Item t = new Item("bob", 3, 1.5);
 System.out.println(t.name() + " " + t.cnt() + " " + t.w());
 Map<String, Integer> m = new TreeMap<>(Map.of("b", 2, "a", 1));
 for (Map.Entry<String, Integer> e : m.entrySet()) System.out.println(e.getKey() + "=" + e.getValue());
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+t := struct {
+	name string
+	cnt  int
+	w    float64
+}{"bob", 3, 1.5}
+fmt.Println(t.name, t.cnt, t.w)
+m := map[string]int{"b": 2, "a": 1}
+keys := []string{}
+for k := range m {
+	keys = append(keys, k)
+}
+sort.Strings(keys)
+for _, k := range keys {
+	fmt.Printf("%s=%d\n", k, m[k])
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="7-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="7-4" aria-label="標記 7-4 為練過"></label>
 <span class="num">7-4</span><h3>把座標 (1,2)、(2,1)、(1,2) 放進集合(重複的只算一次)，印出集合大小，再印出 (2,1) 是否在集合裡(true/false)。</h3><span class="lv" title="難度">★★★</span></header>
 <div class="exp"><span>預期輸出</span><pre>2
 true</pre></div>
-<details><summary>提示</summary><p>C++ <code>set&lt;pair&lt;int,int&gt;&gt;</code> 可直接用;<code>unordered_set&lt;pair&lt;int,int&gt;&gt;</code> 沒有內建雜湊，編譯不過。Java 用 <code>record</code> 當 key,它自動產生 <code>equals</code>/<code>hashCode</code>;拿 <code>int[]</code> 當 key 不行(比的是參照)。</p></details>
+<details><summary>提示</summary><p>C++ <code>set&lt;pair&lt;int,int&gt;&gt;</code> 可直接用;<code>unordered_set&lt;pair&lt;int,int&gt;&gt;</code> 沒有內建雜湊，編譯不過。Java 用 <code>record</code> 當 key,它自動產生 <code>equals</code>/<code>hashCode</code>;拿 <code>int[]</code> 當 key 不行(比的是參照)。</p><!--go--><p class="L go"><b>Go</b>：陣列 <code>[2]int</code> 可以比較，所以能直接當 key；slice 不行。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 set<pair<int, int>> s;
@@ -886,7 +1386,15 @@ s.add(new P(2, 1));
 s.add(new P(1, 2));
 System.out.println(s.size());
 System.out.println(s.contains(new P(2, 1)));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+s := map[[2]int]bool{}
+s[[2]int{1, 2}] = true
+s[[2]int{2, 1}] = true
+s[[2]int{1, 2}] = true
+fmt.Println(len(s))
+fmt.Println(s[[2]int{2, 1}])
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t8" data-title="8. 雜湊表"><h2>8. 雜湊表 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="8-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="8-1" aria-label="標記 8-1 為練過"></label>
@@ -907,14 +1415,23 @@ for (string k : {"a", "b", "c"}) cout << k << " " << cnt[k] << "\n";
 Map<String, Integer> cnt = new HashMap<>();
 for (String w : "a b a c b a".split(" ")) cnt.merge(w, 1, Integer::sum);
 for (String k : new String[]{"a", "b", "c"}) System.out.println(k + " " + cnt.get(k));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+cnt := map[string]int{}
+for _, w := range strings.Fields("a b a c b a") {
+	cnt[w]++
+}
+for _, k := range []string{"a", "b", "c"} {
+	fmt.Println(k, cnt[k])
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="8-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="8-2" aria-label="標記 8-2 為練過"></label>
 <span class="num">8-2</span><h3>空的 字串→整數 雜湊表。查詢 key <code>"x"</code>(不存在時當 0,且不能把 x 加進表裡)，印出查到的值與表的大小；再把 <code>"y"</code> 的值加 5,印出 y 的值與表的大小。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>0 0
 5 1</pre></div>
-<details><summary>提示</summary><p>C++ 的 <code>m["x"]</code> 只是讀取也會插入新元素，查詢要用 <code>m.count(k)</code> 或 <code>m.find(k)</code>。Java 用 <code>getOrDefault(k, 0)</code>,<code>get</code> 找不到回傳 <code>null</code>(拆箱成 int 會 NullPointerException)。</p></details>
+<details><summary>提示</summary><p>C++ 的 <code>m["x"]</code> 只是讀取也會插入新元素，查詢要用 <code>m.count(k)</code> 或 <code>m.find(k)</code>。Java 用 <code>getOrDefault(k, 0)</code>,<code>get</code> 找不到回傳 <code>null</code>(拆箱成 int 會 NullPointerException)。</p><!--go--><p class="L go"><b>Go</b>：Go 讀不存在的 key 只回傳零值，不會插入。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 unordered_map<string, int> m;
@@ -929,14 +1446,20 @@ int vx = m.getOrDefault("x", 0);
 System.out.println(vx + " " + m.size());
 m.merge("y", 5, Integer::sum);
 System.out.println(m.get("y") + " " + m.size());
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+m := map[string]int{}
+fmt.Println(m["x"], len(m))
+m["y"] += 5
+fmt.Println(m["y"], len(m))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="8-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="8-3" aria-label="標記 8-3 為練過"></label>
 <span class="num">8-3</span><h3><code>a = {3, 1, 4, 1, 5, 9, 5}</code>。用雜湊集合找出第一個「之前出現過」的元素並印出，再印出不同元素的個數。</h3><span class="lv" title="難度">★★☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>1
 5</pre></div>
-<details><summary>提示</summary><p>C++ <code>unordered_set::insert</code> 回傳 pair,<code>.second</code> 為 false 表示已存在。Java <code>HashSet.add</code> 回傳 boolean,false 表示已存在。</p></details>
+<details><summary>提示</summary><p>C++ <code>unordered_set::insert</code> 回傳 pair,<code>.second</code> 為 false 表示已存在。Java <code>HashSet.add</code> 回傳 boolean,false 表示已存在。</p><!--go--><p class="L go"><b>Go</b>：用 <code>map[int]bool</code> 當集合。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> a = {3, 1, 4, 1, 5, 9, 5};
@@ -957,14 +1480,27 @@ for (int x : a) {
 }
 System.out.println(first);
 System.out.println(seen.size());
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := []int{3, 1, 4, 1, 5, 9, 5}
+seen := map[int]bool{}
+first := -1
+for _, x := range a {
+	if seen[x] && first == -1 {
+		first = x
+	}
+	seen[x] = true
+}
+fmt.Println(first)
+fmt.Println(len(seen))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="8-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="8-4" aria-label="標記 8-4 為練過"></label>
 <span class="num">8-4</span><h3><code>nums = {2, 7, 11, 15}</code>,<code>target = 26</code>。用雜湊表一次走訪找出兩個和為 target 的索引(小的在前)並印出。接著雜湊表存有 <code>"p"→1000</code>、<code>"q"→1000</code>,印出兩個值是否相等(true/false)。</h3><span class="lv" title="難度">★★★</span></header>
 <div class="exp"><span>預期輸出</span><pre>2 3
 true</pre></div>
-<details><summary>提示</summary><p>邊走邊查 <code>target - x</code> 是否已在表裡。Java 地雷：<code>Map&lt;String,Integer&gt;</code> 取出的是 <code>Integer</code> 物件，兩個 1000 用 <code>==</code> 會是 false(只有 -128～127 有快取)，要用 <code>equals</code> 或先轉 int。</p></details>
+<details><summary>提示</summary><p>邊走邊查 <code>target - x</code> 是否已在表裡。Java 地雷：<code>Map&lt;String,Integer&gt;</code> 取出的是 <code>Integer</code> 物件，兩個 1000 用 <code>==</code> 會是 false(只有 -128～127 有快取)，要用 <code>equals</code> 或先轉 int。</p><!--go--><p class="L go"><b>Go</b>：索引可能是 0，所以一定要用 <code>ok</code> 判斷存不存在。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> nums = {2, 7, 11, 15};
@@ -995,7 +1531,20 @@ for (int i = 0; i < nums.length; i++) {
 }
 Map<String, Integer> m = new HashMap<>(Map.of("p", 1000, "q", 1000));
 System.out.println(m.get("p").equals(m.get("q")));   // 用 == 會是 false
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+nums, target := []int{2, 7, 11, 15}, 26
+pos := map[int]int{} // 值 → 索引
+for i, x := range nums {
+	if j, ok := pos[target-x]; ok {
+		fmt.Println(j, i)
+		break
+	}
+	pos[x] = i
+}
+m := map[string]int{"p": 1000, "q": 1000}
+fmt.Println(m["p"] == m["q"])
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t9" data-title="9. 有序容器"><h2>9. 有序容器 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="9-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="9-1" aria-label="標記 9-1 為練過"></label>
@@ -1004,7 +1553,7 @@ System.out.println(m.get("p").equals(m.get("q")));   // 用 == 會是 false
 2 b
 3 c
 1 3</pre></div>
-<details><summary>提示</summary><p>C++ <code>map</code> 本身依 key 排序，最小用 <code>m.begin()-&gt;first</code>、最大用 <code>m.rbegin()-&gt;first</code>。Java 用 <code>TreeMap</code> 的 <code>firstKey()</code>/<code>lastKey()</code>(<code>HashMap</code> 沒有順序)。</p></details>
+<details><summary>提示</summary><p>C++ <code>map</code> 本身依 key 排序，最小用 <code>m.begin()-&gt;first</code>、最大用 <code>m.rbegin()-&gt;first</code>。Java 用 <code>TreeMap</code> 的 <code>firstKey()</code>/<code>lastKey()</code>(<code>HashMap</code> 沒有順序)。</p><!--go--><p class="L go"><b>Go</b>：沒有 TreeMap：取出 key 排序後走訪。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 map<int, string> m;
@@ -1021,7 +1570,19 @@ m.put(1, "a");
 m.put(2, "b");
 for (var e : m.entrySet()) System.out.println(e.getKey() + " " + e.getValue());
 System.out.println(m.firstKey() + " " + m.lastKey());
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+m := map[int]string{3: "c", 1: "a", 2: "b"}
+keys := make([]int, 0, len(m))
+for k := range m {
+	keys = append(keys, k)
+}
+sort.Ints(keys)
+for _, k := range keys {
+	fmt.Println(k, m[k])
+}
+fmt.Println(keys[0], keys[len(keys)-1])
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="9-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="9-2" aria-label="標記 9-2 為練過"></label>
@@ -1030,7 +1591,7 @@ System.out.println(m.firstKey() + " " + m.lastKey());
 40
 20
 -1</pre></div>
-<details><summary>提示</summary><p>對應關係：<code>lower_bound</code> ↔ <code>ceiling</code>(≥)、<code>upper_bound</code> ↔ <code>higher</code>(&gt;)、<code>prev(upper_bound)</code> ↔ <code>floor</code>(≤)、<code>prev(lower_bound)</code> ↔ <code>lower</code>(&lt;)。C++ 取 prev 前要先確認不是 <code>begin()</code>;Java 找不到回傳 <code>null</code>。</p></details>
+<details><summary>提示</summary><p>對應關係：<code>lower_bound</code> ↔ <code>ceiling</code>(≥)、<code>upper_bound</code> ↔ <code>higher</code>(&gt;)、<code>prev(upper_bound)</code> ↔ <code>floor</code>(≤)、<code>prev(lower_bound)</code> ↔ <code>lower</code>(&lt;)。C++ 取 prev 前要先確認不是 <code>begin()</code>;Java 找不到回傳 <code>null</code>。</p><!--go--><p class="L go"><b>Go</b>：已排序的 slice 加 <code>sort.SearchInts</code>（第一個 ≥ x 的索引）。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 set<int> s = {10, 20, 30, 40};
@@ -1047,14 +1608,25 @@ System.out.println(s.higher(30));    // > 30
 System.out.println(s.floor(25));     // <= 25
 Integer lo = s.lower(10);            // < 10
 System.out.println(lo == null ? -1 : lo);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+s := []int{10, 20, 30, 40}
+fmt.Println(s[sort.SearchInts(s, 25)])     // >= 25
+fmt.Println(s[sort.SearchInts(s, 30+1)])   // > 30
+fmt.Println(s[sort.SearchInts(s, 25+1)-1]) // <= 25
+if i := sort.SearchInts(s, 10) - 1; i >= 0 { // < 10
+	fmt.Println(s[i])
+} else {
+	fmt.Println(-1)
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="9-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="9-3" aria-label="標記 9-3 為練過"></label>
 <span class="num">9-3</span><h3>可重複的有序集合，依序放入 5、3、5、1、5,然後只刪掉「一個」5。印出剩下的所有元素(由小到大)，再印出 5 剩幾個。</h3><span class="lv" title="難度">★★☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>1 3 5 5
 2</pre></div>
-<details><summary>提示</summary><p>C++ <code>multiset::erase(5)</code> 會刪掉全部的 5,只刪一個要寫 <code>ms.erase(ms.find(5))</code>。Java 沒有 multiset,用 <code>TreeMap&lt;Integer,Integer&gt;</code> 記次數，次數減到 0 要 <code>remove</code> 掉 key。</p></details>
+<details><summary>提示</summary><p>C++ <code>multiset::erase(5)</code> 會刪掉全部的 5,只刪一個要寫 <code>ms.erase(ms.find(5))</code>。Java 沒有 multiset,用 <code>TreeMap&lt;Integer,Integer&gt;</code> 記次數，次數減到 0 要 <code>remove</code> 掉 key。</p><!--go--><p class="L go"><b>Go</b>：有序 slice 可以當 multiset。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 multiset<int> ms = {5, 3, 5, 1, 5};
@@ -1080,7 +1652,17 @@ for (var e : ms.entrySet()) {
 }
 System.out.println(sb);
 System.out.println(ms.getOrDefault(5, 0));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+ms := []int{}
+for _, x := range []int{5, 3, 5, 1, 5} {
+	ms = slices.Insert(ms, sort.SearchInts(ms, x), x)
+}
+i := sort.SearchInts(ms, 5)
+ms = slices.Delete(ms, i, i+1) // 只刪一個 5
+fmt.Println(strings.Trim(fmt.Sprint(ms), "[]"))
+fmt.Println(sort.SearchInts(ms, 6) - sort.SearchInts(ms, 5))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>slices</code>、<code>sort</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="9-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="9-4" aria-label="標記 9-4 為練過"></label>
@@ -1122,13 +1704,27 @@ for (int q : qs) {
 System.out.println(sb);
 s.pollFirst();
 System.out.println(s.first());
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+s := []int{1, 5, 9, 14}
+res := []int{}
+for _, q := range []int{0, 6, 14, 20} {
+	i := sort.SearchInts(s, q) // 第一個 >= q
+	if i == len(s) || (i > 0 && q-s[i-1] <= s[i]-q) {
+		i-- // 沒有更大的，或左邊比較近（同距離取小）
+	}
+	res = append(res, s[i])
+}
+fmt.Println(strings.Trim(fmt.Sprint(res), "[]"))
+s = s[1:]
+fmt.Println(s[0])
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t10" data-title="10. 堆疊／佇列／雙端佇列"><h2>10. 堆疊／佇列／雙端佇列 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="10-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="10-1" aria-label="標記 10-1 為練過"></label>
 <span class="num">10-1</span><h3>依序把 1、2、3 推入堆疊，再全部彈出，依彈出順序以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>3 2 1</pre></div>
-<details><summary>提示</summary><p>C++ <code>stack</code> 的 <code>pop()</code> 不回傳值，要先 <code>top()</code> 再 <code>pop()</code>。Java 建議用 <code>ArrayDeque</code> 的 <code>push</code>/<code>pop</code>/<code>peek</code>,不要用舊的 <code>Stack</code> 類別。</p></details>
+<details><summary>提示</summary><p>C++ <code>stack</code> 的 <code>pop()</code> 不回傳值，要先 <code>top()</code> 再 <code>pop()</code>。Java 建議用 <code>ArrayDeque</code> 的 <code>push</code>/<code>pop</code>/<code>peek</code>,不要用舊的 <code>Stack</code> 類別。</p><!--go--><p class="L go"><b>Go</b>：用 slice 當堆疊。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 stack<int> st;
@@ -1150,7 +1746,18 @@ while (!st.isEmpty()) {
     sb.append(st.pop());
 }
 System.out.println(sb);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+st := []int{1, 2, 3}
+for len(st) > 0 {
+	fmt.Print(st[len(st)-1])
+	st = st[:len(st)-1]
+	if len(st) > 0 {
+		fmt.Print(" ")
+	}
+}
+fmt.Println()
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="10-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="10-2" aria-label="標記 10-2 為練過"></label>
@@ -1171,7 +1778,13 @@ for (int i = 1; i <= 3; i++) q.offer(i);
 q.poll();
 q.offer(4);
 System.out.println(q.peek() + " " + q.size());
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+q := []int{1, 2, 3}
+q = q[1:]
+q = append(q, 4)
+fmt.Println(q[0], len(q))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="10-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="10-3" aria-label="標記 10-3 為練過"></label>
@@ -1211,13 +1824,31 @@ for (String s : new String[]{"({[]})", "([)]"}) {
     if (!st.isEmpty()) ok = false;
     System.out.println(ok);
 }
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+pair := map[byte]byte{')': '(', ']': '[', '}': '{'}
+for _, s := range []string{"({[]})", "([)]"} {
+	st := []byte{}
+	ok := true
+	for i := 0; i < len(s); i++ {
+		if need, isClose := pair[s[i]]; !isClose {
+			st = append(st, s[i])
+		} else if len(st) == 0 || st[len(st)-1] != need {
+			ok = false
+			break
+		} else {
+			st = st[:len(st)-1]
+		}
+	}
+	fmt.Println(ok && len(st) == 0)
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="10-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="10-4" aria-label="標記 10-4 為練過"></label>
 <span class="num">10-4</span><h3><code>nums = {1, 3, -1, -3, 5, 3, 6, 7}</code>,<code>k = 3</code>。用雙端佇列求每個長度 k 的滑動視窗最大值，以空白分隔印出。</h3><span class="lv" title="難度">★★★</span></header>
 <div class="exp"><span>預期輸出</span><pre>3 3 5 5 6 7</pre></div>
-<details><summary>提示</summary><p>佇列存索引、由前到後對應的值遞減：新元素進來前從尾端彈掉比它小的，隊首超出視窗就從前端彈掉。C++ <code>deque</code> 用 <code>front</code>/<code>back</code>/<code>pop_front</code>/<code>pop_back</code>;Java <code>ArrayDeque</code> 用 <code>peekFirst</code>/<code>peekLast</code>/<code>pollFirst</code>/<code>pollLast</code>/<code>offerLast</code>。</p></details>
+<details><summary>提示</summary><p>佇列存索引、由前到後對應的值遞減：新元素進來前從尾端彈掉比它小的，隊首超出視窗就從前端彈掉。C++ <code>deque</code> 用 <code>front</code>/<code>back</code>/<code>pop_front</code>/<code>pop_back</code>;Java <code>ArrayDeque</code> 用 <code>peekFirst</code>/<code>peekLast</code>/<code>pollFirst</code>/<code>pollLast</code>/<code>offerLast</code>。</p><!--go--><p class="L go"><b>Go</b>：前端 <code>dq[1:]</code>、尾端 <code>dq[:len(dq)-1]</code> 都是 O(1)。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> nums = {1, 3, -1, -3, 5, 3, 6, 7};
@@ -1247,13 +1878,30 @@ for (int i = 0; i < nums.length; i++) {
     }
 }
 System.out.println(sb);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+nums, k := []int{1, 3, -1, -3, 5, 3, 6, 7}, 3
+dq, res := []int{}, []int{} // dq 存索引
+for i, x := range nums {
+	for len(dq) > 0 && nums[dq[len(dq)-1]] <= x {
+		dq = dq[:len(dq)-1]
+	}
+	dq = append(dq, i)
+	if dq[0] <= i-k {
+		dq = dq[1:]
+	}
+	if i >= k-1 {
+		res = append(res, nums[dq[0]])
+	}
+}
+fmt.Println(strings.Trim(fmt.Sprint(res), "[]"))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t11" data-title="11. 堆積"><h2>11. 堆積 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="11-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="11-1" aria-label="標記 11-1 為練過"></label>
 <span class="num">11-1</span><h3>把 3、1、4、1、5 放進「最大堆積」,依序取出全部，以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>5 4 3 1 1</pre></div>
-<details><summary>提示</summary><p>C++ <code>priority_queue&lt;int&gt;</code> 預設是最大堆積。Java <code>PriorityQueue</code> 預設是最小堆積，最大堆積要傳 <code>Collections.reverseOrder()</code>。</p></details>
+<details><summary>提示</summary><p>C++ <code>priority_queue&lt;int&gt;</code> 預設是最大堆積。Java <code>PriorityQueue</code> 預設是最小堆積，最大堆積要傳 <code>Collections.reverseOrder()</code>。</p><!--go--><p class="L go"><b>Go</b>：<code>Less</code> 寫成 <code>&gt;</code> 就是最大堆積。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 priority_queue<int> pq;
@@ -1275,13 +1923,37 @@ while (!pq.isEmpty()) {
     sb.append(pq.poll());
 }
 System.out.println(sb);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type maxHeap []int
+
+func (h maxHeap) Len() int           { return len(h) }
+func (h maxHeap) Less(i, j int) bool { return h[i] > h[j] }
+func (h maxHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *maxHeap) Push(x any)        { *h = append(*h, x.(int)) }
+func (h *maxHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &maxHeap{3, 1, 4, 1, 5}
+	heap.Init(h)
+	res := []int{}
+	for h.Len() > 0 {
+		res = append(res, heap.Pop(h).(int))
+	}
+	fmt.Println(strings.Trim(fmt.Sprint(res), "[]"))
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>container/heap</code>、<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="11-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="11-2" aria-label="標記 11-2 為練過"></label>
 <span class="num">11-2</span><h3>把 3、1、4、1、5 放進「最小堆積」,依序取出全部，以空白分隔印出。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>1 1 3 4 5</pre></div>
-<details><summary>提示</summary><p>C++ 最小堆積要寫完整三個型別參數 <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>。Java <code>new PriorityQueue&lt;&gt;()</code> 就是最小堆積。</p></details>
+<details><summary>提示</summary><p>C++ 最小堆積要寫完整三個型別參數 <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>。Java <code>new PriorityQueue&lt;&gt;()</code> 就是最小堆積。</p><!--go--><p class="L go"><b>Go</b>：內嵌 <code>sort.IntSlice</code> 可以少寫三個方法。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 priority_queue<int, vector<int>, greater<int>> pq;
@@ -1303,7 +1975,30 @@ while (!pq.isEmpty()) {
     sb.append(pq.poll());
 }
 System.out.println(sb);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type intHeap struct{ sort.IntSlice }
+
+func (h *intHeap) Push(x any) { h.IntSlice = append(h.IntSlice, x.(int)) }
+func (h *intHeap) Pop() any {
+	old := h.IntSlice
+	x := old[len(old)-1]
+	h.IntSlice = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &intHeap{}
+	for _, x := range []int{3, 1, 4, 1, 5} {
+		heap.Push(h, x)
+	}
+	res := []int{}
+	for h.Len() > 0 {
+		res = append(res, heap.Pop(h).(int))
+	}
+	fmt.Println(strings.Trim(fmt.Sprint(res), "[]"))
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>container/heap</code>、<code>fmt</code>、<code>sort</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="11-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="11-3" aria-label="標記 11-3 為練過"></label>
@@ -1336,7 +2031,36 @@ while (!pq.isEmpty()) {
     int[] t = pq.poll();
     System.out.println(t[0] + " " + t[1]);
 }
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type item struct{ dist, node int }
+type minHeap []item
+
+func (h minHeap) Len() int { return len(h) }
+func (h minHeap) Less(i, j int) bool {
+	if h[i].dist != h[j].dist {
+		return h[i].dist < h[j].dist
+	}
+	return h[i].node < h[j].node
+}
+func (h minHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }
+func (h *minHeap) Push(x any)   { *h = append(*h, x.(item)) }
+func (h *minHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &minHeap{{5, 1}, {2, 2}, {9, 3}, {2, 0}}
+	heap.Init(h)
+	for h.Len() > 0 {
+		t := heap.Pop(h).(item)
+		fmt.Println(t.dist, t.node)
+	}
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>container/heap</code>、<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="11-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="11-4" aria-label="標記 11-4 為練過"></label>
@@ -1369,13 +2093,42 @@ while (!pq.isEmpty()) {
     sb.append(pq.poll());
 }
 System.out.println(sb);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type wordHeap []string
+
+func (h wordHeap) Len() int { return len(h) }
+func (h wordHeap) Less(i, j int) bool {
+	if len(h[i]) != len(h[j]) {
+		return len(h[i]) > len(h[j])
+	}
+	return h[i] < h[j]
+}
+func (h wordHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }
+func (h *wordHeap) Push(x any)   { *h = append(*h, x.(string)) }
+func (h *wordHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+func main() {
+	h := &wordHeap{"bb", "a", "ccc", "dd", "e"}
+	heap.Init(h)
+	res := []string{}
+	for h.Len() > 0 {
+		res = append(res, heap.Pop(h).(string))
+	}
+	fmt.Println(strings.Join(res, " "))
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>container/heap</code>、<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t12" data-title="12. 常用演算法函式"><h2>12. 常用演算法函式 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="12-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="12-1" aria-label="標記 12-1 為練過"></label>
 <span class="num">12-1</span><h3><code>a = {4, -7, 2, 9, -1}</code>。印出總和、最大值、最小值、最小值的絕對值(空白分隔)。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>7 9 -7 7</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>accumulate</code>(初值型別決定累加型別，用 <code>0LL</code> 較安全)、<code>*max_element</code>、<code>*min_element</code>、<code>abs</code>。Java 用 <code>Arrays.stream(a).sum()</code>、<code>.max().getAsInt()</code>、<code>Math.abs</code>。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>accumulate</code>(初值型別決定累加型別，用 <code>0LL</code> 較安全)、<code>*max_element</code>、<code>*min_element</code>、<code>abs</code>。Java 用 <code>Arrays.stream(a).sum()</code>、<code>.max().getAsInt()</code>、<code>Math.abs</code>。</p><!--go--><p class="L go"><b>Go</b>：整數沒有內建 abs；<code>math.Abs</code> 只收 float64。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> a = {4, -7, 2, 9, -1};
@@ -1390,13 +2143,22 @@ long sum = Arrays.stream(a).asLongStream().sum();
 int mx = Arrays.stream(a).max().getAsInt();
 int mn = Arrays.stream(a).min().getAsInt();
 System.out.println(sum + " " + mx + " " + mn + " " + Math.abs(mn));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := []int{4, -7, 2, 9, -1}
+sum := 0
+for _, x := range a {
+	sum += x
+}
+mn := slices.Min(a)
+fmt.Println(sum, slices.Max(a), mn, max(mn, -mn)) // 絕對值也可以寫成 max(x, -x)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>slices</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="12-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="12-2" aria-label="標記 12-2 為練過"></label>
 <span class="num">12-2</span><h3>已排序陣列 <code>{1, 3, 3, 3, 5, 8}</code>。印出：第一個 ≥3 的索引、第一個 &gt;3 的索引、3 出現的次數(空白分隔)。</h3><span class="lv" title="難度">★★☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>1 4 3</pre></div>
-<details><summary>提示</summary><p>C++ <code>lower_bound</code>/<code>upper_bound</code> 回傳迭代器，減 <code>begin()</code> 得索引。Java 的 <code>Arrays.binarySearch</code> 遇到重複值不保證回傳第一個，要自己寫二分搜尋。</p></details>
+<details><summary>提示</summary><p>C++ <code>lower_bound</code>/<code>upper_bound</code> 回傳迭代器，減 <code>begin()</code> 得索引。Java 的 <code>Arrays.binarySearch</code> 遇到重複值不保證回傳第一個，要自己寫二分搜尋。</p><!--go--><p class="L go"><b>Go</b>：<code>sort.SearchInts(a, x)</code> 就是 lower_bound。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> a = {1, 3, 3, 3, 5, 8};
@@ -1426,14 +2188,20 @@ public class Main {
         System.out.println(lo + " " + hi + " " + (hi - lo));
     }
 }
-</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := []int{1, 3, 3, 3, 5, 8}
+lo := sort.SearchInts(a, 3)
+hi := sort.SearchInts(a, 3+1)
+fmt.Println(lo, hi, hi-lo)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>sort</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="12-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="12-3" aria-label="標記 12-3 為練過"></label>
 <span class="num">12-3</span><h3><code>v = {3, 1, 3, 2, 1}</code>。先印出 3 在 v 中出現的次數，再把 v 排序並去除重複值後印出。</h3><span class="lv" title="難度">★★☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>2
 1 2 3</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>count</code>;去重要先 <code>sort</code>,再 <code>v.erase(unique(v.begin(), v.end()), v.end())</code>(<code>unique</code> 只把重複值移到後面，不會真的刪)。Java 可用 <code>Arrays.stream(v).distinct().sorted()</code> 或丟進 <code>TreeSet</code>。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>count</code>;去重要先 <code>sort</code>,再 <code>v.erase(unique(v.begin(), v.end()), v.end())</code>(<code>unique</code> 只把重複值移到後面，不會真的刪)。Java 可用 <code>Arrays.stream(v).distinct().sorted()</code> 或丟進 <code>TreeSet</code>。</p><!--go--><p class="L go"><b>Go</b>：<code>slices.Compact</code> 只移除相鄰的重複，要先排序。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> v = {3, 1, 3, 2, 1};
@@ -1447,7 +2215,20 @@ int[] v = {3, 1, 3, 2, 1};
 System.out.println(Arrays.stream(v).filter(x -> x == 3).count());
 int[] u = Arrays.stream(v).distinct().sorted().toArray();
 System.out.println(Arrays.stream(u).mapToObj(String::valueOf).collect(Collectors.joining(" ")));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+v := []int{3, 1, 3, 2, 1}
+cnt := 0
+for _, x := range v {
+	if x == 3 {
+		cnt++
+	}
+}
+fmt.Println(cnt)
+slices.Sort(v)
+v = slices.Compact(v)
+fmt.Println(strings.Trim(fmt.Sprint(v), "[]"))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>slices</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="12-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="12-4" aria-label="標記 12-4 為練過"></label>
@@ -1458,7 +2239,7 @@ bac
 bca
 cab
 cba</pre></div>
-<details><summary>提示</summary><p>C++ 有 <code>next_permutation</code>,搭配 do-while,且字串要先排序。Java 沒有內建，要自己寫：從右找第一個 <code>a[i] &lt; a[i+1]</code>,再從右找第一個大於 <code>a[i]</code> 的交換，最後反轉 i+1 之後的部分。</p></details>
+<details><summary>提示</summary><p>C++ 有 <code>next_permutation</code>,搭配 do-while,且字串要先排序。Java 沒有內建，要自己寫：從右找第一個 <code>a[i] &lt; a[i+1]</code>,再從右找第一個大於 <code>a[i]</code> 的交換，最後反轉 i+1 之後的部分。</p><!--go--><p class="L go"><b>Go</b>：沒有 <code>next_permutation</code>，用回溯；輸入已排序時，產生順序就是字典序。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 string s = "abc";
@@ -1493,7 +2274,30 @@ public class Main {
         } while (nextPermutation(s));
     }
 }
-</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+s := "abc"
+path := []byte{}
+used := make([]bool, len(s))
+var dfs func()
+dfs = func() {
+	if len(path) == len(s) {
+		fmt.Println(string(path))
+		return
+	}
+	for i := range s {
+		if used[i] {
+			continue
+		}
+		used[i] = true
+		path = append(path, s[i])
+		dfs()
+		path = path[:len(path)-1]
+		used[i] = false
+	}
+}
+dfs()
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t13" data-title="13. lambda 與遞迴"><h2>13. lambda 與遞迴 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="13-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="13-1" aria-label="標記 13-1 為練過"></label>
@@ -1510,13 +2314,18 @@ cout << add(3, 4) << " " << square(5) << "\n";
 IntBinaryOperator add = (a, b) -> a + b;
 IntUnaryOperator square = x -> x * x;
 System.out.println(add.applyAsInt(3, 4) + " " + square.applyAsInt(5));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+add := func(a, b int) int { return a + b }
+square := func(x int) int { return x * x }
+fmt.Println(add(3, 4), square(5))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="13-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="13-2" aria-label="標記 13-2 為練過"></label>
 <span class="num">13-2</span><h3><code>a = {1, 2, 3, 4, 5, 6}</code>。寫一個 lambda 處理單一元素：若為偶數就讓外部的計數器加 1、累加器加上該值。對每個元素呼叫後，印出偶數個數與偶數總和。</h3><span class="lv" title="難度">★★☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>3 12</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>[&amp;]</code> 以參照捕捉外部變數才能修改。Java lambda 只能讀取「實際上是 final」的區域變數，不能直接 <code>cnt++</code>;常見做法是用長度 1 的陣列 <code>int[] cnt = {0}</code>。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>[&amp;]</code> 以參照捕捉外部變數才能修改。Java lambda 只能讀取「實際上是 final」的區域變數，不能直接 <code>cnt++</code>;常見做法是用長度 1 的陣列 <code>int[] cnt = {0}</code>。</p><!--go--><p class="L go"><b>Go</b>：Go 的閉包可以直接改外部變數。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> a = {1, 2, 3, 4, 5, 6};
@@ -1541,7 +2350,20 @@ IntConsumer visit = x -> {
 };
 for (int x : a) visit.accept(x);
 System.out.println(cnt[0] + " " + sum[0]);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+cnt, sum := 0, 0
+visit := func(x int) {
+	if x%2 == 0 {
+		cnt++
+		sum += x
+	}
+}
+for _, x := range []int{1, 2, 3, 4, 5, 6} {
+	visit(x)
+}
+fmt.Println(cnt, sum)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="13-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="13-3" aria-label="標記 13-3 為練過"></label>
@@ -1595,7 +2417,40 @@ public class Main {
         System.out.println(fib(50));
     }
 }
-</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+var memo [100]int
+
+func gcd(a, b int) int {
+	if b == 0 {
+		return a
+	}
+	return gcd(b, a%b)
+}
+
+func fact(n int) int {
+	if n <= 1 {
+		return 1
+	}
+	return n * fact(n-1)
+}
+
+func fib(n int) int {
+	if n <= 2 {
+		return 1
+	}
+	if memo[n] == 0 { // 還沒算過
+		memo[n] = fib(n-1) + fib(n-2)
+	}
+	return memo[n]
+}
+
+func main() {
+	fmt.Println(gcd(48, 18))
+	fmt.Println(fact(10))
+	fmt.Println(fib(50))
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="13-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="13-4" aria-label="標記 13-4 為練過"></label>
@@ -1608,7 +2463,7 @@ public class Main {
 {2}
 {3}
 {}</pre></div>
-<details><summary>提示</summary><p>C++ lambda 不能直接呼叫自己，可宣告成 <code>function&lt;void(int)&gt; dfs = [&amp;](int i) { ... dfs(i + 1); ... };</code>。Java lambda 也不能引用自己正在定義的變數，常見做法是先宣告長度 1 的陣列 <code>IntConsumer[] dfs = new IntConsumer[1];</code>,再 <code>dfs[0] = i -&gt; { ... dfs[0].accept(i + 1); ... };</code>(或改寫成 static 方法)。</p></details>
+<details><summary>提示</summary><p>C++ lambda 不能直接呼叫自己，可宣告成 <code>function&lt;void(int)&gt; dfs = [&amp;](int i) { ... dfs(i + 1); ... };</code>。Java lambda 也不能引用自己正在定義的變數，常見做法是先宣告長度 1 的陣列 <code>IntConsumer[] dfs = new IntConsumer[1];</code>,再 <code>dfs[0] = i -&gt; { ... dfs[0].accept(i + 1); ... };</code>(或改寫成 static 方法)。</p><!--go--><p class="L go"><b>Go</b>：遞迴閉包要先 <code>var dfs func(int)</code> 宣告，再指派。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 vector<int> a = {1, 2, 3};
@@ -1642,7 +2497,23 @@ dfs[0] = i -> {
     dfs[0].accept(i + 1);
 };
 dfs[0].accept(0);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+a := []string{"1", "2", "3"}
+cur := []string{}
+var dfs func(i int)
+dfs = func(i int) {
+	if i == len(a) {
+		fmt.Println("{" + strings.Join(cur, ",") + "}")
+		return
+	}
+	cur = append(cur, a[i]) // 選
+	dfs(i + 1)
+	cur = cur[:len(cur)-1] // 不選
+	dfs(i + 1)
+}
+dfs(0)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t14" data-title="14. 鏈結串列與二元樹"><h2>14. 鏈結串列與二元樹 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="14-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="14-1" aria-label="標記 14-1 為練過"></label>
@@ -1689,7 +2560,19 @@ public class Main {
         System.out.println(sb);
     }
 }
-</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type node struct {
+	val  int
+	next *node
+}
+head := &node{1, &node{2, &node{3, nil}}}
+vals := []int{}
+for p := head; p != nil; p = p.next {
+	vals = append(vals, p.val)
+}
+fmt.Println(strings.Trim(fmt.Sprint(vals), "[]"))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="14-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="14-2" aria-label="標記 14-2 為練過"></label>
@@ -1764,7 +2647,36 @@ public class Main {
         System.out.println(sb);
     }
 }
-</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type node struct {
+	val  int
+	next *node
+}
+
+func reverseList(head *node) *node {
+	var prev *node
+	for head != nil {
+		nxt := head.next
+		head.next = prev
+		prev = head
+		head = nxt
+	}
+	return prev
+}
+
+func main() {
+	var head *node
+	for i := 5; i >= 1; i-- { // 從尾巴往前建，每次插在最前面
+		head = &node{i, head}
+	}
+	vals := []int{}
+	for p := reverseList(head); p != nil; p = p.next {
+		vals = append(vals, p.val)
+	}
+	fmt.Println(strings.Trim(fmt.Sprint(vals), "[]"))
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="14-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="14-3" aria-label="標記 14-3 為練過"></label>
@@ -1850,7 +2762,49 @@ public class Main {
         System.out.println(height(root));
     }
 }
-</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type node struct {
+	val         int
+	left, right *node
+}
+
+func insert(root *node, v int) *node {
+	if root == nil {
+		return &node{val: v}
+	}
+	if v < root.val {
+		root.left = insert(root.left, v)
+	} else {
+		root.right = insert(root.right, v)
+	}
+	return root
+}
+
+func inorder(root *node) []int {
+	if root == nil {
+		return nil
+	}
+	res := append(inorder(root.left), root.val)
+	return append(res, inorder(root.right)...)
+}
+
+func height(root *node) int {
+	if root == nil {
+		return 0
+	}
+	return 1 + max(height(root.left), height(root.right))
+}
+
+func main() {
+	var root *node
+	for _, v := range []int{5, 3, 8, 1, 4, 9} {
+		root = insert(root, v)
+	}
+	fmt.Println(strings.Trim(fmt.Sprint(inorder(root)), "[]"))
+	fmt.Println(height(root))
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="14-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="14-4" aria-label="標記 14-4 為練過"></label>
@@ -1858,7 +2812,7 @@ public class Main {
 <div class="exp"><span>預期輸出</span><pre>5
 3 8
 1 4 9</pre></div>
-<details><summary>提示</summary><p>每一輪先記下目前佇列大小 sz,只處理 sz 個節點，就是同一層。C++ 用 <code>queue&lt;TreeNode*&gt;</code>;Java 用 <code>ArrayDeque&lt;TreeNode&gt;</code>,注意 <code>ArrayDeque</code> 不能放 null,子節點要先判斷不是 null 再放。</p></details>
+<details><summary>提示</summary><p>每一輪先記下目前佇列大小 sz,只處理 sz 個節點，就是同一層。C++ 用 <code>queue&lt;TreeNode*&gt;</code>;Java 用 <code>ArrayDeque&lt;TreeNode&gt;</code>,注意 <code>ArrayDeque</code> 不能放 null,子節點要先判斷不是 null 再放。</p><!--go--><p class="L go"><b>Go</b>：每一輪開一個 <code>next</code> 裝下一層，不用記層數。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 #include <bits/stdc++.h>
@@ -1930,13 +2884,52 @@ public class Main {
         }
     }
 }
-</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div>
+</script><p class="note">這題是完整程式，可以直接編譯執行。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+type node struct {
+	val         int
+	left, right *node
+}
+
+func insert(root *node, v int) *node {
+	if root == nil {
+		return &node{val: v}
+	}
+	if v < root.val {
+		root.left = insert(root.left, v)
+	} else {
+		root.right = insert(root.right, v)
+	}
+	return root
+}
+
+func main() {
+	var root *node
+	for _, v := range []int{5, 3, 8, 1, 4, 9} {
+		root = insert(root, v)
+	}
+	for q := []*node{root}; len(q) > 0; {
+		next, vals := []*node{}, []int{}
+		for _, t := range q {
+			vals = append(vals, t.val)
+			if t.left != nil {
+				next = append(next, t.left)
+			}
+			if t.right != nil {
+				next = append(next, t.right)
+			}
+		}
+		fmt.Println(strings.Trim(fmt.Sprint(vals), "[]"))
+		q = next
+	}
+}
+</script><p class="note">已經包含 <code>main</code>，前面補上 <code>package main</code>；需要的 import：<code>fmt</code>、<code>strings</code>。</p></div><!--/go-->
 </details></article></section><section class="cat" id="t15" data-title="15. 位元運算"><h2>15. 位元運算 <span class="cnt"></span></h2>
 <article class="prob drill" data-id="15-1">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="15-1" aria-label="標記 15-1 為練過"></label>
 <span class="num">15-1</span><h3><code>n = 13</code>。印出 n 的二進位中 1 的個數、<code>n &amp; 1</code>、<code>n &gt;&gt; 1</code>、<code>n &lt;&lt; 2</code>(空白分隔)。</h3><span class="lv" title="難度">★☆☆</span></header>
 <div class="exp"><span>預期輸出</span><pre>3 1 6 52</pre></div>
-<details><summary>提示</summary><p>C++ 用 <code>__builtin_popcount</code>(64 位元用 <code>__builtin_popcountll</code>);Java 用 <code>Integer.bitCount</code> / <code>Long.bitCount</code>。</p></details>
+<details><summary>提示</summary><p>C++ 用 <code>__builtin_popcount</code>(64 位元用 <code>__builtin_popcountll</code>);Java 用 <code>Integer.bitCount</code> / <code>Long.bitCount</code>。</p><!--go--><p class="L go"><b>Go</b>：<code>math/bits</code> 的函式收無號整數。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 int n = 13;
@@ -1945,7 +2938,11 @@ cout << __builtin_popcount(n) << " " << (n & 1) << " " << (n >> 1) << " " << (n 
 <div class="L java"><script type="text/plain" class="java">
 int n = 13;
 System.out.println(Integer.bitCount(n) + " " + (n & 1) + " " + (n >> 1) + " " + (n << 2));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+n := 13
+fmt.Println(bits.OnesCount(uint(n)), n&1, n>>1, n<<2)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>math/bits</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="15-2">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="15-2" aria-label="標記 15-2 為練過"></label>
@@ -1953,7 +2950,7 @@ System.out.println(Integer.bitCount(n) + " " + (n & 1) + " " + (n >> 1) + " " + 
 <div class="exp"><span>預期輸出</span><pre>1099511627781
 1
 0</pre></div>
-<details><summary>提示</summary><p>位移的 1 要是 64 位元:C++ <code>1LL &lt;&lt; 40</code>,Java <code>1L &lt;&lt; 40</code>。取第 k 位用 <code>(x &gt;&gt; k) &amp; 1</code>。C++ 運算子優先順序：<code>&amp;</code> 比 <code>==</code> 低，混用時記得加括號。</p></details>
+<details><summary>提示</summary><p>位移的 1 要是 64 位元:C++ <code>1LL &lt;&lt; 40</code>,Java <code>1L &lt;&lt; 40</code>。取第 k 位用 <code>(x &gt;&gt; k) &amp; 1</code>。C++ 運算子優先順序：<code>&amp;</code> 比 <code>==</code> 低，混用時記得加括號。</p><!--go--><p class="L go"><b>Go</b>：<code>int</code> 是 64 位元，直接寫 <code>1 &lt;&lt; 40</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 long long x = (1LL << 40) | 5;
@@ -1966,7 +2963,13 @@ long x = (1L << 40) | 5;
 System.out.println(x);
 System.out.println((x >> 40) & 1);
 System.out.println((x >> 3) & 1);
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+x := 1<<40 | 5
+fmt.Println(x)
+fmt.Println(x >> 40 & 1)
+fmt.Println(x >> 3 & 1)
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="15-3">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="15-3" aria-label="標記 15-3 為練過"></label>
@@ -1979,7 +2982,7 @@ c
 ac
 bc
 abc</pre></div>
-<details><summary>提示</summary><p>外層 <code>for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++)</code>,內層用 <code>mask &gt;&gt; i &amp; 1</code> 判斷第 i 個元素有沒有選。</p></details>
+<details><summary>提示</summary><p>外層 <code>for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++)</code>,內層用 <code>mask &gt;&gt; i &amp; 1</code> 判斷第 i 個元素有沒有選。</p><!--go--><p class="L go"><b>Go</b>：Go 的位元運算優先於 <code>==</code>，不用加括號。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 string c = "abc";
@@ -1998,7 +3001,22 @@ for (int mask = 0; mask < (1 << n); mask++) {
     for (int i = 0; i < n; i++) if ((mask >> i & 1) == 1) s.append(c.charAt(i));
     System.out.println(s.length() == 0 ? "-" : s.toString());
 }
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+s := "abc"
+for mask := 0; mask < 1<<len(s); mask++ {
+	sub := ""
+	for i := range s {
+		if mask>>i&1 == 1 {
+			sub += string(s[i])
+		}
+	}
+	if sub == "" {
+		sub = "-"
+	}
+	fmt.Println(sub)
+}
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>。</p></div><!--/go-->
 </details></article>
 <article class="prob drill" data-id="15-4">
 <header><label class="solved" title="標記為練過"><input type="checkbox" data-solved="15-4" aria-label="標記 15-4 為練過"></label>
@@ -2008,7 +3026,7 @@ for (int mask = 0; mask < (1 << n); mask++) {
 4
 8
 2</pre></div>
-<details><summary>提示</summary><p>Java 有 <code>&gt;&gt;&gt;</code>(邏輯右移),C++ 沒有，要先轉成 <code>unsigned</code> 再 <code>&gt;&gt;</code>。lowbit 是 <code>x &amp; -x</code>,去掉最低位 1 是 <code>x &amp; (x - 1)</code>。尾端 0 的個數:C++ <code>__builtin_ctz</code>(x 為 0 時未定義),Java <code>Integer.numberOfTrailingZeros</code>。Java 的 <code>if (x &amp; 1)</code> 編譯不過，要寫 <code>(x &amp; 1) != 0</code>。</p></details>
+<details><summary>提示</summary><p>Java 有 <code>&gt;&gt;&gt;</code>(邏輯右移),C++ 沒有，要先轉成 <code>unsigned</code> 再 <code>&gt;&gt;</code>。lowbit 是 <code>x &amp; -x</code>,去掉最低位 1 是 <code>x &amp; (x - 1)</code>。尾端 0 的個數:C++ <code>__builtin_ctz</code>(x 為 0 時未定義),Java <code>Integer.numberOfTrailingZeros</code>。Java 的 <code>if (x &amp; 1)</code> 編譯不過，要寫 <code>(x &amp; 1) != 0</code>。</p><!--go--><p class="L go"><b>Go</b>：沒有 <code>&gt;&gt;&gt;</code>，邏輯右移要先轉成 <code>uint32</code>。</p><!--/go--></details>
 <details class="sol"><summary>參考答案</summary>
 <div class="L cpp"><script type="text/plain" class="cpp">
 int x = -8;
@@ -2027,11 +3045,21 @@ int y = 12;
 System.out.println(y & -y);
 System.out.println(y & (y - 1));
 System.out.println(Integer.numberOfTrailingZeros(y));
-</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div>
+</script><p class="note">答案是放在 main 裡面的程式本體；自己練習時記得加上 import 和 class Main / main 外框。</p></div><!--go-->
+<div class="L go"><script type="text/plain" class="go">
+x := int32(-8)
+fmt.Println(x >> 1)
+fmt.Println(uint32(x) >> 1) // 邏輯右移
+y := 12
+fmt.Println(y & -y)
+fmt.Println(y & (y - 1))
+fmt.Println(bits.TrailingZeros(uint(y)))
+</script><p class="note">放在 <code>func main() { }</code> 裡面執行；需要的 import：<code>fmt</code>、<code>math/bits</code>。</p></div><!--/go-->
 </details></article></section>
 </main></div>
 <script>
 (function () {
+  const LANGS = ["cpp", "java", "go"];
   const WORDS = {
     cpp: {
       ty: "int long double float char bool void auto size_t string vector map set multiset multimap unordered_map unordered_set pair tuple queue stack deque priority_queue function greater less stringstream ListNode TreeNode DSU",
@@ -2040,6 +3068,10 @@ System.out.println(Integer.numberOfTrailingZeros(y));
     java: {
       ty: "int long double float char boolean byte short void var String Integer Long Character Boolean Double Object List ArrayList Map HashMap TreeMap Set HashSet TreeSet Deque ArrayDeque Queue PriorityQueue Arrays Collections Math StringBuilder Scanner BufferedReader InputStreamReader PrintWriter BufferedWriter OutputStreamWriter StringTokenizer Comparator IntPredicate IntBinaryOperator IntUnaryOperator System ListNode TreeNode DSU Point",
       kw: "public private protected static final class record new return if else for while do break continue true false null import throws throw try catch this extends implements interface switch case default instanceof super"
+    },
+    go: {
+      ty: "int int8 int16 int32 int64 uint uint8 uint32 uint64 float64 bool byte rune string error any map ListNode TreeNode Node DSU",
+      kw: "package import func return if else for range break continue switch case default type struct interface var const true false nil make append len cap copy delete min max clear new panic defer goto fallthrough"
     }
   };
   const SETS = {};
@@ -2049,7 +3081,7 @@ System.out.println(Integer.numberOfTrailingZeros(y));
   function highlight(src, lang, wrap) {
     if (wrap === "shell") return esc(src);
     const S = SETS[lang];
-    const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[^\n]*)|(\b0[xX][0-9a-fA-F_]+(?:LL|ll|L)?\b|\b\d[\d_.]*(?:e\d+)?(?:LL|ll|ULL|L|u|U)?\b)|([A-Za-z_]\w*)/gm;
+    const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`[^`]*`)|(^[ \t]*#[^\n]*)|(\b0[xX][0-9a-fA-F_]+(?:LL|ll|L)?\b|\b\d[\d_.]*(?:e\d+)?(?:LL|ll|ULL|L|u|U)?\b)|([A-Za-z_]\w*)/gm;
     let out = "", last = 0, m;
     while ((m = re.exec(src))) {
       out += esc(src.slice(last, m.index));
@@ -2066,8 +3098,8 @@ System.out.println(Integer.numberOfTrailingZeros(y));
     return out + esc(src.slice(last));
   }
 
-  document.querySelectorAll('script[type="text/plain"].cpp, script[type="text/plain"].java').forEach(node => {
-    const lang = node.classList.contains("java") ? "java" : "cpp";
+  document.querySelectorAll('script[type="text/plain"].cpp, script[type="text/plain"].java, script[type="text/plain"].go').forEach(node => {
+    const lang = LANGS.find(l => node.classList.contains(l));
     const src = node.textContent.replace(/^\n+|\s+$/g, "");
     const box = document.createElement("div");
     box.className = "codebox";
@@ -2104,7 +3136,7 @@ System.out.println(Integer.numberOfTrailingZeros(y));
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a || !/^[\w-]+\.html(#|$)/.test(a.getAttribute("href"))) return;
     const u = new URL(a.getAttribute("href"), location.href);
-    u.searchParams.set("lang", document.body.classList.contains("lang-java") ? "java" : "cpp");
+    u.searchParams.set("lang", LANGS.find(l => document.body.classList.contains("lang-" + l)) || "cpp");
     a.href = u.href;
   }, true);
 
@@ -2112,17 +3144,19 @@ System.out.println(Integer.numberOfTrailingZeros(y));
   const LANG_KEY = "leetcode-handbook-lang", KEY = "leetcode-drills-done";
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const qs = new URLSearchParams(location.search).get("lang");
-  function applyLang(l) { store.set(LANG_KEY, l); document.body.classList.toggle("lang-java", l === "java");
-    document.querySelectorAll(".switch button").forEach(b => b.classList.toggle("on", b.dataset.lang === l)); }
+  function applyLang(l) { store.set(LANG_KEY, l); LANGS.forEach(x => document.body.classList.toggle("lang-" + x, x === l));
+    document.querySelectorAll(".switch button").forEach(b => b.classList.toggle("on", b.dataset.lang === l)); refresh(); }
   document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
-  applyLang((qs === "java" || qs === "cpp") ? qs : (store.get(LANG_KEY) === "java" ? "java" : "cpp"));
   let done = {}; try { done = JSON.parse(store.get(KEY) || "{}"); } catch (e) {}
-  const cards = [...document.querySelectorAll(".drill")], secs = [...document.querySelectorAll("main section")];
+  const secs = [...document.querySelectorAll("main section")];
   const toc = document.getElementById("toc"), links = {};
   secs.forEach(s => { const a = document.createElement("a"); a.href = "#" + s.id;
     a.innerHTML = '<span class="dot"></span><span class="t"></span><span class="c"></span>'; a.querySelector(".t").textContent = s.dataset.title;
     const li = document.createElement("li"); li.appendChild(a); toc.appendChild(li); links[s.id] = a; });
   function refresh() {
+    const isGo = document.body.classList.contains("lang-go"), show = s => isGo || !s.classList.contains("go");
+    secs.forEach(s => links[s.id].parentElement.classList.toggle("hide", !show(s)));   // Go 專屬題只在選 Go 時出現、計入進度
+    const cards = [...document.querySelectorAll(".drill")].filter(c => show(c.closest("section")));
     let n = 0; cards.forEach(c => { const on = !!done[c.dataset.id]; c.classList.toggle("is-solved", on); if (on) n++; });
     secs.forEach(s => { const cs = [...s.querySelectorAll(".drill")]; if (!cs.length) return; const d = cs.filter(c => done[c.dataset.id]).length;
       links[s.id].querySelector(".c").textContent = d + "/" + cs.length; links[s.id].classList.toggle("done", d === cs.length);
@@ -2132,7 +3166,7 @@ System.out.println(Integer.numberOfTrailingZeros(y));
   }
   document.querySelectorAll("input[data-solved]").forEach(cb => { cb.checked = !!done[cb.dataset.solved];
     cb.addEventListener("change", () => { if (cb.checked) done[cb.dataset.solved] = true; else delete done[cb.dataset.solved]; store.set(KEY, JSON.stringify(done)); refresh(); }); });
-  refresh();
+  applyLang([qs, store.get(LANG_KEY)].find(l => LANGS.includes(l)) || "cpp");
   const cq = document.getElementById("cq");
   function filterCheat() {
     const k = cq.value.trim().toLowerCase();

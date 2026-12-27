@@ -1,0 +1,80 @@
+64 位元整數 | var x int | <code>int</code> 在 64 位元平台就是 64 位元
+整數極值 | math.MaxInt32 / math.MaxInt
+乘法防溢位 | a * b（int）；int(a) * int(b)（int32） | 用 <code>int</code> 就不必特別處理
+非負餘數 | ((x % m) + m) % m
+加速輸入輸出 | in := bufio.NewReader(os.Stdin)
+讀一個整數 | fmt.Fscan(in, &n) | 變數前要加 <code>&amp;</code>
+讀整行 | sc := bufio.NewScanner(os.Stdin); sc.Scan(); s := sc.Text() | 單行超過 64KB 要先 <code>sc.Buffer(...)</code>
+讀到檔案結尾 | for { if _, err := fmt.Fscan(in, &x); err != nil { break } ... }
+快速輸出 | out := bufio.NewWriter(os.Stdout); defer out.Flush(); fmt.Fprintln(out, x) | 忘了 <code>Flush</code> 不會有輸出
+格式化小數 | fmt.Printf("%.3f\n", x)
+長度 | len(s) | 是位元組數；含中文要 <code>len([]rune(s))</code>
+取第 i 個字元 | s[i] | 型別是 <code>byte</code>，字串不可變，要改先轉 <code>[]byte</code>
+取子字串 | s[l:r] | 左閉右開
+比較內容 | a == b / a < b
+尋找子字串 | strings.Contains(s, t) / strings.Index(s, t) != -1
+數字 ⇄ 字串 | strconv.Itoa(x) / x, _ := strconv.Atoi(s) | <code>string(65)</code> 是 <code>"A"</code>
+逐字元接字串 | var sb strings.Builder; sb.WriteByte(c); sb.String()
+依分隔字元切割 | strings.Split(s, ",") / strings.Fields(s) | <code>Split</code> 保留所有空字串；<code>Fields</code> 依空白切並忽略空的
+字元判斷與大小寫 | c >= '0' && c <= '9' / strings.ToUpper(s) | 也可用 <code>unicode.IsDigit(r)</code>
+固定長度陣列 | a := make([]int, n) / var a [26]int | 初值都是 0；<code>[26]int</code> 的長度必須是常數
+填入初值 | for i := range a { a[i] = -1 }
+二維陣列 | g := make([][]int, n); for i := range g { g[i] = make([]int, m) }
+動態陣列加入 | v = append(v, x) | 一定要接回來
+刪除索引 i | v = append(v[:i], v[i+1:]...) / v = slices.Delete(v, i, i+1)
+複製區間 [l, r) | b := slices.Clone(a[l:r]) | <code>b := a[l:r]</code> 會共用底層陣列
+升冪排序 | slices.Sort(a) / sort.Ints(a)
+降冪排序 | sort.Sort(sort.Reverse(sort.IntSlice(a)))
+自訂比較 | sort.Slice(v, func(i, j int) bool { return v[i].k < v[j].k }) | <code>i</code>、<code>j</code> 是索引
+多鍵排序 | if v[i].a != v[j].a { return v[i].a < v[j].a }; return v[i].b < v[j].b
+穩定排序 | sort.SliceStable(v, less) | <code>sort.Slice</code> 不穩定
+二元組 | type P struct{ a, b int } / p := [2]int{1, 2}
+多欄位組 | type T struct { a int; b string; c float64 }
+拆開欄位 | a, b := p.a, p.b | 函式可以直接回傳多個值
+當雜湊表的 key | map[P]int / map[[2]int]int | slice 不能當 key
+宣告 | m := map[string]int{} | <code>var m map[string]int</code> 是 nil，寫入會 panic
+計數加一 | m[k]++
+取值(預設值) | m[k] | 不存在時回傳零值，不會插入
+是否存在 | if v, ok := m[k]; ok { ... }
+走訪 | for k, v := range m { ... }
+沒有就建立 | m[k] = append(m[k], x)
+雜湊集合 | s := map[int]bool{}; s[x] = true; if s[x] { ... } | 刪除用 <code>delete(s, x)</code>
+包裝型別比較 | a == b | 沒有包裝型別
+有序對照表／集合 | map + 排序後的 key / 有序 slice | 標準函式庫沒有
+最小／最大 | s[0] / s[len(s)-1]（有序 slice）
+≥ x 的最小值 | i := sort.SearchInts(s, x); s[i] | 先檢查 <code>i &lt; len(s)</code>
+> x 的最小值 | i := sort.SearchInts(s, x+1); s[i]
+≤ x 的最大值 | i := sort.SearchInts(s, x+1) - 1; s[i] | 先檢查 <code>i &gt;= 0</code>
+< x 的最大值 | i := sort.SearchInts(s, x) - 1; s[i]
+可重複集合 | s = slices.Insert(s, sort.SearchInts(s, x), x) | 插入 O(n)
+只刪一個 x | i := sort.SearchInts(s, x); s = slices.Delete(s, i, i+1)
+堆疊 | st = append(st, x); st[len(st)-1]; st = st[:len(st)-1]
+佇列 | q = append(q, x); q[0]; q = q[1:]
+雙端佇列 | d = append(d, x) / d[1:] / d[:len(d)-1] / d[0] / d[len(d)-1] | 從前端加入是 O(n)
+是否為空／大小 | len(q) == 0 / len(q)
+最大堆積 | container/heap，Less 寫成 h[i] > h[j]
+最小堆積 | container/heap，Less 寫成 h[i] < h[j] | 要自己寫五個方法，見手冊 11 章
+放入／看頂端／取出 | heap.Push(h, x); (*h)[0]; heap.Pop(h).(int) | 不是 <code>h.Push(x)</code>
+(距離, 節點) 最小堆積 | type item struct{ dist, node int }，Less 比 h[i].dist < h[j].dist
+自訂比較 | func (h H) Less(i, j int) bool { ... } | 和排序同義
+最大／最小 | max(a, b, c) / min(a, b) | Go 1.21 起內建；<code>math.Max</code> 只收 float64
+陣列最大值 | slices.Max(a)
+總和 | for _, x := range a { sum += x }
+二分搜尋索引 | sort.SearchInts(a, x) / sort.Search(n, func(i int) bool { return a[i] >= x })
+反轉 | slices.Reverse(a)
+排序後去重 | slices.Sort(v); v = slices.Compact(v)
+最大公因數 | for b != 0 { a, b = b, a%b }
+宣告 lambda | f := func(x int) int { return x * 2 }
+呼叫 | f(3)
+捕捉外部變數 | 直接讀寫外部變數
+遞迴 lambda | var f func(int) int; f = func(n int) int { if n <= 1 { return 1 }; return n * f(n-1) } | 要先宣告再指派
+節點定義 | type Node struct { Val int; Next *Node }
+建立節點與存取 | p := &Node{Val: 1}; p.Val | 指標也用 <code>.</code>
+空指標 | nil，判斷 if p == nil
+遞迴修改子樹 | root.Left = insert(root.Left, v)
+1 的個數 | bits.OnesCount(uint(x))
+64 位元位移 | 1 << k
+取第 k 位 | x >> k & 1 | <code>&amp;</code> 優先於 <code>==</code>，不用括號
+lowbit／去掉最低位 1 | x & -x / x & (x - 1) | 取反是 <code>^x</code>
+邏輯右移 | uint32(x) >> k（x 是 int32）
+轉二進位字串 | strconv.FormatInt(int64(x), 2) | 或 <code>fmt.Sprintf("%b", x)</code>

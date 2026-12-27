@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新手路線：四週刷題計畫</title>
+<style>
+:root{
+  --bg:#fafaf7; --panel:#ffffff; --text:#1f2328; --muted:#5f6670; --line:#e3e3dc;
+  --accent:#2d6cdf; --code-bg:#f3f4f1; --kw:#a3289a; --ty:#1f6f8b; --str:#2e7d32; --num:#b35c00; --com:#8a8f98; --pp:#c0392b;
+  --tip-bg:#eef5ff; --tip-line:#2d6cdf; --warn-bg:#fff4e8; --warn-line:#d9822b; --ok:#2e7d32;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181c; --panel:#1d2026; --text:#e6e6e3; --muted:#9aa1ab; --line:#30343b;
+    --accent:#7aa7ff; --code-bg:#23272e; --kw:#e38ce0; --ty:#6cc4e0; --str:#8fd48f; --num:#f0a35e; --com:#7d848e; --pp:#ff8a7a;
+    --tip-bg:#1d2a40; --tip-line:#7aa7ff; --warn-bg:#3a2a18; --warn-line:#f0a35e; --ok:#8fd48f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 14px}
+nav h1{font-size:18px;margin:0 0 4px}
+nav .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+nav .progress{font-size:13px;color:var(--muted);margin-bottom:6px}
+nav .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+nav .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+nav ol{list-style:none;padding:0;margin:0}
+nav li a{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px}
+nav li a:hover{background:var(--code-bg)}
+nav li a.active{background:var(--tip-bg);color:var(--accent)}
+nav li a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+nav li a.done .dot{background:var(--ok);border-color:var(--ok)}
+main{padding:32px 40px 80px;max-width:920px}
+section{padding-top:12px;margin-bottom:44px}
+h2{font-size:24px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:8px 0}
+.lead{color:var(--muted)}
+code{font-family:"Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font:14px/1.6 "Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace}
+.codebox pre code{background:none;padding:0;font-size:inherit}
+.codebox button{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--muted);cursor:pointer;opacity:.7}
+.codebox button:hover{opacity:1}
+.kw{color:var(--kw)} .ty{color:var(--ty)} .str{color:var(--str)} .num{color:var(--num)} .com{color:var(--com);font-style:italic} .pp{color:var(--pp)}
+.tip,.warn{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:14px 0}
+.tip{background:var(--tip-bg);border-color:var(--tip-line)}
+.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.tip b:first-child,.warn b:first-child{margin-right:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg)}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--panel)}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.done-row{margin-top:18px}
+.done-row label{cursor:pointer;color:var(--muted);font-size:14px;user-select:none}
+.done-row input{transform:scale(1.15);margin-right:6px;vertical-align:-1px}
+ul.compact{margin:6px 0;padding-left:22px}
+ul.compact li{margin:3px 0}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  main{padding:20px 16px 60px}
+}
+.hide{display:none!important}
+.L.java{display:none}
+body.lang-java .L.cpp{display:none}
+body.lang-java .L.java{display:block}
+.L.go{display:none}
+body.lang-go .L.cpp{display:none}
+body.lang-go .L.go{display:block}
+.switch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.switch button{flex:1;padding:7px 0;border:0;background:var(--panel);color:var(--muted);font:600 14px/1 inherit;cursor:pointer}
+.switch button.on{background:var(--accent);color:#fff}
+code,pre,.codebox pre{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+@media (prefers-color-scheme: dark){.switch button.on{color:#111}}
+main{min-width:0}
+@media (max-width:860px){table{display:block;overflow-x:auto}}
+.day{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 18px;margin:12px 0}
+.day.fin{border-color:var(--ok)}
+.day h3{margin:0 0 6px} .day h3 small{font-weight:400;color:var(--muted);margin-left:6px}
+.day ul{list-style:none;margin:0;padding:0} .day li{padding:4px 0}
+.day a{color:var(--accent)} .day label{cursor:pointer}
+.day input{transform:scale(1.15);vertical-align:-1px;margin:0 8px 0 2px}
+.k{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:8px}
+.day .gt{margin:2px 0 0 72px;width:fit-content;max-width:calc(100% - 72px);font-size:13px;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:14px;margin:6px 0 0}
+.badge{font-size:12px;padding:2px 9px;border-radius:10px;font-weight:600}
+.badge.easy{background:#e3f4e6;color:#1e7b34}.badge.mid{background:#fff1dc;color:#a35a00}
+@media (prefers-color-scheme: dark){.badge.easy{background:#1d3a24;color:#8fd48f}.badge.mid{background:#3d2e16;color:#f0b35e}}
+nav li a .c{margin-left:auto;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h1>新手路線</h1>
+  <div class="sub"><a href="index.html" style="color:var(--accent)">學習地圖</a> · <a href="leetcode-top100.html" style="color:var(--accent)">熱題 100</a> · <a href="algorithm-visual.html" style="color:var(--accent)">圖解演算法</a></div>
+  <div class="switch" role="group" aria-label="切換語言"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="go">Go</button></div>
+  <div class="progress" id="progText"></div>
+  <div class="bar"><i id="progBar"></i></div>
+  <ol id="toc"></ol>
+</nav>
+<main>
+<section id="how" data-title="開始之前">
+<h2>四週刷題計畫</h2>
+<p class="lead">給會寫一點程式、剛開始刷題的人。每週 5 天，共 20 天、26 題：先做完熱題 100 的 20 題簡單題，再接 6 題中等題。</p>
+<h3>每一題這樣做</h3>
+<ol>
+<li>看完題目大意，先用自己的話說一次，再拿一組小例子手算。</li>
+<li>先想最笨的解法。能寫出會動的暴力解，就已經成功一半。</li>
+<li>卡住 20～30 分鐘就打開「解題思路」。看完<b>關掉</b>，再自己寫。</li>
+<li>通過後對照解答，記下一件學到的事。隔兩三天再重寫一次。</li>
+</ol>
+<div class="tip"><b>進度不用趕</b>一天的份量做不完，就分兩天做。跳過的題目過幾天再回來，常常就想通了。勾選的進度會和熱題 100、圖解演算法、語法手冊同步。</div>
+<div class="tip L go"><b>用 Go 練習</b>把 <a href="https://github.com/fantasybluz/leetcode-study" style="color:var(--accent)">repo</a> 抓到本機，在 <code>go/</code> 目錄打開 <code>practice/top100/</code> 裡的檔案寫解法，再執行題目下方的指令檢查對錯。</div>
+</section>
+
+<section id="w1" data-title="第 1 週：語法暖身、陣列與雜湊">
+<h2>第 1 週：語法暖身、陣列與雜湊</h2>
+<p class="lead">這週的目標：看到題目能把基本語法寫出來，不用一直查。</p>
+<div class="day"><h3>第 1 天 <small>先認識語法</small></h3><ul><li class="L go"><label><input type="checkbox" data-store="handbook" data-key="gofluent"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#gofluent">手冊 ★ Go 必熟語法</a></li><li><label><input type="checkbox" data-store="handbook" data-key="s1"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#s1">手冊 1. 程式骨架</a></li><li><label><input type="checkbox" data-store="handbook" data-key="s2"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#s2">手冊 2. 型別與溢位</a></li><li><label><input type="checkbox" data-store="beginner-path-done" data-key="t2"><span class="k">練習</span></label><a href="syntax-drills.html#t2">語法練習本 2. 型別與溢位</a>（4 題）</li></ul></div>
+<div class="day"><h3>第 2 天 <small>字串與陣列</small></h3><ul><li><label><input type="checkbox" data-store="handbook" data-key="s4"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#s4">手冊 4. 字串</a></li><li><label><input type="checkbox" data-store="handbook" data-key="s5"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#s5">手冊 5. 陣列</a></li><li><label><input type="checkbox" data-store="beginner-path-done" data-key="t4"><span class="k">練習</span></label><a href="syntax-drills.html#t4">語法練習本 4. 字串</a>（4 題）</li><li><label><input type="checkbox" data-store="beginner-path-done" data-key="t5"><span class="k">練習</span></label><a href="syntax-drills.html#t5">語法練習本 5. 陣列與動態陣列</a>（4 題）</li></ul></div>
+<div class="day"><h3>第 3 天 <small>雜湊表</small></h3><ul><li><label><input type="checkbox" data-store="handbook" data-key="s8"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#s8">手冊 8. 雜湊表</a></li><li><label><input type="checkbox" data-store="beginner-path-done" data-key="t8"><span class="k">練習</span></label><a href="syntax-drills.html#t8">語法練習本 8. 雜湊表</a>（4 題）</li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="1"><span class="k">寫題</span></label><a href="leetcode-top100.html#p1">1. 兩數之和</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0001_two_sum</code></li></ul><p class="note">第一題就是「兩數之和」：先用兩層迴圈寫對，再改用雜湊表。</p></div>
+<div class="day"><h3>第 4 天 <small>雙指標</small></h3><ul><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="two"><span class="k">看圖</span></label><a href="algorithm-visual.html#two">雙指標</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="283"><span class="k">寫題</span></label><a href="leetcode-top100.html#p283">283. 移動零</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0283_move_zeroes</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="121"><span class="k">寫題</span></label><a href="leetcode-top100.html#p121">121. 買賣股票的最佳時機</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0121_best_time_to_buy_and_sell_stock</code></li></ul><p class="note">121 題的重點是一邊走、一邊記住目前看過的最低價。</p></div>
+<div class="day"><h3>第 5 天 <small>計數與小技巧</small></h3><ul><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="169"><span class="k">寫題</span></label><a href="leetcode-top100.html#p169">169. 多數元素</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0169_majority_element</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="118"><span class="k">寫題</span></label><a href="leetcode-top100.html#p118">118. 楊輝三角</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0118_pascals_triangle</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="136"><span class="k">寫題</span></label><a href="leetcode-top100.html#p136">136. 只出現一次的數字</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0136_single_number</code></li></ul><p class="note">136 題的解法很巧妙，想不到很正常，看懂就好。</p></div>
+</section>
+
+<section id="w2" data-title="第 2 週：二分、堆疊、鏈結串列">
+<h2>第 2 週：二分、堆疊、鏈結串列</h2>
+<p class="lead">這週的目標：看得懂指標怎麼移動，能自己畫圖推演。</p>
+<div class="day"><h3>第 6 天 <small>二分搜尋</small></h3><ul><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="bin"><span class="k">看圖</span></label><a href="algorithm-visual.html#bin">二分搜尋</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="35"><span class="k">寫題</span></label><a href="leetcode-top100.html#p35">35. 搜尋插入位置</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0035_search_insert_position</code></li></ul><p class="note">每次都用同一套寫法：[lo, hi)、lo < hi、hi = mid、lo = mid + 1。</p></div>
+<div class="day"><h3>第 7 天 <small>堆疊</small></h3><ul><li><label><input type="checkbox" data-store="handbook" data-key="s10"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#s10">手冊 10. 堆疊與佇列</a></li><li><label><input type="checkbox" data-store="beginner-path-done" data-key="t10"><span class="k">練習</span></label><a href="syntax-drills.html#t10">語法練習本 10. 堆疊／佇列／雙端佇列</a>（4 題）</li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="20"><span class="k">寫題</span></label><a href="leetcode-top100.html#p20">20. 有效的括號</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0020_valid_parentheses</code></li></ul></div>
+<div class="day"><h3>第 8 天 <small>鏈結串列</small></h3><ul><li><label><input type="checkbox" data-store="handbook" data-key="s14"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#s14">手冊 14. 鏈結串列與二元樹</a></li><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="rev"><span class="k">看圖</span></label><a href="algorithm-visual.html#rev">反轉鏈結串列</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="206"><span class="k">寫題</span></label><a href="leetcode-top100.html#p206">206. 反轉鏈結串列</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0206_reverse_linked_list</code></li></ul><p class="note">動手前先在紙上畫三個節點，把箭頭一條一條改掉。</p></div>
+<div class="day"><h3>第 9 天 <small>兩條串列</small></h3><ul><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="21"><span class="k">寫題</span></label><a href="leetcode-top100.html#p21">21. 合併兩個有序鏈結串列</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0021_merge_two_sorted_lists</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="160"><span class="k">寫題</span></label><a href="leetcode-top100.html#p160">160. 相交鏈結串列</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0160_intersection_of_two_linked_lists</code></li></ul></div>
+<div class="day"><h3>第 10 天 <small>快慢指標</small></h3><ul><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="cyc"><span class="k">看圖</span></label><a href="algorithm-visual.html#cyc">快慢指標找環</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="141"><span class="k">寫題</span></label><a href="leetcode-top100.html#p141">141. 環形鏈結串列</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0141_linked_list_cycle</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="234"><span class="k">寫題</span></label><a href="leetcode-top100.html#p234">234. 回文鏈結串列</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0234_palindrome_linked_list</code></li></ul><p class="note">234 題會用到前面的「反轉」和「找中點」。</p></div>
+</section>
+
+<section id="w3" data-title="第 3 週：遞迴與二元樹">
+<h2>第 3 週：遞迴與二元樹</h2>
+<p class="lead">這週的目標：相信遞迴：只想「這個節點要做什麼」，子樹交給遞迴處理。</p>
+<div class="day"><h3>第 11 天 <small>遞迴與走訪</small></h3><ul><li><label><input type="checkbox" data-store="handbook" data-key="s13"><span class="k">閱讀</span></label><a href="leetcode-handbook.html#s13">手冊 13. 遞迴</a></li><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="tree"><span class="k">看圖</span></label><a href="algorithm-visual.html#tree">二元樹走訪</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="94"><span class="k">寫題</span></label><a href="leetcode-top100.html#p94">94. 二元樹的中序走訪</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0094_binary_tree_inorder_traversal</code></li></ul></div>
+<div class="day"><h3>第 12 天 <small>樹的基本題</small></h3><ul><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="104"><span class="k">寫題</span></label><a href="leetcode-top100.html#p104">104. 二元樹的最大深度</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0104_maximum_depth_of_binary_tree</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="226"><span class="k">寫題</span></label><a href="leetcode-top100.html#p226">226. 翻轉二元樹</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0226_invert_binary_tree</code></li></ul><p class="note">這兩題程式都很短，重點是說得出每一行在做什麼。</p></div>
+<div class="day"><h3>第 13 天 <small>同時看左右子樹</small></h3><ul><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="101"><span class="k">寫題</span></label><a href="leetcode-top100.html#p101">101. 對稱二元樹</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0101_symmetric_tree</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="543"><span class="k">寫題</span></label><a href="leetcode-top100.html#p543">543. 二元樹的直徑</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0543_diameter_of_binary_tree</code></li></ul></div>
+<div class="day"><h3>第 14 天 <small>建樹與層序</small></h3><ul><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="108"><span class="k">寫題</span></label><a href="leetcode-top100.html#p108">108. 將有序陣列轉換為二元搜尋樹</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0108_sorted_array_to_bst</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="102"><span class="k">寫題</span></label><a href="leetcode-top100.html#p102">102. 二元樹的層序走訪</a> <span class="badge mid">中等</span><code class="gt L go">go test ./practice/top100/p0102_binary_tree_level_order_traversal</code></li></ul><p class="note">102 題是第一題中等題，用圖解頁的「層序」模式對照著寫。</p></div>
+<div class="day"><h3>第 15 天 <small>複習日</small></h3><ul><li><label><input type="checkbox" data-store="beginner-path-done" data-key="1"><span class="k">複習</span></label>重寫三題</li></ul><p class="note">從前三週挑三題最卡的，不看答案重寫一次。寫得出來才算學會。</p></div>
+</section>
+
+<section id="w4" data-title="第 4 週：進入中等題">
+<h2>第 4 週：進入中等題</h2>
+<p class="lead">這週的目標：認得出題型，知道該套哪個模板。</p>
+<div class="day"><h3>第 16 天 <small>滑動視窗</small></h3><ul><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="win"><span class="k">看圖</span></label><a href="algorithm-visual.html#win">滑動視窗</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="3"><span class="k">寫題</span></label><a href="leetcode-top100.html#p3">3. 無重複字元的最長子字串</a> <span class="badge mid">中等</span><code class="gt L go">go test ./practice/top100/p0003_longest_substring_without_repeating</code></li></ul></div>
+<div class="day"><h3>第 17 天 <small>動態規劃入門</small></h3><ul><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="coin"><span class="k">看圖</span></label><a href="algorithm-visual.html#coin">動態規劃（一維）：零錢兌換</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="70"><span class="k">寫題</span></label><a href="leetcode-top100.html#p70">70. 爬樓梯</a> <span class="badge easy">簡單</span><code class="gt L go">go test ./practice/top100/p0070_climbing_stairs</code></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="198"><span class="k">寫題</span></label><a href="leetcode-top100.html#p198">198. 打家劫舍</a> <span class="badge mid">中等</span><code class="gt L go">go test ./practice/top100/p0198_house_robber</code></li></ul><p class="note">先說出 dp[i] 代表什麼，再開始寫程式。</p></div>
+<div class="day"><h3>第 18 天 <small>網格搜尋</small></h3><ul><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="bfs"><span class="k">看圖</span></label><a href="algorithm-visual.html#bfs">BFS 廣度優先搜尋</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="200"><span class="k">寫題</span></label><a href="leetcode-top100.html#p200">200. 島嶼數量</a> <span class="badge mid">中等</span><code class="gt L go">go test ./practice/top100/p0200_number_of_islands</code></li></ul><p class="note">用 BFS 或 DFS 都可以，重點是走過的格子要標記。</p></div>
+<div class="day"><h3>第 19 天 <small>回溯</small></h3><ul><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="back"><span class="k">看圖</span></label><a href="algorithm-visual.html#back">回溯</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="78"><span class="k">寫題</span></label><a href="leetcode-top100.html#p78">78. 子集合</a> <span class="badge mid">中等</span><code class="gt L go">go test ./practice/top100/p0078_subsets</code></li></ul></div>
+<div class="day"><h3>第 20 天 <small>單調堆疊</small></h3><ul><li><label><input type="checkbox" data-store="algorithm-visual-done" data-key="mono"><span class="k">看圖</span></label><a href="algorithm-visual.html#mono">單調堆疊</a></li><li><label><input type="checkbox" data-store="leetcode-top100-solved" data-key="739"><span class="k">寫題</span></label><a href="leetcode-top100.html#p739">739. 每日溫度</a> <span class="badge mid">中等</span><code class="gt L go">go test ./practice/top100/p0739_daily_temperatures</code></li></ul><p class="note">739 題要的是「隔幾天」，所以堆疊裡存索引。</p></div>
+</section>
+
+<section id="next" data-title="走完之後">
+<h2>走完之後</h2>
+<ul class="compact">
+<li>回到<a href="leetcode-top100.html" style="color:var(--accent)">熱題 100</a>，難度選「中等」，一次專攻一個分類，每天 1～2 題。</li>
+<li>還沒看的圖解（合併排序、堆積、併查集、Dijkstra、拓撲排序等），等遇到對應的題目再看。</li>
+<li>困難題先放著。中等題大多能在 30 分鐘內寫出來時，再開始挑戰。</li>
+</ul>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  const LANGS = ["cpp", "java", "go"], LANG_KEY = "leetcode-handbook-lang";
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const load = k => { try { return JSON.parse(store.get(k) || "{}"); } catch (e) { return {}; } };
+  let lang = "cpp";
+  // 題目、圖解、手冊的勾選和各頁共用同一份進度；手冊依語言分開記
+  const keyOf = cb => cb.dataset.store === "handbook" ? lang + "-leetcode-done" : cb.dataset.store;
+  const boxes = [...document.querySelectorAll("input[data-key]")], secs = [...document.querySelectorAll("section[data-title]")], links = {}, toc = document.getElementById("toc");
+  secs.forEach(s => { const li = document.createElement("li"), a = document.createElement("a"); a.href = "#" + s.id; a.innerHTML = '<span class="dot"></span><span class="t"></span><span class="c"></span>'; a.querySelector(".t").textContent = s.dataset.title; li.appendChild(a); toc.appendChild(li); links[s.id] = a; });
+  function refresh() {
+    boxes.forEach(cb => (cb.checked = !!load(keyOf(cb))[cb.dataset.key]));
+    const shown = boxes.filter(cb => lang === "go" || !cb.closest("li").classList.contains("go")), ok = l => l.filter(cb => cb.checked).length;
+    document.querySelectorAll(".day").forEach(d => d.classList.toggle("fin", shown.filter(cb => d.contains(cb)).every(cb => cb.checked)));
+    secs.forEach(s => { const l = shown.filter(cb => s.contains(cb)); if (!l.length) return; links[s.id].querySelector(".c").textContent = ok(l) + "/" + l.length; links[s.id].classList.toggle("done", ok(l) === l.length); });
+    document.getElementById("progText").textContent = "完成 " + ok(shown) + " / " + shown.length;
+    document.getElementById("progBar").style.width = (100 * ok(shown) / shown.length) + "%";
+  }
+  boxes.forEach(cb => cb.addEventListener("change", () => { const k = keyOf(cb), v = load(k); if (cb.checked) v[cb.dataset.key] = true; else delete v[cb.dataset.key]; store.set(k, JSON.stringify(v)); refresh(); }));
+  function applyLang(l) { lang = l; store.set(LANG_KEY, l); LANGS.forEach(x => document.body.classList.toggle("lang-" + x, x === l)); document.querySelectorAll(".switch button").forEach(b => b.classList.toggle("on", b.dataset.lang === l)); refresh(); }
+  document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  applyLang([new URLSearchParams(location.search).get("lang"), store.get(LANG_KEY)].find(l => LANGS.includes(l)) || "cpp");
+  addEventListener("pageshow", refresh);   // 從題目頁按「上一頁」回來時更新勾選
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !/^[\w-]+\.html(#|$)/.test(a.getAttribute("href"))) return;
+    const u = new URL(a.getAttribute("href"), location.href); u.searchParams.set("lang", lang); a.href = u.href;
+  }, true);
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { Object.values(links).forEach(l => l.classList.remove("active")); links[en.target.id].classList.add("active"); } }), { rootMargin: "-20% 0px -70% 0px" });
+  secs.forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

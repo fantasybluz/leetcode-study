@@ -1,0 +1,50 @@
+=== cpp
+void mergeSort(vector<int>& a, vector<int>& tmp, int lo, int hi) {   // 排序 [lo, hi)
+    if (hi - lo < 2) return;
+    int mid = lo + (hi - lo) / 2;
+    mergeSort(a, tmp, lo, mid);
+    mergeSort(a, tmp, mid, hi);
+    int i = lo, j = mid;
+    for (int k = lo; k < hi; k++) {
+        if (j >= hi || (i < mid && a[i] <= a[j])) tmp[k] = a[i++];   // 相等先拿左邊 → 穩定
+        else tmp[k] = a[j++];
+    }
+    copy(tmp.begin() + lo, tmp.begin() + hi, a.begin() + lo);
+}
+// 呼叫：vector<int> tmp(a.size()); mergeSort(a, tmp, 0, a.size());
+=== java
+static void mergeSort(int[] a, int[] tmp, int lo, int hi) {   // 排序 [lo, hi)
+    if (hi - lo < 2) return;
+    int mid = lo + (hi - lo) / 2;
+    mergeSort(a, tmp, lo, mid);
+    mergeSort(a, tmp, mid, hi);
+    int i = lo, j = mid;
+    for (int k = lo; k < hi; k++) {
+        if (j >= hi || (i < mid && a[i] <= a[j])) tmp[k] = a[i++];   // 相等先拿左邊 → 穩定
+        else tmp[k] = a[j++];
+    }
+    System.arraycopy(tmp, lo, a, lo, hi - lo);
+}
+// 呼叫：mergeSort(a, new int[a.length], 0, a.length);
+=== go
+func mergeSort(a, tmp []int) { // tmp 和 a 一樣長
+	if len(a) < 2 {
+		return
+	}
+	mid := len(a) / 2
+	mergeSort(a[:mid], tmp[:mid]) // 子 slice 共用底層陣列，直接排到 a 裡
+	mergeSort(a[mid:], tmp[mid:])
+	i, j := 0, mid
+	for k := range tmp {
+		if j >= len(a) || (i < mid && a[i] <= a[j]) { // 相等先拿左邊 → 穩定
+			tmp[k] = a[i]
+			i++
+		} else {
+			tmp[k] = a[j]
+			j++
+		}
+	}
+	copy(a, tmp)
+}
+
+// 呼叫：mergeSort(a, make([]int, len(a)))
